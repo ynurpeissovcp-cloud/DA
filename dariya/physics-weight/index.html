@@ -1,0 +1,368 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Дария · физика · вес и сила тяжести</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Layout: тетрадь в клетку, одна колонка: 5 шагов объяснения → разминка → домашка с проверкой */
+:root{
+  --paper:#f6f8fc; --grid:rgba(60,90,170,.07); --card:#ffffff; --ink:#1b2236; --muted:#5d6782;
+  --pen:#2546c4; --pen-soft:#e6ebfb; --red:#c4382e; --red-soft:#fbe9e7; --line:#dde3f0;
+  --amber:#a8670f; --amber-soft:#fdf1dc; --ok:#1f8a57; --ok-soft:#e3f4ea;
+  --dom:#2546c4; --dom-soft:#dfe6fb; --ran:#0f8a6a; --ran-soft:#dcf2ea;
+  --display:"Unbounded","Golos Text",system-ui,sans-serif; --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#11151e; --grid:rgba(140,165,240,.06); --card:#191f2c; --ink:#e7ebf5; --muted:#9aa4bf;
+  --pen:#8aa2ff; --pen-soft:#232d4a; --red:#ff8a7e; --red-soft:#3a2224; --line:#2a3245;
+  --amber:#f0b75a; --amber-soft:#382c17; --ok:#5fd39a; --ok-soft:#1d3329;
+  --dom:#8aa2ff; --dom-soft:#232d4a; --ran:#4fd1a8; --ran-soft:#173229; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11151e; --grid:rgba(140,165,240,.06); --card:#191f2c; --ink:#e7ebf5; --muted:#9aa4bf;
+  --pen:#8aa2ff; --pen-soft:#232d4a; --red:#ff8a7e; --red-soft:#3a2224; --line:#2a3245;
+  --amber:#f0b75a; --amber-soft:#382c17; --ok:#5fd39a; --ok-soft:#1d3329;
+  --dom:#8aa2ff; --dom-soft:#232d4a; --ran:#4fd1a8; --ran-soft:#173229; color-scheme:dark}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pen);font-weight:600}
+h1{font-family:var(--display);font-size:clamp(23px,5vw,32px);line-height:1.15;margin:6px 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;font-size:19px;margin:0 0 12px;text-wrap:balance;display:flex;gap:10px;align-items:baseline}
+h2 span{font-size:12.5px;color:var(--pen);flex:none}
+.lead{color:var(--muted);margin:0;max-width:62ch}
+section{margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+.card>p:first-child{margin-top:0}.card>p:last-child{margin-bottom:0}
+.D{color:var(--dom);font-weight:700}.E{color:var(--ran);font-weight:700}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.big2>div{border-radius:10px;padding:12px;min-width:0}
+.big2 .d{background:var(--dom-soft)}.big2 .e{background:var(--ran-soft)}
+.big2 b{font-family:var(--display);font-weight:500;font-size:15px;display:block;margin-bottom:2px}
+.big2 .d b{color:var(--dom)}.big2 .e b{color:var(--ran)}
+@media (max-width:480px){.big2{grid-template-columns:1fr}}
+.rule{border-left:3px solid var(--pen);background:var(--pen-soft);padding:10px 12px;border-radius:0 8px 8px 0;margin:12px 0}
+.pairs{display:flex;flex-wrap:wrap;gap:6px;font-variant-numeric:tabular-nums;font-size:17px;margin:8px 0}
+.pairs span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.ex{display:grid;gap:4px;margin:8px 0}
+.ex div{padding-left:12px}
+.note{font-size:14px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;font-variant-numeric:tabular-nums;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.track{flex:1;height:8px;background:var(--pen-soft);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--ok);width:0;transition:width .3s}
+.notation{width:100%;border-collapse:collapse;font-size:15px}
+.notation td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.notation td:first-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto}
+/* demo */
+.demo-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pick{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:20px;cursor:pointer}
+.pick[aria-pressed="true"]{background:var(--pen);color:var(--card);border-color:var(--pen)}
+.demo-out{margin-top:6px;font-variant-numeric:tabular-nums}
+/* figures */
+.fig{display:block;width:100%;max-width:300px;height:auto;color:var(--ink)}
+.fig .g{stroke:var(--line);stroke-width:1}
+.fig .ax{stroke:var(--ink);stroke-width:1.4}
+.fig text{fill:var(--muted);font-size:10.5px;font-family:var(--body)}
+.fig .pt{fill:var(--red)}
+.fig .cv{stroke:var(--red);stroke-width:2.2;fill:none}
+.fig .end{fill:var(--red)}
+.fig .bandD{stroke:var(--dom);stroke-width:6;stroke-linecap:round;opacity:.85}
+.fig .bandE{stroke:var(--ran);stroke-width:6;stroke-linecap:round;opacity:.85}
+.fig .tickD{fill:var(--dom)}.fig .tickE{fill:var(--ran)}
+.fig .drop{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.fig .arD{fill:var(--dom)}.fig .arE{fill:var(--ran)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:6px 0}
+/* tasks */
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;min-width:0}
+.task.done{border-color:var(--ok)}
+.tno{font-family:var(--display);font-size:13px;color:var(--pen);display:block;margin-bottom:4px}
+.task.done .tno::after{content:" ✓";color:var(--ok)}
+.en{font-style:italic;color:var(--muted);font-size:14.5px;margin:0 0 4px}
+.ru{margin:0 0 6px}
+.like{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.item{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px;min-width:0}
+.ilabel{font-weight:600;margin-bottom:6px}
+.ask{font-weight:600;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}
+.kind{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:5px 10px;border-radius:8px;cursor:pointer;font-variant-numeric:tabular-nums}
+.kind[aria-pressed="true"]{border-color:var(--pen);background:var(--pen-soft);font-weight:600}
+.slot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:17px;font-variant-numeric:tabular-nums}
+.slot input{width:84px}
+.slot input.wide{width:auto;flex:1;min-width:0;max-width:300px}
+.irow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.irow input{flex:1;min-width:0;max-width:280px}
+input.ans{font:inherit;font-size:17px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+input.ans:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
+.item.good input.ans{border-color:var(--ok);background:var(--ok-soft)}
+.pre{font-weight:600;white-space:nowrap}
+button{font:inherit;font-size:14.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--pen)}
+button:focus-visible,.kind:focus-visible,.pick:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+button.go{background:var(--pen);color:var(--card);border-color:var(--pen);font-weight:600;margin-top:10px}
+.choices{display:grid;gap:6px;margin-top:6px}
+.choices button{text-align:left}
+.choices button.on{border-color:var(--pen);background:var(--pen-soft)}
+.fb{margin-top:8px;font-size:15px}
+.msg{padding:8px 11px;border-radius:8px;margin-top:6px}
+.msg.ok{background:var(--ok-soft)}.msg.ok b{color:var(--ok)}
+.msg.no{background:var(--red-soft)}
+.msg.hint{background:var(--amber-soft)}.msg.hint b{color:var(--amber)}
+.msg.sol{background:var(--pen-soft)}
+.msg.sol ol{margin:4px 0 0;padding-left:20px}
+.foot{margin-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+sup{font-size:.72em;line-height:0}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+<style>
+.slider-row{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+.slider-row label{font-weight:700;min-width:22px}
+.slider-row input[type=range]{flex:1;min-width:150px;accent-color:var(--pen)}
+.slider-row output{min-width:44px;font-variant-numeric:tabular-nums;font-weight:600}
+.mval{font-family:var(--display);font-size:21px;margin:4px 0 6px;font-variant-numeric:tabular-nums;color:var(--pen)}
+.fig .ln{stroke:var(--pen);stroke-width:2.6;fill:none}
+.fig .ln2{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.fig .nmark{fill:var(--ran)}
+.vals{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0}
+.vals th,.vals td{border:1px solid var(--line);padding:0;text-align:center;min-width:54px;height:40px}
+.vals th{background:var(--pen-soft);color:var(--pen);padding:0 8px}
+.vals td.g{font-weight:600;padding:0 8px}
+.vals td.pair{color:var(--muted);padding:0 8px;min-width:76px}
+.vals input.ans{width:64px;border:0;border-radius:0;text-align:center;padding:7px 2px;font-size:16px;background:transparent}
+.vals input.ans.good{background:var(--ok-soft)}
+.vals input.ans.bad{background:var(--red-soft)}
+.plot{display:block;width:100%;max-width:340px;height:auto;touch-action:manipulation;cursor:crosshair;border:1px solid var(--line);border-radius:10px;background:var(--card);user-select:none;-webkit-user-select:none}
+.plot .g{stroke:var(--line);stroke-width:1}
+.plot .ax{stroke:var(--ink);stroke-width:1.4}
+.plot text{fill:var(--muted);font-size:10.5px;font-family:var(--body)}
+.plot .good{fill:var(--ok)}.plot .bad{fill:var(--red)}
+.plot .ln{stroke:var(--pen);stroke-width:2.6}
+.step-h{font-weight:600;margin:10px 0 4px;color:var(--pen);font-size:14.5px}
+.locked{opacity:.45;pointer-events:none}
+.keys{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.keys button{padding:4px 0;width:38px;font-size:15px}
+.ex div b{color:var(--pen)}
+</style>
+
+<style>
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts .kind{text-align:left}
+.opts .kind.good{border-color:var(--ok);background:var(--ok-soft)}
+.opts .kind.bad{border-color:var(--red);background:var(--red-soft)}
+.sub{font-weight:600;margin:12px 0 4px}
+.lockwrap.locked{opacity:.45;pointer-events:none}
+.nrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nrow input{width:110px}
+.nb{margin-top:10px;border:1px dashed var(--ok);border-radius:10px;padding:10px 12px;background:var(--paper);font-size:15.5px}
+.nb h4{margin:0 0 4px;font-size:14px;color:var(--ok);text-transform:uppercase;letter-spacing:.04em}
+.nb .gv{display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+.nb .gv>div:first-child{border-right:2px solid var(--ink);padding-right:12px}
+.nb p{margin:2px 0}
+.tno .lv{font-size:12px;color:var(--muted);margin-left:6px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--pen-soft)}
+.dens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:15px}
+</style>
+<div class="wrap">
+  <div class="eyebrow">Физика 9 · HW «Сила тяжести. Вес тела»</div>
+  <h1>Дария, вес и сила тяжести</h1>
+  <p class="lead">Прочитай 3 коротких шага, потом решай по порядку. Каждая задача разбита на маленькие вопросы, ответ проверяется сразу. Когда задача решена, появится образец для тетради — перепиши его своей рукой.</p>
+  <div class="prog"><span>Решено:</span><div class="track"><div class="fill" id="pf"></div></div><span id="pt">0 из 25</span></div>
+
+  <section>
+    <h2><span>Шаг 1</span>Сила тяжести и вес</h2>
+    <div class="card">
+      <table class="cmp">
+        <tr><th></th><th>Сила тяжести</th><th>Вес P</th></tr>
+        <tr><td>Что это</td><td>Земля притягивает тело</td><td>тело давит на опору или тянет подвес</td></tr>
+        <tr><td>Приложена к</td><td>самому телу</td><td>опоре или подвесу</td></tr>
+        <tr><td>Формула</td><td>F = m·g</td><td>в покое P = m·g</td></tr>
+      </table>
+      <div class="rule">g = 10 Н/кг. Если учитель берёт 9,8 — страница тоже засчитает такой ответ.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>Шаг 2</span>Вес при движении с ускорением</h2>
+    <div class="card">
+      <div class="ex">
+        <div><b>Покой или равномерно:</b> P = m·g</div>
+        <div><b>Ускорение вверх</b> (ракета стартует, лифт разгоняется вверх, тормозит при спуске): <b>P = m(g + a)</b> — вес больше</div>
+        <div><b>Ускорение вниз</b>: P = m(g − a) — вес меньше</div>
+        <div><b>Свободное падение:</b> P = 0 — невесомость</div>
+      </div>
+      <p class="note">Сила тяжести при этом не меняется: всегда m·g.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>Шаг 3</span>Масса через плотность</h2>
+    <div class="card">
+      <p><b>m = ρ·V</b>. 1 л = 0,001 м³. Объём в см³ → бери ρ в г/см³.</p>
+      <div class="dens"><div>алюминий 2700 кг/м³</div><div>медь 8900 кг/м³ (8,9 г/см³)</div><div>бензин 710 кг/м³</div><div>керосин, спирт 800 кг/м³</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>Уровень</span>Начальный (1–8)</h2>
+    <div id="lvl0"></div>
+  </section>
+  <section>
+    <h2><span>Уровень</span>Средний (1–8)</h2>
+    <div id="lvl1"></div>
+  </section>
+  <section>
+    <h2><span>Уровень</span>Достаточный (1–5)</h2>
+    <div id="lvl2"></div>
+  </section>
+
+  <div class="foot"><span>HW «Сила тяжести. Вес тела», 9 класс</span><button type="button" id="reset">Начать заново</button></div>
+</div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=s=>{s=String(s).trim().replace(/\s/g,"").replace(",",".").replace(/[−–]/g,"-");return s===""?NaN:Number(s)};
+const C=(q,opts,ans,hints,sol,wrong)=>({t:"c",q,opts,ans,hints,sol,wrong});
+const N=(q,pre,unit,ans,hints,sol,alt)=>({t:"n",q,pre,unit,ans,hints,sol,alt});
+const PLACE=["к самому телу","к опоре или подвесу"];
+const T=[
+/* ---------- начальный ---------- */
+{n:1,lv:0,code:"Н1",q:"Почему падают на землю капли дождя, крупинки града?",steps:[
+ C("Какая сила тянет капли вниз?",["сила тяжести (Земля притягивает)","сила упругости","вес","сила трения"],"сила тяжести (Земля притягивает)",["Все тела притягиваются к Земле."],"На капли действует сила тяжести")],
+ nb:{a:"Потому что на них действует сила тяжести: Земля притягивает все тела к себе."}},
+{n:2,lv:0,code:"Н2",q:"Имеет ли вес гиря, висящая на нити? Чему будет равен вес гири, если нить перерезать?",steps:[
+ C("Есть ли вес у гири на нити?",["Да, она тянет нить","Нет"],"Да, она тянет нить",["Вес — сила, с которой тело тянет подвес."],"Да, вес есть, он приложен к нити"),
+ C("Нить перерезали — гиря падает. Вес =",["0 (невесомость)","как раньше","больше"],"0 (невесомость)",["При свободном падении тело ни на что не давит."],"Вес равен 0")],
+ nb:{a:"Да, гиря на нити имеет вес — она тянет нить. Если нить перерезать, гиря падает свободно, и её вес становится равен нулю (невесомость)."}},
+{n:3,lv:0,code:"Н3",q:"Какая сила вызывает приливы и отливы в морях и океанах Земли?",steps:[
+ C("Приливы вызывает…",["притяжение Луны (и Солнца)","ветер","вращение рыб","сила упругости воды"],"притяжение Луны (и Солнца)",["Это тоже сила тяготения, только со стороны другого небесного тела."],"Сила притяжения Луны (всемирное тяготение)")],
+ nb:{a:"Сила притяжения Луны (и в меньшей степени Солнца) — сила всемирного тяготения."}},
+{n:4,lv:0,code:"Н4",q:"Имеет ли вес брусок, лежащий на столе? Падающий со стола?",steps:[
+ C("Брусок лежит на столе. Вес есть?",["Да","Нет"],"Да",["Он давит на стол."],"Да"),
+ C("Брусок падает со стола. Вес есть?",["Нет, вес 0","Да"],"Нет, вес 0",["Во время падения он ни на что не давит."],"Нет, в падении невесомость")],
+ nb:{a:"Лежащий на столе брусок имеет вес (давит на стол). Падающий брусок веса не имеет — он в невесомости, вес равен 0."}},
+{n:5,lv:0,code:"Н5",q:"Какая сила вызывает образование камнепадов в горах?",steps:[
+ C("Камни скатываются вниз из-за…",["силы тяжести","силы упругости","веса воздуха"],"силы тяжести",["Что тянет всё вниз?"],"Сила тяжести")],
+ nb:{a:"Сила тяжести."}},
+{n:6,lv:0,code:"Н6",q:"Имеют ли вес жидкости и газы?",steps:[
+ C("Есть ли вес у жидкостей и газов?",["Да, они давят на дно и стенки сосуда","Нет, только у твёрдых тел"],"Да, они давят на дно и стенки сосуда",["Вода давит на дно стакана, воздух давит на Землю (атмосферное давление)."],"Да")],
+ nb:{a:"Да. Жидкости и газы давят на дно и стенки сосуда, а воздух — на поверхность Земли, значит, у них есть вес."}},
+{n:7,lv:0,code:"Н7",q:"Стальной шар перенесли с поверхности стола в стакан с водой. Изменилась ли при этом сила тяжести, действующая на шар?",steps:[
+ C("Сила тяжести F = mg изменилась?",["Нет, m и g те же","Да, уменьшилась","Да, увеличилась"],"Нет, m и g те же",["Масса шара не изменилась, Земля та же."],"Не изменилась (изменится только вес — в воде он меньше)")],
+ nb:{a:"Нет, сила тяжести не изменилась: F = mg, а масса шара и g остались прежними. (Вес шара в воде станет меньше из-за выталкивающей силы.)"}},
+{n:8,lv:0,code:"Н8",q:"Обладает ли весом шар, плавающий на поверхности воды?",steps:[
+ C("Есть ли вес у плавающего шара?",["Да, он давит на воду","Нет"],"Да, он давит на воду",["Опора шара — вода."],"Да, вода для него опора")],
+ nb:{a:"Да, плавающий шар давит на воду (вода — его опора), поэтому вес у него есть."}},
+/* ---------- средний ---------- */
+{n:9,lv:1,code:"С1",q:"Какая сила тяжести действует у поверхности земли на человека массой 60 кг?",steps:[
+ N("F = m·g","F =","Н",600,["60 · 10 = ?"],"F = 60 · 10 = 600 Н",588)],
+ nb:{g:["m = 60 кг","g = 10 Н/кг","F — ?"],s:["F = m·g = 60 кг · 10 Н/кг = 600 Н"],a:"600 Н."}},
+{n:10,lv:1,code:"С2",q:"Брусок давит на поверхность стола с силой 50 Н. Как называется эта сила? Больше она или меньше силы тяжести? Какова масса бруска?",steps:[
+ C("Как называется сила?",["вес","сила тяжести","сила трения"],"вес",["Давит на опору — значит…"],"Вес"),
+ C("Сравни с силой тяжести:",["равна","больше","меньше"],"равна",["Брусок покоится."],"Равна"),
+ N("m = P / g","m =","кг",5,["50 : 10."],"m = 5 кг",5.1)],
+ nb:{g:["P = 50 Н","g = 10 Н/кг","m — ?"],s:["Это вес; брусок покоится, поэтому P = F тяж.","m = P / g = 50 / 10 = 5 кг"],a:"Вес; равна силе тяжести; 5 кг."}},
+{n:11,lv:1,code:"С3",q:"Какова масса тела, на которое у поверхности земли действует сила тяжести 25 кН?",steps:[
+ N("Переведи в ньютоны: 1 кН = 1000 Н","F =","Н",25000,["25 · 1000."],"25 кН = 25 000 Н"),
+ N("m = F / g","m =","кг",2500,["25 000 : 10."],"m = 2500 кг",2551)],
+ nb:{g:["F = 25 кН = 25 000 Н","g = 10 Н/кг","m — ?"],s:["m = F / g = 25 000 / 10 = 2500 кг"],a:"2500 кг (2,5 т)."}},
+{n:12,lv:1,code:"С4",q:"Сколько весит бензин объёмом 25 л? Изобразите графически эту силу.",steps:[
+ N("Переведи объём: 1 л = 0,001 м³","V =","м³",0.025,["25 · 0,001."],"25 л = 0,025 м³"),
+ N("m = ρ·V (бензин 710 кг/м³)","m =","кг",17.75,["710 · 0,025."],"m = 17,75 кг"),
+ N("P = m·g","P =","Н",177.5,["17,75 · 10."],"P = 177,5 Н",174)],
+ nb:{g:["V = 25 л = 0,025 м³","ρ = 710 кг/м³","P — ?"],s:["m = ρ·V = 710 · 0,025 = 17,75 кг","P = m·g = 17,75 · 10 ≈ 178 Н","Рисунок: канистра, стрелка P от дна вниз."],a:"≈ 178 Н, приложен к дну сосуда."}},
+{n:13,lv:1,code:"С5",q:"Какого объёма алюминиевый брусок надо взять, чтобы сила тяжести на него была 270 Н?",steps:[
+ N("Масса: m = F / g","m =","кг",27,["270 : 10."],"m = 27 кг",27.55),
+ N("Объём: V = m / ρ (алюминий 2700 кг/м³)","V =","м³",0.01,["27 : 2700."],"V = 0,01 м³",0.0102)],
+ nb:{g:["F = 270 Н","ρ = 2700 кг/м³","V — ?"],s:["m = F / g = 270 / 10 = 27 кг","V = m / ρ = 27 / 2700 = 0,01 м³"],a:"0,01 м³ (10 дм³)."}},
+{n:14,lv:1,code:"С6",q:"Какая сила тяжести действует на медный брусок размером 10 × 8 × 5 см?",steps:[
+ N("Объём: V = a·b·c","V =","см³",400,["10 · 8 · 5."],"V = 400 см³"),
+ N("Масса: ρ меди = 8,9 г/см³","m =","г",3560,["8,9 · 400."],"m = 3560 г = 3,56 кг"),
+ N("F = m·g (m = 3,56 кг)","F =","Н",35.6,["3,56 · 10."],"F = 35,6 Н",34.9)],
+ nb:{g:["V = 10 · 8 · 5 см","ρ = 8,9 г/см³","F — ?"],s:["V = 10 · 8 · 5 = 400 см³","m = ρ·V = 8,9 · 400 = 3560 г = 3,56 кг","F = m·g = 3,56 · 10 = 35,6 Н"],a:"35,6 Н."}},
+{n:15,lv:1,code:"С7",q:"Сосуд объёмом 20 л наполнили жидкостью. Какая это может быть жидкость, если её вес равен 160 Н?",steps:[
+ N("m = P / g","m =","кг",16,["160 : 10."],"m = 16 кг",16.3),
+ N("ρ = m / V (V = 20 л = 0,02 м³)","ρ =","кг/м³",800,["16 : 0,02."],"ρ = 800 кг/м³",816),
+ C("Что за жидкость?",["керосин (или спирт)","вода","ртуть"],"керосин (или спирт)",["800 кг/м³ — по таблице."],"Керосин или спирт")],
+ nb:{g:["V = 20 л = 0,02 м³","P = 160 Н","ρ — ?"],s:["m = P / g = 160 / 10 = 16 кг","ρ = m / V = 16 / 0,02 = 800 кг/м³"],a:"Керосин (или спирт)."}},
+{n:16,lv:1,code:"С8",q:"На медный шар объёмом 120 см³ действует сила тяжести 8,5 Н. Сплошной этот шар или полый?",steps:[
+ N("Масса сплошного шара: ρ меди 8,9 г/см³","m =","г",1068,["8,9 · 120."],"m = 1068 г"),
+ N("Сила тяжести на сплошной шар (1,068 кг):","F =","Н",10.68,["1,068 · 10."],"F ≈ 10,7 Н",10.47),
+ C("А на самом деле 8,5 Н. Шар…",["полый","сплошной"],"полый",["8,5 меньше 10,7 — меди не хватает."],"Полый")],
+ nb:{g:["V = 120 см³","F = 8,5 Н","ρ = 8,9 г/см³"],s:["Если сплошной: m = 8,9 · 120 = 1068 г = 1,068 кг","F = m·g ≈ 10,7 Н","8,5 Н < 10,7 Н → внутри пустота."],a:"Шар полый."}},
+/* ---------- достаточный ---------- */
+{n:17,lv:2,code:"Д1а",q:"Может ли падающий камень удариться о землю с силой, превышающей его вес?",steps:[
+ C("Может?",["Да: при ударе камень резко тормозит, и сила удара больше mg","Нет, никогда"],"Да: при ударе камень резко тормозит, и сила удара больше mg",["Вспомни: при торможении с ускорением вверх P = m(g + a)."],"Да")],
+ nb:{a:"Да. При ударе камень очень быстро останавливается (большое ускорение вверх), поэтому сила, с которой он давит на землю, P = m(g + a), намного больше mg."}},
+{n:18,lv:2,code:"Д1б",q:"Ракета при старте движется вертикально вверх с ускорением 20 м/с². Найти вес лётчика-космонавта массой 90 кг.",steps:[
+ C("Ускорение вверх → вес…",["P = m(g + a), больше mg","P = m(g − a), меньше mg","P = 0"],"P = m(g + a), больше mg",["Как в лифте, который резко едет вверх: тебя вдавливает в пол."],"P = m(g + a)"),
+ N("P = 90 · (10 + 20)","P =","Н",2700,["90 · 30."],"P = 2700 Н",2682)],
+ nb:{g:["m = 90 кг","a = 20 м/с²","g = 10 м/с²","P — ?"],s:["Ускорение направлено вверх: P = m(g + a)","P = 90 · (10 + 20) = 2700 Н"],a:"2700 Н (в 3 раза больше, чем на Земле в покое)."}},
+{n:19,lv:2,code:"Д2а",q:"Почему сила тяжести на экваторе Земли меньше, чем на её полюсах?",steps:[
+ C("Причина:",["Земля сплюснута у полюсов: на экваторе мы дальше от центра (и Земля вращается)","на экваторе жарко","на экваторе больше воды"],"Земля сплюснута у полюсов: на экваторе мы дальше от центра (и Земля вращается)",["Чем дальше от центра Земли, тем слабее притяжение."],"Радиус на экваторе больше + вращение Земли")],
+ nb:{a:"Земля немного сплюснута у полюсов, поэтому на экваторе тело дальше от центра Земли и притягивается слабее. Кроме того, на экваторе сильнее всего сказывается вращение Земли."}},
+{n:20,lv:2,code:"Д2б",q:"Ракета поднимается вертикально вверх с ускорением a = 3g. Каков в ней вес тела массой 10 кг? Какая сила тяжести на него действует?",steps:[
+ N("P = m(g + a) = m(g + 3g) = 4mg","P =","Н",400,["4 · 10 · 10."],"P = 400 Н",392),
+ N("Сила тяжести F = mg","F =","Н",100,["10 · 10."],"F = 100 Н",98)],
+ nb:{g:["m = 10 кг","a = 3g","g = 10 м/с²"],s:["P = m(g + a) = m · 4g = 10 · 40 = 400 Н","F тяж = mg = 10 · 10 = 100 Н"],a:"P = 400 Н, F тяж = 100 Н."}},
+{n:21,lv:2,code:"Д3а",q:"Есть ли вес у дерева, растущего во дворе?",steps:[
+ C("Есть?",["Да, давит на землю","Нет"],"Да, давит на землю",["Опора дерева — земля."],"Да")],
+ nb:{a:"Да, дерево давит на землю (свою опору)."}},
+{n:22,lv:2,code:"Д3б",q:"Космический корабль движется вертикально вверх с ускорением 40 м/с². С какой силой давит космонавт массой 70 кг на кресло? Какова сила тяжести?",steps:[
+ N("P = m(g + a) = 70 · (10 + 40)","P =","Н",3500,["70 · 50."],"P = 3500 Н",3486),
+ N("F тяж = mg","F =","Н",700,["70 · 10."],"F = 700 Н",686)],
+ nb:{g:["m = 70 кг","a = 40 м/с²","g = 10 м/с²"],s:["P = m(g + a) = 70 · (10 + 40) = 3500 Н","F тяж = mg = 70 · 10 = 700 Н"],a:"Давит на кресло с силой 3500 Н; сила тяжести 700 Н."}},
+{n:23,lv:2,code:"Д4а",q:"Действует ли сила тяжести на летящего в воздухе стрижа?",steps:[
+ C("Действует?",["Да, на все тела у Земли","Нет, он же летит"],"Да, на все тела у Земли",["Сила тяжести действует всегда — и на летящих птиц, и на самолёты."],"Да")],
+ nb:{a:"Да, сила тяжести действует на все тела вблизи Земли, в том числе на летящего стрижа."}},
+{n:24,lv:2,code:"Д4б",q:"Парашютист, имея скорость 55 м/с, раскрыл парашют, после чего за 2 с скорость уменьшилась до 5 м/с. Найти вес парашютиста во время торможения, если его масса 80 кг.",steps:[
+ N("Ускорение торможения: a = (v₀ − v) / t","a =","м/с²",25,["(55 − 5) : 2."],"a = 25 м/с² (направлено вверх)"),
+ C("Тормозит при движении вниз → ускорение вверх → вес…",["P = m(g + a)","P = m(g − a)"],"P = m(g + a)",["Как в лифте, который тормозит при спуске: тебя прижимает к полу."],"P = m(g + a)"),
+ N("P = 80 · (10 + 25)","P =","Н",2800,["80 · 35."],"P = 2800 Н",2784)],
+ nb:{g:["v₀ = 55 м/с","v = 5 м/с","t = 2 с","m = 80 кг"],s:["a = (v₀ − v) / t = (55 − 5) / 2 = 25 м/с², направлено вверх","P = m(g + a) = 80 · (10 + 25) = 2800 Н"],a:"2800 Н."}},
+{n:25,lv:2,code:"Д5а",q:"К какому телу приложен вес мухи, ползущей по потолку?",steps:[
+ C("Вес мухи приложен к…",["потолку","мухе","Земле"],"потолку",["Опора мухи — потолок."],"К потолку")],
+ nb:{a:"К потолку — это опора мухи."}}
+];
+/* ---------- состояние ---------- */
+const KEY="hw-weight-dariya";let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const S=id=>st[id]||(st[id]={a:0});
+function nbHTML(t){const g=t.nb.g?`<div class="gv"><div><b>Дано:</b>${t.nb.g.map(x=>`<p>${esc(x)}</p>`).join("")}</div><div><b>Решение:</b>${t.nb.s.map(x=>`<p>${esc(x)}</p>`).join("")}</div></div><p><b>Ответ:</b> ${esc(t.nb.a)}</p>`:`<p><b>Ответ:</b> ${esc(t.nb.a)}</p>`;
+  return `<div class="nb"><h4>Запиши в тетрадь: ${t.code}</h4>${g}</div>`}
+function fbWrong(sp,s,msg){let h=`<div class="msg no">${esc(msg||"Пока неверно.")}${s.a>1?` Попытка ${s.a}.`:""}</div>`;
+  for(let k=0;k<Math.min(s.a,sp.hints.length);k++)h+=`<div class="msg hint"><b>Подсказка:</b> ${esc(sp.hints[k])}</div>`;
+  h+=s.a>=3?`<div class="msg sol"><b>Решение:</b> ${esc(sp.sol)}. Теперь ответь сам.</div>`:"";return h}
+function renderTask(t,host){
+  const box=document.createElement("div");box.className="task";box.id="t"+t.n;
+  box.innerHTML=`<span class="tno">${t.code.slice(1)}<span class="lv">(${["начальный","средний","достаточный"][t.lv]} уровень)</span></span><p class="ru">${esc(t.q)}</p>`;
+  const wraps=[];const nbBox=document.createElement("div");
+  t.steps.forEach((sp,i)=>{const sid=t.n+"_"+i;const w=document.createElement("div");w.className="item lockwrap";
+    w.innerHTML=`<div class="sub">${t.steps.length>1?`Шаг ${i+1}. `:""}${esc(sp.q)}</div>`;const fb=document.createElement("div");fb.className="fb";
+    const ok=()=>{S(sid).ok=1;save();fb.innerHTML=`<div class="msg ok"><b>Верно!</b> ${esc(sp.sol)}.</div>`;unlock();upd()};
+    if(sp.t==="c"){const ops=document.createElement("div");ops.className="opts";
+      sp.opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="kind";b.textContent=o;if(S(sid).ok&&o===sp.ans)b.classList.add("good");
+        b.onclick=()=>{const s=S(sid);if(s.ok)return;if(o===sp.ans){b.classList.add("good");ok();return}s.a++;save();b.classList.add("bad");fb.innerHTML=fbWrong(sp,s,sp.wrong&&sp.wrong[o])};ops.appendChild(b)});
+      w.appendChild(ops)}
+    else{const r=document.createElement("div");r.className="nrow";r.innerHTML=`<span>${esc(sp.pre)}</span>`;const inp=document.createElement("input");inp.className="ans";inp.inputMode="decimal";inp.autocomplete="off";inp.id=`in_${sid}`;inp.setAttribute("aria-label",sp.pre);
+      r.appendChild(inp);r.insertAdjacentHTML("beforeend",`<span>${esc(sp.unit)}</span>`);const b=document.createElement("button");b.type="button";b.className="go";b.style.marginTop="0";b.textContent="Проверить";r.appendChild(b);w.appendChild(r);
+      if(S(sid).ok)inp.value=String(sp.ans).replace(".",",");
+      const go=()=>{const s=S(sid);if(s.ok)return;const v=num(inp.value);if(isNaN(v)){fb.innerHTML=`<div class="msg no">Впиши число. Дробь — через запятую: 0,5.</div>`;return}
+        const close=x=>Math.abs(v-x)<=Math.max(0.011,Math.abs(x)*0.01);if(close(sp.ans)||(sp.alt!=null&&close(sp.alt))){ok();return}
+        s.a++;save();let m="Пока неверно.";
+        if(sp.ans&&[10,100,1000,0.1,0.01,0.001].some(k=>Math.abs(v-sp.ans*k)<1e-9*Math.max(1,Math.abs(sp.ans*k))))m="Цифры верные, но ошибка в нулях или запятой. Проверь перевод единиц.";
+        fb.innerHTML=fbWrong(sp,s,m)};
+      b.onclick=go;inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()})}
+    w.appendChild(fb);if(S(sid).ok)fb.innerHTML=`<div class="msg ok"><b>Верно!</b> ${esc(sp.sol)}.</div>`;
+    wraps.push({w,sid});box.appendChild(w)});
+  box.appendChild(nbBox);
+  function unlock(){let open=true;wraps.forEach(({w,sid})=>{w.classList.toggle("locked",!open);if(!S(sid).ok)open=false});nbBox.innerHTML=open?nbHTML(t):""}
+  unlock();host.appendChild(box)}
+const done=t=>t.steps.every((s,i)=>st[t.n+"_"+i]&&st[t.n+"_"+i].ok);
+function upd(){let n=0;T.forEach(t=>{const d=done(t);document.getElementById("t"+t.n).classList.toggle("done",d);if(d)n++});
+  document.getElementById("pt").textContent=`${n} из 25`;document.getElementById("pf").style.width=(n/25*100)+"%"}
+function build(){const H=[0,1,2].map(i=>document.getElementById("lvl"+i));H.forEach(h=>h.innerHTML="");T.forEach(t=>renderTask(t,H[t.lv]));upd()}
+document.getElementById("reset").onclick=()=>{st={};save();build();scrollTo(0,0)};
+build();
+</script>
+</body></html>
