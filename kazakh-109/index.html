@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<title>Арсен: казахский, с. 109, задания 16–17</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column "lab notebook" on faint graph paper; periodic-table tiles carry levels and scores. */
+:root{
+  --bg:#F2F5F7; --grid:rgba(30,91,216,.06); --card:#FFFFFF; --ink:#0F1E2A; --muted:#566876; --line:#D6DEE5;
+  --accent:#1E5BD8; --accent-soft:#E4ECFC; --flame:#D9660A; --flame-soft:#FCEBDD;
+  --good:#12805A; --good-soft:#E1F3EA; --bad:#C2303B; --bad-soft:#FBE5E7;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:780px; margin:0 auto; padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:26px}
+.tile{width:118px; height:132px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card);
+  display:grid; grid-template-rows:auto 1fr auto; padding:8px 10px; flex:none; box-shadow:6px 6px 0 var(--accent)}
+.tile .num{font-family:var(--f-mono); font-weight:700; font-size:15px}
+.tile .sym{font-family:var(--f-display); font-weight:800; font-size:50px; line-height:1; align-self:center}
+.tile .nm{font-size:12px; font-weight:700}
+.tile .ms{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.hero-text{flex:1; min-width:240px}
+.hero h1{font-size:clamp(26px,5vw,38px); line-height:1.1; margin-block:6px 10px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+.btn{border:2px solid var(--ink); background:var(--card); padding:10px 16px; border-radius:8px; font-weight:700;
+  display:inline-flex; gap:8px; align-items:center; transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.switch{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--muted);
+  border:1.5px dashed var(--line); padding:8px 12px; border-radius:8px; background:var(--card)}
+.switch input{accent-color:var(--accent); width:18px; height:18px}
+
+/* Levels grid */
+.levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.lvl{text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px 12px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; transition:border-color .12s, transform .12s}
+.lvl:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lvl .code{grid-row:span 3; width:52px; height:58px; border:2px solid var(--ink); border-radius:5px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:700; font-size:17px; background:var(--accent-soft)}
+.lvl .t{font-weight:800; line-height:1.25}
+.lvl .r{font-size:13px; color:var(--muted); line-height:1.3}
+.lvl .meta{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; display:flex; gap:10px; flex-wrap:wrap}
+.best{color:var(--good); font-weight:700}
+.boss{grid-column:1/-1; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+  border:none; border-radius:12px; padding:18px 20px; text-align:left}
+.boss .code{width:60px; height:66px; border:2px solid var(--bg); border-radius:6px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:800; font-size:18px; background:var(--flame); color:#fff; flex:none}
+.boss .t{font-family:var(--f-display); font-size:20px}
+.boss .r{opacity:.8; font-size:14px}
+.boss .grow{flex:1; min-width:200px}
+.boss:hover{transform:translateY(-2px)}
+.section-h{display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; gap:12px; flex-wrap:wrap}
+.section-h h2{font-size:18px}
+
+/* Quiz */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.qtop .grow{flex:1; min-width:140px}
+.bar{height:10px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.stats{display:flex; gap:8px; font-family:var(--f-mono); font-size:13px}
+.pill{padding:4px 10px; border-radius:99px; background:var(--card); border:1.5px solid var(--line); white-space:nowrap}
+.pill.streak{background:var(--flame-soft); border-color:var(--flame); color:var(--flame); font-weight:700}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:22px; box-shadow:6px 6px 0 var(--line)}
+.qtag{display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.qen{font-size:clamp(19px,3.2vw,23px); font-weight:800; line-height:1.3; margin:0}
+.qru{margin:8px 0 0; color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; background:var(--bg); border:2px solid var(--line);
+  border-radius:10px; padding:12px 14px; transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono); font-weight:700; width:26px; height:26px; border-radius:6px; border:1.5px solid currentColor;
+  display:grid; place-items:center; flex:none; font-size:13px; opacity:.7}
+.opt .ot{min-width:0}
+.opt .ot small{display:block; color:var(--muted); font-size:13px}
+.opt.correct{border-color:var(--good); background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+
+.sort{display:grid; gap:8px; margin-top:18px}
+.srow{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px;
+  border:2px solid var(--line); border-radius:10px; background:var(--bg)}
+.srow .it{font-weight:700; min-width:0; flex:1 1 160px}
+.srow .it small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+.seg{display:inline-flex; border:1.5px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{border:none; background:var(--card); padding:7px 11px; font-size:13px; font-weight:700; border-right:1.5px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent); color:#fff}
+.srow.ok{border-color:var(--good); background:var(--good-soft)}
+.srow.no{border-color:var(--bad); background:var(--bad-soft)}
+.srow .fix{font-size:13px; font-weight:700; color:var(--good); width:100%}
+
+.fb{margin-top:18px; border-radius:10px; padding:14px 16px; border:2px solid; display:grid; gap:6px}
+.fb.good{border-color:var(--good); background:var(--good-soft)}
+.fb.bad{border-color:var(--bad); background:var(--bad-soft)}
+.fb .v{font-weight:800}
+.fb p{margin:0}
+.term{font-family:var(--f-mono); font-size:13px; display:inline-block; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--line); justify-self:start}
+.qactions{display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center}
+.hint{font-size:13px; color:var(--muted)}
+
+/* Results */
+.res-head{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.mark{width:120px; height:134px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card); display:grid;
+  grid-template-rows:auto 1fr auto; padding:8px 10px; box-shadow:6px 6px 0 var(--flame); flex:none}
+.mark .sym{font-family:var(--f-display); font-weight:800; font-size:56px; line-height:1; align-self:center}
+.res-head h2{font-size:clamp(22px,4vw,30px)}
+.res-nums{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.mist{display:grid; gap:12px; margin-top:12px}
+.mi{background:var(--card); border:1.5px solid var(--line); border-left:5px solid var(--bad); border-radius:8px; padding:12px 14px}
+.mi .q{font-weight:800}
+.mi .a{color:var(--good); font-weight:700; margin-top:4px}
+.mi .e{color:var(--muted); font-size:14px; margin-top:4px}
+
+/* Cheat sheet */
+.cheat{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}.tbl{overflow-x:auto}
+.cs{background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:16px 18px}
+.cs h3{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.cs h3 .code{font-family:var(--f-mono); font-size:12px; border:1.5px solid var(--ink); border-radius:4px; padding:2px 6px; background:var(--accent-soft)}
+.cs ul{margin:0; padding-left:20px; display:grid; gap:4px; grid-template-columns:minmax(0,1fr)}
+.cs li{max-width:68ch}
+.cs b{font-weight:800}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse; font-size:14px; min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:left}
+.tbl th{font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+
+@media (max-width:520px){ .card{padding:16px} .tile{width:96px; height:110px} .tile .sym{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="tile" aria-hidden="true">
+      <span class="num">6</span><span class="sym">Kz</span>
+      <span><span class="nm">Arsen</span><br><span class="ms">7 сынып</span></span>
+    </div>
+    <div class="hero-text">
+      <div class="label">Қазақ тілі · 7 сынып · 6-тақырып · 109-бет</div>
+      <h1>Арсен, задания 16 и 17</h1>
+      <p>Тест к с. 109: 16-тапсырма — факты об Ольге Рыпаковой и как построить тұсаукесер (презентацию), 17-тапсырма — как правильно дополнить предложения про урок. Вопросы на казахском, под каждым перевод. В шпаргалке — готовый образец презентации и ответы к заданию 17.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openCheat" type="button">Образцы ответов</button>
+    <label class="switch" for="ruToggle"><input type="checkbox" id="ruToggle" checked> Показывать перевод на русский</label>
+  </div>
+
+  <div class="section-h"><h2>Части повторения</h2><span class="label" id="totalQ"></span></div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <button class="btn" id="quitBtn" type="button" aria-label="Выйти к темам">← Назад</button>
+    <div class="grow">
+      <div class="label" id="qLevelName" style="margin-bottom:6px"></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="stats"><span class="pill" id="qCount">1/10</span><span class="pill streak" id="qStreak" hidden></span></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-head">
+    <div class="mark" aria-hidden="true"><span class="label" id="rMarkLbl">оценка</span><span class="sym" id="rMark">5</span><span class="label" id="rPct">100%</span></div>
+    <div style="flex:1; min-width:220px">
+      <div class="label" id="rLevel"></div>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+      <div class="res-nums" id="rNums"></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:22px">
+    <button class="btn primary" id="retryMist" type="button">Повторить ошибки</button>
+    <button class="btn" id="retryAll" type="button">Пройти заново</button>
+    <button class="btn" id="toHome" type="button">В начало</button>
+  </div>
+  <div id="mistWrap">
+    <div class="section-h"><h2>Работа над ошибками</h2></div>
+    <div class="mist" id="mistList"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" hidden>
+  <div class="qtop"><button class="btn" id="cheatBack" type="button">← Назад</button><div class="grow"><div class="label">Образцы ответов · с. 109</div></div></div>
+  <div class="cheat" id="cheatBody"></div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const LEVELS = [
+ {id:'1', en:'Ольга Рыпакова кім?', ru:'Кто такая Ольга Рыпакова (16-тапсырма)', qs:[
+  {en:'Ольга Рыпакова — қай спорт түрінің шебері?', ru:'В каком виде спорта выступала Ольга Рыпакова?', o:[['жеңіл атлетика','лёгкая атлетика'],['бокс','бокс'],['жүзу','плавание'],['күрес','борьба']], a:0, ex:'Жеңіл атлетика — лёгкая атлетика, «королева спорта».', term:'жеңіл атлетика — лёгкая атлетика'},
+  {en:'Ол қай жылы туған?', ru:'В каком году она родилась?', o:[['1984 жылы','в 1984 году'],['1994 жылы','в 1994 году'],['1974 жылы','в 1974 году'],['2004 жылы','в 2004 году']], a:0, ex:'1984 жылы 30 қарашада туған. 30 қараша — 30 ноября.', term:'туған — родился'},
+  {en:'Ольга Рыпакова қай қалада туған?', ru:'В каком городе родилась Ольга Рыпакова?', o:[['Өскеменде','в Усть-Каменогорске'],['Алматыда','в Алматы'],['Астанада','в Астане'],['Шымкентте','в Шымкенте']], a:0, ex:'Өскемен — Усть-Каменогорск, Шығыс Қазақстан облысы.', term:'Өскемен — Усть-Каменогорск'},
+  {en:'Оның негізгі спорт түрі — …', ru:'Её главная дисциплина — …', o:[['үш қадамдап секіру','тройной прыжок'],['биіктікке секіру','прыжок в высоту'],['жүгіру','бег'],['найза лақтыру','метание копья']], a:0, ex:'Үш қадамдап секіру — тройной прыжок. Алдымен жетісайыспен (семиборье) айналысқан, ұзындыққа да секірген.', term:'секіру — прыгать'},
+  {en:'Ольга Рыпакова қай Олимпиадада чемпион атанды?', ru:'На какой Олимпиаде она стала чемпионкой?', o:[['2012 жылы Лондонда','в 2012 году в Лондоне'],['2016 жылы Рио-де-Жанейрода','в 2016 году в Рио'],['2008 жылы Пекинде','в 2008 году в Пекине'],['2020 жылы Токиода','в 2020 году в Токио']], a:0, ex:'2012, Лондон — алтын медаль (золото).', term:'алтын медаль — золотая медаль'},
+  {en:'2016 жылы Рио-де-Жанейро Олимпиадасында ол қандай медаль алды?', ru:'Какую медаль она получила на Олимпиаде в Рио в 2016 году?', o:[['қола','бронзовую'],['алтын','золотую'],['күміс','серебряную'],['медаль алмады','не получила']], a:0, ex:'Алтын — золото, күміс — серебро, қола — бронза.', term:'қола — бронза'},
+  {en:'2008 жылы Пекинде ол қандай медаль иеленді?', ru:'Какую медаль она получила в Пекине в 2008 году?', o:[['күміс','серебряную'],['алтын','золотую'],['қола','бронзовую'],['ешқандай','никакую']], a:0, ex:'Алдымен төртінші болды, кейін күміс медаль берілді.', term:'күміс — серебро'},
+  {en:'Ольга Рыпакованың Олимпиадада барлығы неше медалі бар?', ru:'Сколько всего у неё олимпийских медалей?', o:[['үш (алтын, күміс, қола)','три (золото, серебро, бронза)'],['бір','одна'],['екі','две'],['бес','пять']], a:0, ex:'Үш Олимпиададан үш медаль: 2008 — күміс, 2012 — алтын, 2016 — қола.', term:'барлығы — всего'},
+  {en:'Оның жеке рекорды — …', ru:'Её личный рекорд — …', o:[['15,25 метр','15,25 метра'],['6,85 метр','6,85 метра'],['10 метр','10 метров'],['25,15 метр','25,15 метра']], a:0, ex:'15,25 м — 2010 жылы. Бұл — Азия рекорды.', term:'рекорд — рекорд'},
+  {en:'2010 жылы Дохада ол кім атанды?', ru:'Кем она стала в 2010 году в Дохе?', o:[['жабық ғимараттағы әлем чемпионы','чемпионкой мира в помещении'],['Еуропа чемпионы','чемпионкой Европы'],['жаттықтырушы','тренером'],['әнші','певицей']], a:0, ex:'Әлем чемпионы — чемпион мира. Жабық ғимарат — закрытое помещение.', term:'әлем чемпионы — чемпион мира'},
+  {en:'Ольга Рыпакованың бойы қанша?', ru:'Какой у неё рост?', o:[['183 см','183 см'],['163 см','163 см'],['193 см','193 см'],['153 см','153 см']], a:0, ex:'Бойы — рост. Биік бой секіруге көмектеседі.', term:'бойы — рост'},
+  {en:'Ольга Рыпакова кәсіби спорттан қай жылы кетті?', ru:'В каком году она завершила профессиональную карьеру?', o:[['2023 жылы','в 2023 году'],['2012 жылы','в 2012 году'],['2016 жылы','в 2016 году'],['әлі де жарысады','всё ещё выступает']], a:0, ex:'2023 жылы ақпанда спорттан кететінін жариялады.', term:'кәсіби — профессиональный'},
+  {en:'Ольга Рыпакова — Қазақстанның …', ru:'Ольга Рыпакова — … Казахстана.', o:[['еңбек сіңірген спорт шебері','заслуженный мастер спорта'],['президенті','президент'],['ақыны','поэт'],['ғарышкері','космонавт']], a:0, ex:'Еңбек сіңірген спорт шебері — заслуженный мастер спорта.', term:'спорт шебері — мастер спорта'}]},
+
+ {id:'2', en:'Тұсаукесер дайындау', ru:'Как подготовить презентацию (тұсаукесер)', qs:[
+  {en:'«Тұсаукесер» деген сөз нені білдіреді?', ru:'Что значит «тұсаукесер» в этом задании?', o:[['таныстыру, презентация','презентация, представление'],['жарыс','соревнование'],['ойын','игра'],['сабақ кестесі','расписание']], a:0, ex:'Бұл жерде тұсаукесер — презентация: жиналған ақпаратты сыныпқа таныстыру.', term:'тұсаукесер — презентация'},
+  {en:'Тұсаукесерді немен бастаймыз?', ru:'С чего начинаем презентацию?', o:[['Сәлемдесіп, тақырыпты айтамыз','здороваемся и называем тему'],['Медальдардан','с медалей'],['Қорытындыдан','с вывода'],['Сұрақтан','с вопроса']], a:0, ex:'«Құрметті сыныптастар! Менің тұсаукесерімнің тақырыбы — Ольга Рыпакова».', term:'құрметті — уважаемый'},
+  {en:'Дұрыс ретті таңда.', ru:'Выбери правильный порядок.', o:[['кіріспе → өмірбаяны → жетістіктері → қорытынды','вступление → биография → достижения → вывод'],['қорытынды → кіріспе → жетістіктері','вывод → вступление → достижения'],['жетістіктері → қорытынды → өмірбаяны','достижения → вывод → биография'],['тек суреттер','только фотографии']], a:0, ex:'Кіріспе — вступление, өмірбаяны — биография, жетістіктері — достижения, қорытынды — вывод.', term:'жетістік — достижение'},
+  {en:'Қорытындыға қай сөйлем сәйкес келеді?', ru:'Какое предложение подходит для вывода?', o:[['Ольга Рыпакова — барлық жастарға үлгі.','Ольга Рыпакова — пример для всей молодёжи.'],['Ол 1984 жылы туған.','Она родилась в 1984 году.'],['Оның бойы 183 см.','Её рост 183 см.'],['Ол Өскеменде тұрады.','Она живёт в Усть-Каменогорске.']], a:0, ex:'Қорытындыда ойыңды айтасың: неге ол үлгі, сен одан не үйрендің.', term:'үлгі — пример'},
+  {en:'Тұсаукесерді қалай аяқтаймыз?', ru:'Как заканчиваем презентацию?', o:[['Назарларыңызға рахмет!','Спасибо за внимание!'],['Сау болыңыз, мен кеттім.','До свидания, я ушёл.'],['Бітті.','Всё.'],['Сұрақ жоқ па?','Вопросов нет?']], a:0, ex:'«Назарларыңызға рахмет!» — «Спасибо за внимание!».', term:'назар — внимание'},
+  {en:'«Оны сыныпта қорға» дегені — …', ru:'«Защити её в классе» значит…', o:[['сыныпқа айтып беріп, сұрақтарға жауап бер','расскажи классу и ответь на вопросы'],['ешкімге көрсетпе','никому не показывай'],['мұғалімге жібер','отправь учителю'],['қағазға жаз','напиши на бумаге']], a:0, ex:'Қорғау — защищать: сөйлеп шығып, сұрақтарға жауап беру.', term:'қорғау — защищать'}]},
+
+ {id:'3', en:'17-тапсырма: сөйлемдерді толықтыр', ru:'Задание 17: дополни предложения (что было на уроке)', qs:[
+  {en:'«Маған … қиын болды». Қай нұсқа дұрыс?', ru:'«Мне было трудно …». Какой вариант верный?', o:[['етістіктерге жұрнақтарды сәйкестендіру','подбирать суффиксы к глаголам'],['ұйықтау','спать'],['тамақ ішу','есть'],['үйге бару','идти домой']], a:0, ex:'Сабақта не қиын болды? Мысалы: «Маған бұрынғы өткен шақтың жұрнақтарын сәйкестендіру қиын болды».', term:'қиын — трудно'},
+  {en:'«Мен … тапсырмаларын орындадым». Не қоямыз?', ru:'«Я выполнил задания …». Что вставляем?', o:[['жазылым мен айтылым','по письму и говорению'],['ертең','завтра'],['ешқандай','никакие'],['кеше түнде','вчера ночью']], a:0, ex:'Мысалы: «Мен жазылым мен айтылым тапсырмаларын орындадым» немесе «жұмбақ шешу тапсырмаларын».', term:'орындау — выполнять'},
+  {en:'«Мен … екенін түсіндім». Қай нұсқа сәйкес?', ru:'«Я понял, что …». Какой вариант подходит?', o:[['ұлттық спорт ойындарының пайдалы','национальные спортивные игры полезны'],['ұйықтаудың','сна'],['түсіндім','понял'],['ертең сабақ жоқ','завтра нет уроков']], a:0, ex:'«екенін» алдында сын есім/зат есім тұрады: «Мен ұлттық спорт ойындарының пайдалы екенін түсіндім».', term:'түсіну — понимать'},
+  {en:'«Мен … үйрендім». Қай нұсқа дұрыс?', ru:'«Я научился …». Какой вариант верный?', o:[['өтініш жазуды','писать заявление'],['өтініш жазу','писать заявление (без окончания)'],['өтініш жазды','написал заявление'],['өтініш жазамын','напишу заявление']], a:0, ex:'«үйрендім» алдында -ды/-ді/-ну/-ні жалғауы бар сөз: жазуды, секіруді, сөйлеуді.', term:'үйрену — учиться'},
+  {en:'«Мені … таңғалдырды». Қай нұсқа сәйкес?', ru:'«Меня удивило …». Что подходит?', o:[['көкпарға бір үйір жылқы тігілгені','что на кокпар ставили целый табун лошадей'],['мектепке бару','идти в школу'],['үй тапсырмасы жоқ','нет домашки'],['таңғалдым','удивился']], a:0, ex:'15-тапсырмада: ата-бабаларымыз көкпарға бір үйір жылқы, 900-ге дейін қой берген екен. «Мені бұрын көкпарға бір үйір жылқы тігілгені таңғалдырды».', term:'таңғалу — удивляться'},
+  {en:'Қай сөйлем грамматикалық дұрыс?', ru:'Какое предложение грамматически правильное?', o:[['Мені Ольга Рыпакованың жетістіктері таңғалдырды.','Меня удивили достижения Ольги Рыпаковой.'],['Мен Ольга Рыпакованың жетістіктері таңғалдырды.','(ошибка: Мен вместо Мені)'],['Маған Ольга Рыпакова таңғалдырдым.','(ошибка в окончании)'],['Мені Ольга Рыпакова таңғалдым.','(ошибка в окончании)']], a:0, ex:'«таңғалдырды» алдында — Мені (меня). «Қиын болды» алдында — Маған (мне). «Үйрендім, түсіндім, орындадым» алдында — Мен (я).', term:'Мен / Маған / Мені'},
+  {en:'«Маған» сөзі қай сөйлемге сәйкес?', ru:'К какому предложению подходит «Маған» (мне)?', o:[['… тапсырма қиын болды.','… задание было трудным.'],['… тапсырманы орындадым.','… выполнил задание.'],['… бәрі таңғалдырды.','… всё удивило.'],['… жаңа сөздерді үйрендім.','… выучил новые слова.']], a:0, ex:'Маған қиын болды (мне было трудно). Мен орындадым, Мені таңғалдырды, Мен үйрендім.', term:'маған — мне'}]}
+];
+const CHEAT = [
+ ['16','Ольга Рыпакова: тұсаукесер үлгісі',[
+  '<b>Кіріспе.</b> Құрметті сыныптастар! Менің тұсаукесерімнің тақырыбы — «Ольга Рыпакова». <i>(Уважаемые одноклассники! Тема моей презентации — «Ольга Рыпакова».)</i>',
+  '<b>Өмірбаяны.</b> Ольга Рыпакова 1984 жылы 30 қарашада Өскемен қаласында туған. Ол — жеңіл атлетикашы, Қазақстанның еңбек сіңірген спорт шебері. Алдымен жетісайыспен айналысқан, кейін үш қадамдап секіруді таңдаған. <i>(Родилась 30 ноября 1984 года в Усть-Каменогорске. Легкоатлетка, заслуженный мастер спорта. Сначала занималась семиборьем, потом выбрала тройной прыжок.)</i>',
+  '<b>Жетістіктері.</b> 2008 жылы Пекин Олимпиадасында күміс, 2012 жылы Лондонда алтын, 2016 жылы Рио-де-Жанейрода қола медаль алды. 2010 жылы жабық ғимараттағы әлем чемпионы атанды. Оның рекорды — 15,25 метр. <i>(Серебро в Пекине 2008, золото в Лондоне 2012, бронза в Рио 2016. Чемпионка мира в помещении 2010. Рекорд — 15,25 м.)</i>',
+  '<b>Қорытынды.</b> Ольга Рыпакова — еңбекқор, мықты спортшы. Ол барлық жастарға үлгі. Назарларыңызға рахмет! <i>(Трудолюбивая, сильная спортсменка, пример для молодёжи. Спасибо за внимание!)</i>']],
+ ['17','Сөйлемдерді толықтыр: үлгі',[
+  'Маған <b>бұрынғы өткен шақтың жұрнақтарын сәйкестендіру</b> қиын болды. <i>(Мне было трудно подбирать суффиксы давнопрошедшего времени.)</i>',
+  'Мен <b>жазылым мен айтылым</b> тапсырмаларын орындадым. <i>(Я выполнил задания по письму и говорению.)</i>',
+  'Мен <b>ұлттық спорт ойындарының пайдалы</b> екенін түсіндім. <i>(Я понял, что национальные игры полезны.)</i>',
+  'Мен <b>өтініш жазуды</b> үйрендім. <i>(Я научился писать заявление.)</i>',
+  'Мені <b>ата-бабаларымыздың көкпарға бір үйір жылқы тіккені</b> таңғалдырды. <i>(Меня удивило, что предки ставили на кокпар целый табун лошадей.)</i>',
+  'Запомни: <b>Мен</b> + орындадым / түсіндім / үйрендім · <b>Маған</b> + қиын болды · <b>Мені</b> + таңғалдырды.']]
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let showRu = store.get('arsenKz109_ru', true);
+let run = null;
+const praise = ['Отлично, Арсен!','В точку!','Так держать!','Жарайсың!','Верно!','Чётко!'];
+const oops   = ['Почти! Запомни:','Не беда, разберём:','Тут ловушка:','Смотри, как правильно:'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){ ['home','quiz','results','cheat'].forEach(s=> $('#'+s).hidden = s!==id); window.scrollTo({top:0}); }
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const best = store.get('arsenKz109_best', {});
+  const total = LEVELS.reduce((n,l)=>n+l.qs.length,0);
+  $('#totalQ').textContent = total + ' заданий';
+  const el = $('#levels'); el.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b = document.createElement('button'); b.className='lvl'; b.type='button';
+    const bs = best[l.id];
+    b.innerHTML = `<span class="code">${esc(l.id)}</span><span class="t">${esc(l.en)}</span><span class="r">${esc(l.ru)}</span>
+      <span class="meta"><span>${l.qs.length} заданий</span>${bs!=null?`<span class="best">рекорд ${bs}%</span>`:'<span>не пройдено</span>'}</span>`;
+    b.onclick = ()=> startRun({name:l.id+' · '+l.en, key:l.id, qs:l.qs.map(q=>({...q,lvl:l.id}))});
+    el.appendChild(b);
+  });
+  const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
+  const bb = best['final'];
+  boss.innerHTML = `<span class="code">ТЕСТ</span><span class="grow"><span class="t">Итоговый тест</span><br>
+    <span class="r">20 случайных заданий из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
+    <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
+  boss.onclick = ()=>{
+    const all = LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id})));
+    startRun({name:'Итоговый тест', key:'final', qs:shuffle(all).slice(0,20), noShuffle:true});
+  };
+  el.appendChild(boss);
+  $('#ruToggle').checked = showRu;
+}
+
+/* ---------- QUIZ ---------- */
+function startRun(cfg){
+  run = {...cfg, qs: cfg.noShuffle ? cfg.qs : shuffle(cfg.qs), i:0, score:0, streak:0, bestStreak:0, xp:0, wrong:[]};
+  $('#qLevelName').textContent = run.name;
+  show('quiz'); renderQ();
+}
+function ruLine(t){ return showRu && t ? `<p class="qru">${esc(t)}</p>` : ''; }
+function renderQ(){
+  const q = run.qs[run.i], n = run.qs.length;
+  $('#qCount').textContent = (run.i+1)+'/'+n;
+  $('#qBar').style.width = (run.i/n*100)+'%';
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  const card = $('#qCard'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const tag = `<div class="qtag"><span class="label">Часть ${esc(q.lvl)}</span><span class="label">${q.t==='sort'?'распредели':'выбери ответ'}</span></div>`;
+  if(q.t==='sort') return renderSort(q, card, tag);
+  let opts = q.o.map((o,idx)=>({o,idx}));
+  if(!q.fixed) opts = shuffle(opts);
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="opts">${opts.map((x,k)=>`<button type="button" class="opt" data-idx="${x.idx}"><span class="k">${'ABCDE'[k]}</span><span class="ot">${esc(x.o[0])}${showRu?`<small>${esc(x.o[1])}</small>`:''}</span></button>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint">Клавиши 1–${opts.length} для ответа, Enter — дальше</span><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> answerMC(q, +b.dataset.idx));
+  $('#nextBtn').onclick = next;
+}
+function answerMC(q, idx){
+  const ok = idx===q.a;
+  $('#qCard').querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true; const i=+b.dataset.idx;
+    if(i===q.a) b.classList.add('correct'); else if(i===idx) b.classList.add('wrong');
+  });
+  grade(q, ok, q.o[q.a][0] + (q.o[q.a][1]!==q.o[q.a][0] ? ' — '+q.o[q.a][1] : ''));
+}
+function renderSort(q, card, tag){
+  const items = shuffle(q.items.map((it,k)=>({it,k})));
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="sort">${items.map(x=>`<div class="srow" data-k="${x.k}"><span class="it">${esc(x.it[0])}${showRu?`<small>${esc(x.it[1])}</small>`:''}</span>
+      <span class="seg" role="group">${q.cats.map((c,ci)=>`<button type="button" data-c="${ci}" title="${esc(c[1])}">${esc(c[0])}</button>`).join('')}</span></div>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint" id="sortHint">Выбери вариант для каждой строки</span>
+      <span style="display:flex;gap:10px"><button class="btn primary" id="checkBtn" type="button" disabled>Проверить</button><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></span></div>`;
+  const choice = {};
+  card.querySelectorAll('.srow').forEach(row=>{
+    row.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=>{
+      if(row.dataset.done) return;
+      row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      choice[row.dataset.k] = +b.dataset.c;
+      $('#checkBtn').disabled = Object.keys(choice).length < q.items.length;
+    });
+  });
+  $('#checkBtn').onclick = ()=>{
+    let right=0;
+    card.querySelectorAll('.srow').forEach(row=>{
+      row.dataset.done='1'; const it=q.items[+row.dataset.k]; const good = choice[row.dataset.k]===it[2];
+      row.classList.add(good?'ok':'no'); if(good) right++;
+      else row.insertAdjacentHTML('beforeend', `<span class="fix">Правильно: ${esc(q.cats[it[2]][0])} (${esc(q.cats[it[2]][1])})</span>`);
+      row.querySelectorAll('.seg button').forEach(x=>x.disabled=true);
+    });
+    $('#checkBtn').hidden = true;
+    const ok = right===q.items.length;
+    grade(q, ok, q.items.map(it=>it[0]+' → '+q.cats[it[2]][0]).join('; '), `${right} из ${q.items.length} верно. `);
+  };
+  $('#nextBtn').onclick = next;
+}
+function grade(q, ok, correctText, prefix=''){
+  if(ok){ run.score++; run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak); run.xp += 10 + Math.min(run.streak,5)*2; }
+  else { run.streak=0; run.wrong.push({q, correctText}); }
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  $('#fbBox').innerHTML = `<div class="fb ${ok?'good':'bad'}"><span class="v">${ok?pick(praise):pick(oops)}</span>
+    <p>${esc(prefix)}${esc(q.ex)}</p>${q.term?`<span class="term">${esc(q.term)}</span>`:''}</div>`;
+  const nb = $('#nextBtn'); nb.hidden=false; nb.textContent = run.i===run.qs.length-1 ? 'Результат →' : 'Дальше →'; nb.focus({preventScroll:true});
+}
+function next(){ run.i++; if(run.i>=run.qs.length) return finish(); renderQ(); }
+
+document.addEventListener('keydown', e=>{
+  if($('#quiz').hidden) return;
+  const nb = $('#nextBtn');
+  if(e.key==='Enter' && nb && !nb.hidden){ e.preventDefault(); next(); return; }
+  const n = parseInt(e.key,10);
+  if(n>=1){ const b = $('#qCard').querySelectorAll('.opt')[n-1]; if(b && !b.disabled) b.click(); }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  const n = run.qs.length, pct = Math.round(run.score/n*100);
+  const mark = pct>=85?5:pct>=65?4:pct>=40?3:2;
+  $('#qBar').style.width='100%';
+  const best = store.get('arsenKz109_best', {});
+  const isRecord = best[run.key]==null || pct>best[run.key];
+  if(!run.isRetry && isRecord){ best[run.key]=pct; store.set('arsenKz109_best', best); }
+  $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
+  $('#rLevel').textContent = run.name;
+  $('#rTitle').textContent = mark===5?'Арсен, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
+  $('#rMsg').textContent = run.wrong.length ? 'Ниже все ошибки с правильными ответами. Прочитай их и нажми «Повторить ошибки» — пройди, пока не будет 100%.' : 'Ни одной ошибки. Переходи к следующей части или к Мини-СОР.';
+  $('#rNums').innerHTML = `<span class="pill">${run.score} из ${n} верно</span><span class="pill">+${run.xp} XP</span><span class="pill streak">лучшая серия ×${run.bestStreak}</span>${(!run.isRetry && isRecord)?'<span class="pill" style="border-color:var(--good);color:var(--good)">новый рекорд</span>':''}`;
+  $('#mistWrap').hidden = !run.wrong.length; $('#retryMist').hidden = !run.wrong.length;
+  $('#mistList').innerHTML = run.wrong.map(w=>`<div class="mi"><div class="label">Часть ${esc(w.q.lvl)}</div><div class="q">${esc(w.q.en)}</div>
+    ${showRu&&w.q.ru?`<div class="e">${esc(w.q.ru)}</div>`:''}<div class="a">✓ ${esc(w.correctText)}</div><div class="e">${esc(w.q.ex)}</div></div>`).join('');
+  show('results');
+}
+$('#retryMist').onclick = ()=>{ const qs = run.wrong.map(w=>w.q); const name=run.name; const key=run.key; startRun({name:'Работа над ошибками · '+name, key, qs}); run.isRetry=true; };
+$('#retryAll').onclick = ()=>{ const base = run.key==='final' ? null : LEVELS.find(l=>l.id===run.key);
+  if(base) startRun({name:base.id+' · '+base.en, key:base.id, qs:base.qs.map(q=>({...q,lvl:base.id}))});
+  else { const all = LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id}))); startRun({name:'Итоговый тест', key:'final', qs:shuffle(all).slice(0,20), noShuffle:true}); } };
+$('#toHome').onclick = ()=>{ renderHome(); show('home'); };
+$('#quitBtn').onclick = ()=>{ renderHome(); show('home'); };
+
+/* ---------- CHEAT SHEET ---------- */
+$('#cheatBody').innerHTML = CHEAT.map(([code,title,pts])=>`<div class="cs"><h3><span class="code">${code}</span>${esc(title)}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+$('#openCheat').onclick = ()=> show('cheat');
+$('#cheatBack').onclick = ()=> show('home');
+$('#ruToggle').onchange = e=>{ showRu = e.target.checked; store.set('arsenKz109_ru', showRu); };
+
+renderHome();
+</script>
