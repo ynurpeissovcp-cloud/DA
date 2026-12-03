@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Химия 9 для Дарии — интерактивный учебник</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+<style>:root{--bg:#f4f1ea;--paper:#fffdf8;--card:#fff;--ink:#1d1b2e;--muted:#6a6780;--line:#e3ddd0;--pen:#5b3fd6;--pen-soft:#ece7ff;--ok:#1f9d63;--ok-soft:#e2f6ec;--red:#d8434f;--red-soft:#fde6e8;--amber:#e48b14;--amber-soft:#fff1dc;--teal:#0f8b8d;--teal-soft:#dcf3f3;--blue:#2f6fe0;
+--c0:#8a6cf0;--c1:#2f9ae0;--c2:#e0562f;--c3:#e0a92f;--c4:#25b28a;--c5:#d63f8c;--c6:#6c7a89;--display:"Unbounded",system-ui,sans-serif;--body:"Golos Text",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#14131c;--paper:#1c1b27;--card:#22212f;--ink:#ecebf5;--muted:#a19fb6;--line:#34324a;--pen:#a996ff;--pen-soft:#2c2650;--ok:#4fd39a;--ok-soft:#173a2b;--red:#ff7a85;--red-soft:#3d1c22;--amber:#ffb24d;--amber-soft:#3a2a12;--teal:#46c9cb;--teal-soft:#123536;--blue:#7aa6ff;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:680px;margin:0 auto;padding:16px 14px 70px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.2}
+h1{font-size:26px;margin:6px 0 10px}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:16px 0 6px}
+p{margin:0 0 10px}
+sub,sup{font-size:.7em;line-height:0}
+.f{white-space:nowrap}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.top a,.backbtn{color:var(--pen);text-decoration:none;font-weight:600;background:none;border:0;padding:6px 0}
+.hero{background:linear-gradient(135deg,#5b3fd6,#2f9ae0 60%,#25b28a);color:#fff;border-radius:22px;padding:22px 20px 20px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero h1{color:#fff;font-size:28px;margin:0 0 8px}
+.hero p{opacity:.95;margin:0 0 12px;font-size:16px}
+.hero .bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.hprog{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.hprog .tr{flex:1;height:10px;background:rgba(255,255,255,.3);border-radius:6px;overflow:hidden}
+.hprog .fl{height:100%;background:#fff;border-radius:6px;transition:width .4s}
+.chap{margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.chap .no{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:var(--display);font-size:15px;flex:none}
+.chap h2{margin:0;font-size:17px}.chap small{display:block;color:var(--muted);font-family:var(--body);font-size:13px;font-weight:400}
+.lesson{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;text-decoration:none;color:var(--ink);position:relative}
+.lesson .ic{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none;color:var(--muted)}
+.lesson.done .ic{background:var(--ok);border-color:var(--ok);color:#fff}
+.lesson.next{border-color:var(--pen);box-shadow:0 0 0 3px var(--pen-soft)}
+.lesson b{display:block;font-weight:600;line-height:1.3}.lesson span{font-size:13.5px;color:var(--muted)}
+.lesson .sc{margin-left:auto;font-size:13px;font-weight:700;color:var(--ok);flex:none}
+.tip{background:var(--amber-soft);border-radius:14px;padding:12px 14px;font-size:15px;margin:12px 0}
+/* lesson page */
+.lhead{border-radius:20px;padding:18px;color:#fff;margin-bottom:14px}
+.lhead .k{font-size:13px;opacity:.9;font-weight:600;letter-spacing:.03em}
+.lhead h1{color:#fff;margin:4px 0 6px;font-size:23px}
+.lhead p{margin:0;opacity:.95;font-size:15px}
+.steps{display:flex;gap:4px;margin:10px 0 0}
+.steps i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}.steps i.on{background:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card h2 .n{display:inline-block;background:var(--pen-soft);color:var(--pen);border-radius:8px;padding:1px 8px;font-size:13px;margin-right:6px;font-family:var(--body);font-weight:700;vertical-align:2px}
+.idea{border-left:4px solid var(--pen);background:var(--pen-soft);padding:10px 12px;border-radius:0 12px 12px 0;margin:10px 0;font-size:16px}
+.idea b{color:var(--pen)}
+.ana{background:var(--teal-soft);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15.5px}
+.ana::before{content:"💡 Аналогия. ";font-weight:700;color:var(--teal)}
+.eq{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:17px;overflow-x:auto;line-height:1.9}
+.eq div{white-space:normal;margin:2px 0}
+.en{color:var(--muted);font-style:italic;font-size:14.5px}
+.term{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:0 6px;font-size:14px;margin:1px 2px}
+.x{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;opacity:.55}
+.hl{background:var(--amber-soft);border-radius:4px;padding:0 3px}
+table.t{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--pen-soft)}
+.tbl{overflow-x:auto}
+.check{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.check .qq{font-weight:600;margin-bottom:8px}
+.check .qq::before{content:"🤔 ";}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.35}
+.opt:hover{border-color:var(--pen)}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--red);background:var(--red-soft)}
+.opt[disabled]{cursor:default}
+.exp{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:15.5px;animation:up .3s}
+.exp.good{background:var(--ok-soft)}.exp.bad{background:var(--red-soft)}
+.nextbar{display:flex;gap:10px;margin:16px 0}
+.btn{background:var(--pen);color:#fff;border:0;border-radius:14px;padding:13px 20px;font-weight:700;font-size:16px}
+.btn.sec{background:var(--card);color:var(--pen);border:1.5px solid var(--pen)}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45}
+/* quiz */
+.qcard{border:2px solid var(--pen)}
+.qtop{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.result{text-align:center}
+.result .big{font-family:var(--display);font-size:46px;color:var(--pen);margin:6px 0}
+/* widgets */
+.w{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}
+.w .wt{font-size:13px;font-weight:700;color:var(--pen);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.w .wt::before{content:"🧪 "}
+.w svg{display:block;width:100%;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px;font-weight:600}
+.chip.on{background:var(--pen);border-color:var(--pen);color:#fff}
+.chip.good{border-color:var(--ok);background:var(--ok-soft)}.chip.bad{border-color:var(--red);background:var(--red-soft)}
+.wrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.wrow label{font-weight:600;font-size:15px;min-width:110px}
+.wrow input[type=range]{flex:1;min-width:140px;accent-color:var(--pen)}
+.out{background:var(--card);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15.5px;border:1px solid var(--line)}
+.pm{display:inline-flex;align-items:center;gap:6px}
+.pm button{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
+.big3{font-family:var(--display);font-size:22px}
+.minput{width:90px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:17px;text-align:center}
+.minput.good{border-color:var(--ok);background:var(--ok-soft)}.minput.bad{border-color:var(--red);background:var(--red-soft)}
+.gloss input{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+.gl{padding:9px 2px;border-bottom:1px solid var(--line);font-size:15.5px}.gl b{color:var(--pen)}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+canvas{display:block;width:100%;border-radius:12px;background:var(--card)}
+</style></head><body><div class="wrap" id="app"></div>
+<script>/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fm(s){return String(s).replace(/\^([0-9]*[+\-−])/g,(m,c)=>"<sup>"+c.replace("-","−")+"</sup>").replace(/([A-Za-z\)\]])(\d+)/g,"$1<sub>$2</sub>")}
+const F=s=>`<span class="f">${fm(s)}</span>`;
+function rich(h){return h.replace(/<f>(.*?)<\/f>/g,(m,s)=>F(s))}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const W={};
+function wbox(el,title){el.className="w";el.innerHTML=`<div class="wt">${title}</div><div class="wb"></div>`;return el.querySelector(".wb")}
+function chips(host,items,cur,on,cls){host.innerHTML="";items.forEach((it,i)=>{const b=document.createElement("button");b.className="chip"+(i===cur?" on":"")+(cls?" "+cls:"");b.innerHTML=it;b.onclick=()=>{[...host.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");on(i)};host.appendChild(b)})}
+
+/* ================= 0.1 атом ================= */
+const ELEM={H:[1,"водород"],He:[2,"гелий"],Li:[3,"литий"],C:[6,"углерод"],N:[7,"азот"],O:[8,"кислород"],F:[9,"фтор"],Na:[11,"натрий"],Mg:[12,"магний"],Al:[13,"алюминий"],S:[16,"сера"],Cl:[17,"хлор"],K:[19,"калий"],Ca:[20,"кальций"]};
+function shells(e){const s=[];const cap=[2,8,8,8];let r=e;for(const c of cap){if(r<=0)break;s.push(Math.min(c,r));r-=c}return s}
+W.atom=(el,o)=>{const b=wbox(el,"Собери ион сам");let sym=o&&o.start||"Na",e=ELEM[sym][0];
+  b.innerHTML=`<div class="chips"></div><svg viewBox="0 0 320 240"></svg><div class="wrow"><span>Электроны:</span><span class="pm"><button data-d="-1">−</button><b class="big3" id="ne"></b><button data-d="1">+</button></span></div><div class="out"></div>`;
+  const list=o&&o.list||["Na","Mg","Al","Cl","O","S"];
+  chips(b.querySelector(".chips"),list.map(s=>s+" · "+ELEM[s][1]),list.indexOf(sym),i=>{sym=list[i];e=ELEM[sym][0];draw()});
+  b.querySelectorAll(".pm button").forEach(x=>x.onclick=()=>{e=Math.max(0,Math.min(ELEM[sym][0]+3,e+ +x.dataset.d));draw()});
+  function draw(){const p=ELEM[sym][0],sh=shells(e);let s=`<circle cx="160" cy="120" r="22" fill="var(--red)" opacity=".85"/><text x="160" y="126" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">${p}p⁺</text>`;
+    sh.forEach((n,i)=>{const r=42+i*30;s+=`<circle cx="160" cy="120" r="${r}" fill="none" stroke="var(--line)" stroke-width="2"/>`;for(let j=0;j<n;j++){const a=j/n*Math.PI*2-Math.PI/2+i*.3;s+=`<circle cx="${160+r*Math.cos(a)}" cy="${120+r*Math.sin(a)}" r="6.5" fill="${i===sh.length-1?"var(--blue)":"var(--muted)"}"/>`}});
+    b.querySelector("svg").innerHTML=s;b.querySelector("#ne").textContent=e;
+    const q=p-e,full=sh.length&&(sh[sh.length-1]===8||(sh.length===1&&sh[0]===2));
+    const ch=q===0?"0":(q>0?"+"+q:"−"+(-q)).replace(/^([+−])1$/,"$1");
+    let t=`<b>${sym}</b>: протонов ${p} (+), электронов ${e} (−). Заряд: <b>${q===0?"0 — нейтральный атом":ch}</b>.`;
+    if(q>0)t+=` Атом <b>отдал</b> ${q} e⁻ → стал <b>катионом</b> ${F(sym+"^"+(q>1?q:"")+"+")}.`;
+    if(q<0)t+=` Атом <b>принял</b> ${-q} e⁻ → стал <b>анионом</b> ${F(sym+"^"+(-q>1?-q:"")+"-")}.`;
+    t+=full?` <br>✅ Внешний слой <b>заполнен</b> (8 e⁻) — так атому «спокойно».`:` <br>Внешний слой: ${sh[sh.length-1]||0} e⁻ — не заполнен.`;
+    b.querySelector(".out").innerHTML=t}
+  draw()};
+
+/* ================= 0.2 ионная связь ================= */
+W.bond=(el)=>{const b=wbox(el,"Нажми: натрий отдаёт электрон хлору");let st=0;
+  b.innerHTML=`<svg viewBox="0 0 340 170"></svg><div class="wrow"><button class="btn">Передать электрон</button><button class="btn sec">Сначала</button></div><div class="out"></div>`;
+  const [go,rs]=b.querySelectorAll("button");
+  function draw(){const ex=st?240:118;let s=`<circle cx="80" cy="85" r="${st?34:44}" fill="#c9b8ff" opacity=".6"/><text x="80" y="92" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">Na${st?"⁺":""}</text>
+    <circle cx="250" cy="85" r="${st?50:42}" fill="#9ee0c8" opacity=".6"/><text x="250" y="92" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">Cl${st?"⁻":""}</text>`;
+    for(let i=0;i<7;i++){const a=i/8*Math.PI*2+.4;s+=`<circle cx="${250+56*Math.cos(a)}" cy="${85+56*Math.sin(a)}" r="6" fill="var(--blue)"/>`}
+    s+=`<circle cx="${ex}" cy="${st?85+56*Math.sin(7/8*Math.PI*2+.4):85}" r="7" fill="var(--amber)" style="transition:all .8s"/>`;
+    if(st)s+=`<text x="165" y="160" text-anchor="middle" font-size="14" fill="var(--red)">+ и − притягиваются → ионная связь</text>`;
+    b.querySelector("svg").innerHTML=s;
+    b.querySelector(".out").innerHTML=st?`Na отдал 1 e⁻ и стал ${F("Na^+")} (внешний слой теперь полный). Cl получил 1 e⁻ и стал ${F("Cl^-")} (теперь у него 8). Противоположные заряды притягиваются — это <b>ионная связь</b>. Так устроена соль NaCl.`:`У Na на внешнем слое <b>1</b> электрон (оранжевый) — ему проще отдать. У Cl <b>7</b> — ему не хватает одного.`}
+  go.onclick=()=>{st=1;draw()};rs.onclick=()=>{st=0;draw()};draw()};
+
+/* ================= ионы ================= */
+const ION={ "Na+":["Na",1,"натрий"],"K+":["K",1,"калий"],"Li+":["Li",1,"литий"],"NH4+":["NH4",1,"аммоний"],"H+":["H",1,"водород"],"Ag+":["Ag",1,"серебро"],
+ "Ca2+":["Ca",2,"кальций"],"Ba2+":["Ba",2,"барий"],"Mg2+":["Mg",2,"магний"],"Cu2+":["Cu",2,"медь(II)"],"Fe2+":["Fe",2,"железо(II)"],"Zn2+":["Zn",2,"цинк"],"Pb2+":["Pb",2,"свинец(II)"],
+ "Fe3+":["Fe",3,"железо(III)"],"Sr2+":["Sr",2,"стронций"],"CH3COO-":["CH3COO",-1,"ацетат"],"Al3+":["Al",3,"алюминий"],
+ "Cl-":["Cl",-1,"хлорид"],"Br-":["Br",-1,"бромид"],"I-":["I",-1,"иодид"],"NO3-":["NO3",-1,"нитрат"],"OH-":["OH",-1,"гидроксид"],
+ "SO4 2-":["SO4",-2,"сульфат"],"CO3 2-":["CO3",-2,"карбонат"],"S2-":["S",-2,"сульфид"],"O2-":["O",-2,"оксид"],"PO4 3-":["PO4",-3,"фосфат"]};
+const ionTxt=k=>{const[s,c]=ION[k];const a=Math.abs(c);return F(s+"^"+(a>1?a:"")+(c>0?"+":"-"))};
+const poly=s=>/[A-Z].*[A-Z]|[a-z]\d|\d/.test(s)&&s.length>2;
+function formula(cat,an,cn,anN){const[cs]=ION[cat],[as]=ION[an];if(cat==="H+"&&an==="OH-")return "H2O";const pp=s=>/[A-Z].*[A-Z]|\d/.test(s);const part=(s,n)=>n===1?s:(pp(s)?`(${s})${n}`:s+n);return part(cs,cn)+part(as,anN)}
+function counts(cat,an){const c=ION[cat][1],a=-ION[an][1],l=c*a/gcd(c,a);return[l/c,l/a]}
+W.formula=(el)=>{const b=wbox(el,"Конструктор формул");const cats=["Na+","K+","Ca2+","Mg2+","Al3+","Fe3+","Cu2+","NH4+"],ans=["Cl-","OH-","NO3-","SO4 2-","CO3 2-","PO4 3-","O2-"];let ci=0,ai=0;
+  b.innerHTML=`<div style="font-weight:600;font-size:14px">Катион (+):</div><div class="chips c1"></div><div style="font-weight:600;font-size:14px">Анион (−):</div><div class="chips c2"></div><div class="out"></div>`;
+  chips(b.querySelector(".c1"),cats.map(ionTxt),0,i=>{ci=i;draw()});chips(b.querySelector(".c2"),ans.map(ionTxt),0,i=>{ai=i;draw()});
+  function draw(){const c=cats[ci],a=ans[ai],[n1,n2]=counts(c,a),qc=ION[c][1],qa=-ION[a][1];
+    b.querySelector(".out").innerHTML=`Заряды: ${ionTxt(c)} и ${ionTxt(a)}. Нужно, чтобы <b>плюсов было столько же, сколько минусов</b>.<br>
+    ${n1} × (+${qc}) = +${n1*qc} и ${n2} × (−${qa}) = −${n2*qa} ✔<br>Формула: <span class="big3">${F(formula(c,a,n1,n2))}</span><br><span class="en">Лайфхак: заряды «крест-накрест» становятся индексами (потом сократи, если можно).</span>`}
+  draw()};
+
+/* ================= 0.4 классы ================= */
+W.classify=(el)=>{const b=wbox(el,"Разложи вещества по классам");const items=[["HCl","acid"],["NaOH","base"],["NaCl","salt"],["CO2","oxide"],["H2SO4","acid"],["Ca(OH)2","base"],["CuSO4","salt"],["MgO","oxide"],["HNO3","acid"],["KOH","base"],["Na2CO3","salt"],["Fe2O3","oxide"]];
+  const names={acid:"Кислота",base:"Основание",salt:"Соль",oxide:"Оксид"},why={acid:"начинается с H, дальше кислотный остаток",base:"металл + группа OH",salt:"металл + кислотный остаток",oxide:"два элемента, один из них O"};
+  let i=0,score=0;b.innerHTML=`<div class="out" style="text-align:center"><div class="big3" id="sub"></div></div><div class="chips" style="justify-content:center"></div><div class="exp" hidden></div>`;
+  function show(){const box=b.querySelector(".chips"),ex=b.querySelector(".exp");if(i>=items.length){b.querySelector("#sub").innerHTML=`Готово: ${score} из ${items.length}`;box.innerHTML="";ex.hidden=true;const r=document.createElement("button");r.className="chip";r.textContent="Ещё раз";r.onclick=()=>{i=0;score=0;show()};box.appendChild(r);return}
+    const[f,k]=items[i];b.querySelector("#sub").innerHTML=F(f);box.innerHTML="";ex.hidden=true;
+    Object.keys(names).forEach(c=>{const bt=document.createElement("button");bt.className="chip";bt.textContent=names[c];bt.onclick=()=>{if(box.dataset.l)return;box.dataset.l=1;const ok=c===k;if(ok)score++;bt.classList.add(ok?"good":"bad");ex.hidden=false;ex.className="exp "+(ok?"good":"bad");ex.innerHTML=(ok?"Верно! ":"Нет, это "+names[k].toLowerCase()+". ")+`${F(f)}: ${why[k]}.`;setTimeout(()=>{i++;delete box.dataset.l;show()},1500)};box.appendChild(bt)})}
+  show()};
+
+/* ================= 0.5 моль ================= */
+const AR={H:1,C:12,N:14,O:16,Na:23,Mg:24,Al:27,S:32,Cl:35.5,K:39,Ca:40,Fe:56,Cu:64,Zn:65,Ag:108,Ba:137,Pb:207,I:127,Br:80,P:31,Mn:55};
+function parseF(s){const st=[{}];let i=0;while(i<s.length){const ch=s[i];if(ch==="("){st.push({});i++}else if(ch===")"){i++;let n="";while(/\d/.test(s[i]))n+=s[i++];const t=st.pop(),m=+n||1;for(const k in t)st[st.length-1][k]=(st[st.length-1][k]||0)+t[k]*m}else{let e=ch;i++;while(/[a-z]/.test(s[i]||""))e+=s[i++];let n="";while(/\d/.test(s[i]||""))n+=s[i++];st[st.length-1][e]=(st[st.length-1][e]||0)+(+n||1)}}return st[0]}
+const molar=s=>{const c=parseF(s);let m=0;for(const k in c)m+=AR[k]*c[k];return m};
+W.molar=(el)=>{const b=wbox(el,"Калькулятор молярной массы");const list=["H2O","CO2","NaCl","H2SO4","CaCO3","Al2O3","Fe2O3","NaOH"];let k=0;
+  b.innerHTML=`<div class="chips"></div><div class="out" id="m1"></div><div class="wrow"><label>Масса, г:</label><input type="range" min="1" max="200" value="36" id="mm"><b id="mv"></b></div><div class="out" id="m2"></div>`;
+  chips(b.querySelector(".chips"),list.map(F),0,i=>{k=i;draw()});b.querySelector("#mm").oninput=draw;
+  function draw(){const f=list[k],c=parseF(f),M=molar(f),m=+b.querySelector("#mm").value;b.querySelector("#mv").textContent=m+" г";
+    b.querySelector("#m1").innerHTML=`M(${F(f)}) = `+Object.entries(c).map(([e,n])=>`${n>1?n+"·":""}${AR[e]}`).join(" + ")+` = <b>${M} г/моль</b><br><span class="en">(${Object.entries(c).map(([e,n])=>`${e}: ${AR[e]}`).join(", ")} — из таблицы Менделеева)</span>`;
+    b.querySelector("#m2").innerHTML=`n = m / M = ${m} / ${M} = <b>${(+(m/M).toFixed(3))} моль</b>`}
+  draw()};
+
+/* ================= 1.1 / 1.3 лампочка ================= */
+const SUBS=[{f:"NaCl",n:"поваренная соль",k:"s",ions:[["Na+",1],["Cl-",1]]},{f:"C12H22O11",n:"сахар",k:"n"},{f:"H2O",n:"дистиллированная вода",k:"n"},{f:"HCl",n:"соляная кислота",k:"s",ions:[["H+",1],["Cl-",1]]},{f:"CH3COOH",n:"уксус",k:"w",ions:[["H+",1],["CH3COO-",1]]},{f:"CuSO4",n:"медный купорос",k:"s",ions:[["Cu2+",1],["SO4 2-",1]]},{f:"C2H5OH",n:"спирт",k:"n"},{f:"NaOH",n:"щёлочь",k:"s",ions:[["Na+",1],["OH-",1]]},{f:"NH3·H2O",n:"нашатырь",k:"w",ions:[["NH4+",1],["OH-",1]]}];
+W.lamp=(el,o)=>{const b=wbox(el,"Опусти электроды в раствор");const list=o&&o.only?SUBS.filter(s=>o.only.includes(s.f)):SUBS;let k=0,raf,t=0;
+  b.innerHTML=`<div class="chips"></div><svg viewBox="0 -24 320 254"></svg><div class="out"></div>`;
+  chips(b.querySelector(".chips"),list.map(s=>s.n),0,i=>{k=i;init();text()});
+  let parts=[];
+  function init(){const s=list[k];parts=[];const N=24;for(let i=0;i<N;i++){const ion=s.k==="s"||(s.k==="w"&&i%6===0);parts.push({x:70+Math.random()*180,y:110+Math.random()*95,ion,pos:i%2===0,vx:0})}}
+  function frame(){t++;const s=list[k],bright=s.k==="s"?1:s.k==="w"?.35:0;let h=`<line x1="100" y1="20" x2="220" y2="20" stroke="var(--muted)" stroke-width="3"/><line x1="100" y1="20" x2="100" y2="150" stroke="var(--muted)" stroke-width="3"/><line x1="220" y1="20" x2="220" y2="150" stroke="var(--muted)" stroke-width="3"/>
+      <circle cx="160" cy="20" r="${16}" fill="${bright?`rgba(255,200,40,${.25+bright*.75})`:"var(--card)"}" stroke="var(--muted)" stroke-width="2"/>${bright?`<circle cx="160" cy="20" r="${30*bright+6}" fill="rgba(255,210,60,${.25*bright})"/>`:""}
+      <rect x="60" y="95" width="200" height="120" rx="10" fill="rgba(80,160,255,.12)" stroke="var(--line)" stroke-width="2"/><rect x="94" y="80" width="12" height="80" fill="#888"/><rect x="214" y="80" width="12" height="80" fill="#888"/><text x="100" y="76" text-anchor="middle" font-size="14" fill="var(--blue)">−</text><text x="220" y="76" text-anchor="middle" font-size="14" fill="var(--red)">+</text>`;
+    parts.forEach(p=>{if(p.ion){p.x+=(p.pos?-1:1)*.6*(bright>0.5?1:.6);if(p.x<70)p.x=250;if(p.x>250)p.x=70}else{p.x+=Math.sin(t/20+p.y)*.3}p.y+=Math.sin(t/15+p.x)*.2;
+      h+=p.ion?`<circle cx="${p.x}" cy="${p.y}" r="7" fill="${p.pos?"var(--red)":"var(--blue)"}"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">${p.pos?"+":"−"}</text>`:`<ellipse cx="${p.x}" cy="${p.y}" rx="9" ry="6" fill="var(--muted)" opacity=".55"/>`});
+    b.querySelector("svg").innerHTML=h;raf=requestAnimationFrame(frame)}
+  function text(){const s=list[k];b.querySelector(".out").innerHTML=s.k==="s"?`💡 <b>Ярко горит!</b> ${F(s.f)} в воде распадается на ионы: ${s.ions.map(([i])=>ionTxt(i)).join(" и ")}. Плюсы плывут к «−», минусы к «+» — это и есть ток. <b>Сильный электролит.</b>`:s.k==="w"?`🔅 <b>Еле светит.</b> На ионы распалась только малая часть молекул ${F(s.f)}, остальные целые (серые). <b>Слабый электролит.</b>`:`⚫ <b>Не горит.</b> ${s.n[0].toUpperCase()+s.n.slice(1)} в воде остаётся целыми молекулами (серые), ионов нет — нечему нести заряд. <b>Неэлектролит.</b>`}
+  init();text();frame();el._stop=()=>cancelAnimationFrame(raf)};
+
+/* ================= 1.2 диссоциация ================= */
+const DIS=[["HCl","acid",[["H+",1],["Cl-",1]]],["HNO3","acid",[["H+",1],["NO3-",1]]],["H2SO4","acid",[["H+",2],["SO4 2-",1]]],["NaOH","base",[["Na+",1],["OH-",1]]],["Ca(OH)2","base",[["Ca2+",1],["OH-",2]]],["KOH","base",[["K+",1],["OH-",1]]],["NaCl","salt",[["Na+",1],["Cl-",1]]],["Al2(SO4)3","salt",[["Al3+",2],["SO4 2-",3]]],["K3PO4","salt",[["K+",3],["PO4 3-",1]]],["Fe(NO3)3","salt",[["Fe3+",1],["NO3-",3]]]];
+W.dissoc=(el)=>{const b=wbox(el,"Брось вещество в воду");let k=0;
+  b.innerHTML=`<div class="chips"></div><div class="out"></div>`;
+  chips(b.querySelector(".chips"),DIS.map(d=>F(d[0])),0,i=>{k=i;draw()});
+  function draw(){const[f,cl,io]=DIS[k],nm={acid:"Кислота → всегда даёт H⁺",base:"Основание → всегда даёт OH⁻",salt:"Соль → катион металла + кислотный остаток"};
+    let bub="";io.forEach(([i,n])=>{for(let j=0;j<n;j++)bub+=`<span class="chip" style="background:${ION[i]&&ION[i][1]>0?"var(--red-soft)":"var(--teal-soft)"};animation:up .5s ${j*.15}s both">${ionTxt(i)}</span>`});
+    b.querySelector(".out").innerHTML=`<div class="eq"><div>${F(f)} → ${io.map(([i,n])=>(n>1?n:"")+ionTxt(i)).join(" + ")}</div></div><div class="chips">${bub}</div><b>${nm[cl]}</b><br><span class="en">Проверка: сумма зарядов = ${io.map(([i,n])=>n+"·("+(ION[i][1]>0?"+":"")+ION[i][1]+")").join(" + ")} = 0 ✔</span>${f==="H2SO4"?`<br><span class="en">По шагам: ${F("H2SO4")} → ${F("H^+")} + ${F("HSO4^-")}, затем ${F("HSO4^-")} ⇄ ${F("H^+")} + ${F("SO4^2-")}</span>`:""}`}
+  draw()};
+
+/* ================= pH ================= */
+const PHC=["#e3242b","#ec4a25","#f17a23","#f6a821","#f5d01f","#c9d42a","#8bc53f","#3fae49","#2a9d7f","#2a8db0","#2f6fc0","#3d4fb3","#4b3c9c","#5a2f86","#5a2070"];
+W.ph=(el)=>{const b=wbox(el,"Шкала pH и универсальный индикатор");const ex={1:"желудочный сок, HCl",2:"лимонный сок",3:"уксус, газировка",4:"томатный сок",5:"кофе",6:"молоко",7:"чистая вода",8:"морская вода",9:"пищевая сода",10:"мыло",11:"нашатырь (аммиак)",12:"известковая вода",13:"средство для труб",14:"NaOH (щёлочь)"};
+  b.innerHTML=`<div style="display:flex;height:34px;border-radius:10px;overflow:hidden">${PHC.map((c,i)=>`<div style="flex:1;background:${c};color:#fff;font-size:11px;display:grid;place-items:center;font-weight:700">${i}</div>`).join("")}</div><div class="wrow"><input type="range" min="0" max="14" value="7" id="ph"></div><div class="out"></div>`;
+  const r=b.querySelector("#ph");r.oninput=draw;function draw(){const v=+r.value;b.querySelector(".out").innerHTML=`<div style="display:flex;gap:12px;align-items:center"><div style="width:44px;height:60px;border-radius:0 0 14px 14px;background:${PHC[v]};flex:none;border:2px solid var(--line)"></div><div><b>pH = ${v}</b> — ${v<7?"<b>кислая</b> среда: ионов H⁺ больше, чем OH⁻":v>7?"<b>щелочная</b> (основная) среда: OH⁻ больше, чем H⁺":"<b>нейтральная</b>: H⁺ и OH⁻ поровну"}<br><span class="en">Например: ${ex[v]||"сильная кислота"}</span></div></div>`}draw()};
+
+/* ================= 1.3 степень диссоциации ================= */
+W.alpha=(el)=>{const b=wbox(el,"100 молекул в стакане");b.innerHTML=`<div class="wrow"><label>Распалось:</label><input type="range" min="0" max="100" value="30" id="al"></div><svg viewBox="0 0 300 150"></svg><div class="out"></div>`;
+  const r=b.querySelector("#al");r.oninput=draw;const ord=[...Array(100).keys()].sort(()=>Math.random()-.5);
+  function draw(){const a=+r.value;let s="";for(let i=0;i<100;i++){const x=15+(i%20)*14.2,y=15+Math.floor(i/20)*28,d=ord[i]<a;s+=d?`<circle cx="${x-3}" cy="${y}" r="4.5" fill="var(--red)"/><circle cx="${x+4}" cy="${y+6}" r="4.5" fill="var(--blue)"/>`:`<ellipse cx="${x}" cy="${y+3}" rx="6.5" ry="5" fill="var(--muted)" opacity=".6"/>`}
+    b.querySelector("svg").innerHTML=s;const kind=a>30?["сильный","strong","var(--ok)"]:a>=3?["средней силы","medium","var(--amber)"]:["слабый","weak","var(--red)"];
+    b.querySelector(".out").innerHTML=`α = распавшиеся / все = ${a} / 100 = <b>${a}%</b> → <b style="color:${kind[2]}">${kind[0]} электролит</b> <span class="en">(${kind[1]})</span><br><span class="en">Серые — целые молекулы, красно-синие — пара ионов.</span>`}draw()};
+
+/* ================= растворимость и реакции обмена ================= */
+const INSOL={"Ag+":["Cl-","Br-","I-","CO3 2-","PO4 3-","S2-","OH-"],"Ba2+":["SO4 2-","CO3 2-","PO4 3-"],"Ca2+":["CO3 2-","PO4 3-"],"Mg2+":["CO3 2-","PO4 3-","OH-"],"Cu2+":["OH-","CO3 2-","PO4 3-","S2-"],"Fe2+":["OH-","CO3 2-","PO4 3-","S2-"],"Fe3+":["OH-","PO4 3-"],"Zn2+":["OH-","CO3 2-","PO4 3-","S2-"],"Pb2+":["I-","SO4 2-","CO3 2-","OH-","PO4 3-","S2-","Cl-"],"Al3+":["OH-","PO4 3-"]};
+const PCOL={"AgCl":["белый","#f4f4f4"],"AgBr":["кремовый","#f3e7b5"],"AgI":["жёлтый","#f2d22e"],"Ag3PO4":["жёлтый","#f2d22e"],"Ag2CO3":["белый","#f4f4f4"],"AgOH":["бурый (Ag₂O)","#6b4a2a"],"BaSO4":["белый","#f4f4f4"],"BaCO3":["белый","#f4f4f4"],"Ba3(PO4)2":["белый","#f4f4f4"],"CaCO3":["белый","#f4f4f4"],"Ca3(PO4)2":["белый","#f4f4f4"],"MgCO3":["белый","#f4f4f4"],"Mg(OH)2":["белый","#f4f4f4"],"Cu(OH)2":["голубой","#3d8fe0"],"CuCO3":["зелёно-голубой","#4fb3a0"],"Fe(OH)2":["серо-зелёный","#6f8f5a"],"Fe(OH)3":["бурый","#9a4a1c"],"FeCO3":["белый","#e8e8d8"],"Zn(OH)2":["белый","#f4f4f4"],"ZnCO3":["белый","#f4f4f4"],"PbI2":["ярко-жёлтый","#f7d417"],"PbSO4":["белый","#f4f4f4"],"PbCl2":["белый","#f4f4f4"],"PbCO3":["белый","#f4f4f4"],"Pb(OH)2":["белый","#f4f4f4"],"Al(OH)3":["белый студенистый","#f0f0f0"],"FePO4":["желтоватый","#efe2a0"],"AlPO4":["белый","#f4f4f4"]};
+const SCOL={"CuSO4":"rgba(40,130,255,.35)","CuCl2":"rgba(40,170,200,.35)","FeCl3":"rgba(220,150,30,.35)","FeSO4":"rgba(140,200,120,.3)","Fe(NO3)3":"rgba(220,150,30,.3)"};
+const REAG={"NaCl":["Na+","Cl-"],"KI":["K+","I-"],"KBr":["K+","Br-"],"Pb(NO3)2":["Pb2+","NO3-"],"AgNO3":["Ag+","NO3-"],"BaCl2":["Ba2+","Cl-"],"Na2SO4":["Na+","SO4 2-"],"Na2CO3":["Na+","CO3 2-"],"K3PO4":["K+","PO4 3-"],"HCl":["H+","Cl-"],"H2SO4":["H+","SO4 2-"],"HNO3":["H+","NO3-"],"NaOH":["Na+","OH-"],"KOH":["K+","OH-"],"CuSO4":["Cu2+","SO4 2-"],"FeCl3":["Fe3+","Cl-"],"FeSO4":["Fe2+","SO4 2-"],"CaCl2":["Ca2+","Cl-"],"MgCl2":["Mg2+","Cl-"],"AlCl3":["Al3+","Cl-"],"NH4Cl":["NH4+","Cl-"],"KNO3":["K+","NO3-"],"ZnSO4":["Zn2+","SO4 2-"]};
+const nameOf=f=>({"NaCl":"хлорид натрия","KI":"иодид калия","KBr":"бромид калия","Pb(NO3)2":"нитрат свинца","AgNO3":"нитрат серебра","BaCl2":"хлорид бария","Na2SO4":"сульфат натрия","Na2CO3":"карбонат натрия (сода)","K3PO4":"фосфат калия","HCl":"соляная кислота","H2SO4":"серная кислота","HNO3":"азотная кислота","NaOH":"гидроксид натрия","KOH":"гидроксид калия","CuSO4":"сульфат меди","FeCl3":"хлорид железа(III)","FeSO4":"сульфат железа(II)","CaCl2":"хлорид кальция","MgCl2":"хлорид магния","AlCl3":"хлорид алюминия","NH4Cl":"хлорид аммония","KNO3":"нитрат калия","ZnSO4":"сульфат цинка"}[f]||f);
+function kind(c,a){if(c==="H+"&&a==="OH-")return"water";if(c==="H+"&&a==="CO3 2-")return"co2";if(c==="NH4+"&&a==="OH-")return"nh3";if((c==="Fe3+"||c==="Al3+")&&a==="CO3 2-")return"hyd";if(INSOL[c]&&INSOL[c].includes(a))return"ppt";return"aq"}
+function ionStr(k,n){return (n>1?n:"")+ionTxt(k)}
+function react(f1,f2){const[c1,a1]=REAG[f1],[c2,a2]=REAG[f2];if(f1===f2||c1===c2||a1===a2)return{none:true,same:true};
+  const n=(c,a)=>counts(c,a);const R1=n(c1,a1),R2=n(c2,a2),P1=n(c1,a2),P2=n(c2,a1);
+  let best=null;for(let k1=1;k1<=6&&!best;k1++)for(let k2=1;k2<=6&&!best;k2++){const x=k1*R1[0]/P1[0],y=k1*R1[1]/P2[1],z=k2*R2[0]/P2[0],w=k2*R2[1]/P1[1];if(Number.isInteger(x)&&Number.isInteger(y)&&x===w&&y===z)best=[k1,k2,x,y]}
+  const[k1,k2,k3,k4]=best,K1=kind(c1,a2),K2=kind(c2,a1);
+  if(K1==="hyd"||K2==="hyd")return{hyd:true};
+  const prodTxt=(c,a,cnt,kd,k)=>{const co=k>1?k:"";if(kd==="water")return co+F("H2O");if(kd==="co2")return co+F("CO2")+"↑ + "+co+F("H2O");if(kd==="nh3"){const kk=k*cnt[0];return (kk>1?kk:"")+F("NH3")+"↑ + "+(kk>1?kk:"")+F("H2O")}const fo=formula(c,a,cnt[0],cnt[1]);return co+F(fo)+(kd==="ppt"?"↓":"")};
+  const mol=`${k1>1?k1:""}${F(f1)} + ${k2>1?k2:""}${F(f2)} → ${prodTxt(c1,a2,P1,K1,k3)} + ${prodTxt(c2,a1,P2,K2,k4)}`;
+  const L=[[c1,k1*R1[0]],[a1,k1*R1[1]],[c2,k2*R2[0]],[a2,k2*R2[1]]];
+  const molec=(c,a,cnt,kd,k)=>kd==="aq"?null:{c,a,cnt,kd,k};
+  const pm=[molec(c1,a2,P1,K1,k3),molec(c2,a1,P2,K2,k4)].filter(Boolean);
+  if(!pm.length)return{none:true,mol,L};
+  const used={};pm.forEach(p=>{used[p.c]=(used[p.c]||0)+p.k*p.cnt[0];used[p.a]=(used[p.a]||0)+p.k*p.cnt[1]});
+  const full=L.map(([i,n])=>`<span class="${used[i]?"":"x"}">${ionStr(i,n)}</span>`).join(" + ")+" → "+pm.map(p=>prodTxt(p.c,p.a,p.cnt,p.kd,p.k)).join(" + ")+[[c1,a2,P1,K1,k3],[c2,a1,P2,K2,k4]].filter(p=>p[3]==="aq").map(([c,a,cnt,kd,k])=>` + <span class="x">${ionStr(c,k*cnt[0])}</span> + <span class="x">${ionStr(a,k*cnt[1])}</span>`).join("");
+  let g=0;Object.values(used).forEach(v=>g=gcd(g,v));pm.forEach(p=>g=gcd(g,p.k));
+  const left=Object.entries(used).map(([i,v])=>ionStr(i,v/g)).join(" + ");const right=pm.map(p=>prodTxt(p.c,p.a,p.cnt,p.kd,p.k/g)).join(" + ");
+  return{mol,full,net:left+" → "+right,pm,spect:L.filter(([i])=>!used[i]).map(([i])=>i)}}
+W.mixer=(el,o)=>{const b=wbox(el,o&&o.title||"Смешай два раствора");const list=o&&o.list||["Pb(NO3)2","KI","AgNO3","NaCl","BaCl2","Na2SO4","Na2CO3","HCl","NaOH","CuSO4","FeCl3","KNO3"];let A=0,B=1;
+  b.innerHTML=`<div style="font-weight:600;font-size:14px">Пробирка 1:</div><div class="chips c1"></div><div style="font-weight:600;font-size:14px">Пробирка 2:</div><div class="chips c2"></div><svg viewBox="0 0 320 170"></svg><div class="out"></div>`;
+  chips(b.querySelector(".c1"),list.map(F),A,i=>{A=i;draw()});chips(b.querySelector(".c2"),list.map(F),B,i=>{B=i;draw()});
+  function draw(){const f1=list[A],f2=list[B],r=react(f1,f2);
+    let col="rgba(80,160,255,.12)";[f1,f2].forEach(f=>{if(SCOL[f])col=SCOL[f]});
+    let s=`<path d="M110 30 L110 140 Q110 160 160 160 Q210 160 210 140 L210 30" fill="${col}" stroke="var(--muted)" stroke-width="3"/>`;
+    const out=b.querySelector(".out");
+    if(r.same){b.querySelector("svg").innerHTML=s;out.innerHTML="Выбери два <b>разных</b> раствора (с разными ионами).";return}
+    if(r.hyd){b.querySelector("svg").innerHTML=s;out.innerHTML="Здесь идёт сложная реакция (гидролиз, такая соль не существует в воде). Это за пределами урока — выбери другую пару.";return}
+    if(r.pm){r.pm.forEach(p=>{if(p.kd==="ppt"){const fo=formula(p.c,p.a,p.cnt[0],p.cnt[1]);const pc=PCOL[fo]||["осадок","#eee"];s+=`<path d="M113 128 Q160 120 207 128 L207 140 Q207 157 160 157 Q113 157 113 140 Z" fill="${pc[1]}" stroke="#999" stroke-width="1"/>`;for(let i=0;i<14;i++)s+=`<circle cx="${120+Math.random()*80}" cy="${60+Math.random()*60}" r="${1.5+Math.random()*2}" fill="${pc[1]}" stroke="#aaa" stroke-width=".5"/>`}
+      if(p.kd==="co2"||p.kd==="nh3")for(let i=0;i<16;i++)s+=`<circle cx="${120+Math.random()*80}" cy="${40+Math.random()*100}" r="${2+Math.random()*4}" fill="none" stroke="var(--blue)" stroke-width="1.5"><animate attributeName="cy" from="${150-Math.random()*20}" to="35" dur="${1+Math.random()*1.5}s" repeatCount="indefinite"/></circle>`;
+      if(p.kd==="water")s+=`<text x="160" y="100" text-anchor="middle" font-size="13" fill="var(--teal)">нейтрализация, тепло</text>`})}
+    b.querySelector("svg").innerHTML=s;
+    if(r.none){out.innerHTML=`<b>Ничего не произошло.</b> Если «обменять партнёров», все новые вещества тоже растворимы — ионы просто плавают вместе. Реакция <b>не идёт</b> (нет осадка, газа или воды).<div class="eq"><div>${r.mol.replace("→","⇸")}</div></div>`;return}
+    const what=r.pm.map(p=>p.kd==="ppt"?`выпал <b>осадок</b> ${F(formula(p.c,p.a,p.cnt[0],p.cnt[1]))} (${(PCOL[formula(p.c,p.a,p.cnt[0],p.cnt[1])]||["",""])[0]})`:p.kd==="water"?`образовалась <b>вода</b> (слабый электролит)`:p.kd==="co2"?`выделился <b>газ</b> ${F("CO2")} (пузырьки)`:`выделился <b>газ</b> ${F("NH3")} (резкий запах)`).join(", ");
+    out.innerHTML=`<b>Реакция идёт!</b> Причина: ${what}.<div class="eq"><div><span class="en">Молекулярное:</span><br>${r.mol}</div><div><span class="en">Полное ионное:</span><br>${r.full}</div><div><span class="en">Сокращённое (net ionic):</span><br><b>${r.net}</b></div></div><span class="en">Зачёркнуты <b>ионы-наблюдатели</b> (spectator ions): они были до и остались после — в реакции не участвуют.</span>`}
+  draw()};
+
+/* ================= 1.6 гидролиз ================= */
+const HSALT=[["NaCl","NaOH",1,"HCl",1],["Na2CO3","NaOH",1,"H2CO3",0],["NH4Cl","NH3·H2O",0,"HCl",1],["K2SO4","KOH",1,"H2SO4",1],["CuSO4","Cu(OH)2",0,"H2SO4",1],["CH3COONa","NaOH",1,"CH3COOH",0],["AlCl3","Al(OH)3",0,"HCl",1],["KNO3","KOH",1,"HNO3",1],["K2S","KOH",1,"H2S",0],["FeCl3","Fe(OH)3",0,"HCl",1]];
+W.hydro=(el)=>{const b=wbox(el,"Чья соль сильнее? Определи среду");let k=0,st=0;
+  b.innerHTML=`<div class="chips"></div><div class="out"></div>`;
+  chips(b.querySelector(".chips"),HSALT.map(h=>F(h[0])),0,i=>{k=i;st=0;draw()});
+  function draw(){const[s,ba,bs,ac,as]=HSALT[k],o=b.querySelector(".out");
+    const env=bs&&as?["нейтральная","7","var(--ok)",7]:bs?["щелочная","> 7","#3d4fb3",10]:as?["кислая","< 7","var(--red)",4]:["?","",""];
+    let h=`<div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap"><div class="out" style="flex:1;margin:0">👨 «Папа»-основание:<br><b>${F(ba)}</b><br>${st>=1?(bs?"<b style='color:var(--ok)'>сильное</b>":"<b style='color:var(--red)'>слабое</b>"):"<button class='chip' data-s>сильное?</button>"}</div><div class="out" style="flex:1;margin:0">👩 «Мама»-кислота:<br><b>${F(ac)}</b><br>${st>=1?(as?"<b style='color:var(--ok)'>сильная</b>":"<b style='color:var(--red)'>слабая</b>"):""}</div></div>`;
+    if(st>=1)h+=`<div style="display:flex;gap:12px;align-items:center;margin-top:10px"><div style="width:40px;height:54px;border-radius:0 0 12px 12px;background:${PHC[env[3]]};border:2px solid var(--line);flex:none"></div><div>Среда: <b style="color:${env[2]}">${env[0]}</b>, pH ${env[1]}.<br><span class="en">${bs&&as?"Оба сильные — никто не реагирует с водой, гидролиза нет.":`«Побеждает» сильный родитель: ${bs?"основание → щелочная":"кислота → кислая"}. Гидролиз идёт по слабому иону (${bs?"аниону":"катиону"}).`}</span></div></div>`;
+    else h+=`<div style="margin-top:8px"><button class="btn sec" data-s>Показать силу родителей</button></div>`;
+    o.innerHTML=h;o.querySelectorAll("[data-s]").forEach(x=>x.onclick=()=>{st=1;draw()})}
+  draw()};
+
+/* ================= 2.1 пламя ================= */
+W.flame=(el)=>{const b=wbox(el,"Пламенная проба: внеси соль в огонь");const L=[["Li+","малиново-красный","#e0204a"],["Na+","жёлтый","#ffc21a"],["K+","фиолетовый","#a46bff"],["Ca2+","кирпично-красный","#e2582a"],["Sr2+","красный","#ff2a2a"],["Ba2+","жёлто-зелёный","#9ed43a"],["Cu2+","сине-зелёный","#22c3a0"]];let k=-1;
+  b.innerHTML=`<div class="chips"></div><svg viewBox="0 0 200 180"></svg><div class="out">Выбери ион.</div>`;
+  chips(b.querySelector(".chips"),L.map(l=>l[0]==="Sr2+"?F("Sr^2+"):ionTxt(l[0])),-1,i=>{k=i;draw()});
+  function draw(){const c=k<0?"#ffb02e":L[k][2];b.querySelector("svg").innerHTML=`<defs><radialGradient id="fg" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><path d="M100 20 C130 70 145 100 130 135 Q100 165 70 135 C55 100 70 70 100 20Z" fill="url(#fg)"><animate attributeName="d" dur="1.2s" repeatCount="indefinite" values="M100 20 C130 70 145 100 130 135 Q100 165 70 135 C55 100 70 70 100 20Z;M100 28 C136 72 140 104 130 135 Q100 165 70 135 C60 104 66 72 100 28Z;M100 20 C130 70 145 100 130 135 Q100 165 70 135 C55 100 70 70 100 20Z"/></path><rect x="85" y="150" width="30" height="25" fill="var(--muted)"/>`;
+    if(k>=0)b.querySelector(".out").innerHTML=`${k===4?F("Sr^2+"):ionTxt(L[k][0])} окрашивает пламя в <b style="color:${L[k][2]}">${L[k][1]}</b> цвет. Так в фейерверках получают цвета!`}
+  draw()};
+
+/* ================= 2.3 детектив ================= */
+const UNK=[["NaCl","Na+","Cl-"],["BaCl2","Ba2+","Cl-"],["CuSO4","Cu2+","SO4 2-"],["FeCl3","Fe3+","Cl-"],["Na2CO3","Na+","CO3 2-"],["KI","K+","I-"],["FeSO4","Fe2+","SO4 2-"],["K3PO4","K+","PO4 3-"]];
+W.detective=(el)=>{const b=wbox(el,"Химик-детектив: что в пробирке?");let u,log=[];const tests=["NaOH","AgNO3","BaCl2","HCl","пламя"];
+  b.innerHTML=`<div class="out" id="lg"></div><div style="font-weight:600;font-size:14px;margin-top:8px">Добавить реактив:</div><div class="chips t"></div><div style="font-weight:600;font-size:14px;margin-top:8px">Твой ответ — это…</div><div class="chips g"></div><div class="exp" hidden></div><button class="btn sec" style="margin-top:8px">Новая загадка</button>`;
+  const flameC={"Na+":"жёлтое","K+":"фиолетовое","Ba2+":"жёлто-зелёное","Cu2+":"сине-зелёное","Fe3+":"без особого цвета","Fe2+":"без особого цвета"};
+  function obs(t){const[f,c,a]=u;if(t==="пламя")return`Пламя: <b>${flameC[c]||"обычное"}</b>.`;const r=react(f,t);if(r.same)return"Ничего не видно.";if(r.none)return"Ничего не видно.";if(r.hyd)return"Сложная реакция.";
+    return r.pm.map(p=>p.kd==="ppt"?(()=>{const fo=formula(p.c,p.a,p.cnt[0],p.cnt[1]);return`Выпал <b>${(PCOL[fo]||["",""])[0]} осадок</b>.`})():p.kd==="co2"?"Бурлит! <b>Пузырьки газа</b> без запаха.":p.kd==="water"?"Видимых изменений нет (стало тепло).":"Резкий <b>запах аммиака</b>.").join(" ")}
+  function newU(){u=UNK[Math.floor(Math.random()*UNK.length)];log=[];render();const ex=b.querySelector(".exp");ex.hidden=true;
+    chips(b.querySelector(".g"),UNK.map(x=>F(x[0])),-1,i=>{const ok=UNK[i][0]===u[0];ex.hidden=false;ex.className="exp "+(ok?"good":"bad");ex.innerHTML=ok?`🎉 Верно, это ${F(u[0])}! Улики: ${log.length} опыт(а).`:`Нет. Проверь улики ещё раз: какие ионы дают такие признаки?`})}
+  function render(){b.querySelector("#lg").innerHTML=log.length?log.map(l=>`🔬 ${l}`).join("<br>"):"В пробирке бесцветный или окрашенный раствор неизвестной соли. Добавляй реактивы и смотри на признаки."+(SCOL[u[0]]?" <br>Раствор <b>окрашен</b>.":" <br>Раствор <b>бесцветный</b>.")}
+  chips(b.querySelector(".t"),tests.map(t=>t==="пламя"?"🔥 пламя":F(t)),-1,i=>{const t=tests[i];log.push(`${t==="пламя"?"Пламенная проба":"+ "+F(t)}: ${obs(t)}`);render()});
+  b.querySelector(".btn").onclick=newU;newU()};
+
+/* ================= 2.4 бутерброды ================= */
+W.sandwich=(el)=>{const b=wbox(el,"Бутербродная фабрика");b.innerHTML=`<div class="wrow"><label>🍞 Хлеб, ломтиков:</label><input type="range" min="0" max="12" value="10" id="br"><b id="bv"></b></div><div class="wrow"><label>🧀 Сыр, ломтиков:</label><input type="range" min="0" max="10" value="3" id="ch"><b id="cv"></b></div><div class="out"></div>`;
+  const br=b.querySelector("#br"),ch=b.querySelector("#ch");br.oninput=ch.oninput=draw;
+  function draw(){const B=+br.value,C=+ch.value,n=Math.min(Math.floor(B/2),C);b.querySelector("#bv").textContent=B;b.querySelector("#cv").textContent=C;
+    const lim=Math.floor(B/2)<C?"хлеб":Math.floor(B/2)>C?"сыр":"оба сразу";
+    b.querySelector(".out").innerHTML=`Рецепт: <b>2 хлеба + 1 сыр → 1 бутерброд</b><br><div style="font-size:24px;letter-spacing:2px;margin:6px 0">${"🥪".repeat(n)||"—"}</div>Получилось: <b>${n}</b>. Закончился первым: <b>${lim}</b> — это <b>limiting reagent</b> (недостаток).<br>Осталось: ${B-2*n} хлеба, ${C-n} сыра — это <b>excess</b> (избыток).`}draw()};
+
+/* ================= 3 частицы ================= */
+W.particles=(el,o)=>{const b=wbox(el,"Симулятор столкновений");const cv=document.createElement("canvas");
+  b.innerHTML=`<div class="wrow"><label>🌡 Температура</label><input type="range" min="1" max="10" value="3" id="tp"></div><div class="wrow"><label>🧪 Концентрация</label><input type="range" min="4" max="40" value="14" id="cc"></div>${o&&o.cat?`<div class="wrow"><label>⚗ Катализатор</label><button class="chip" id="ct">выключен</button></div>`:""}<div class="out" id="ps"></div>`;
+  b.insertBefore(cv,b.querySelector("#ps"));cv.width=600;cv.height=300;const g=cv.getContext("2d");let P=[],cat=false,made=0,t0=performance.now(),hits=0,raf;
+  const tp=b.querySelector("#tp"),cc=b.querySelector("#cc");
+  function reset(){P=[];made=0;hits=0;t0=performance.now();const n=+cc.value;for(let i=0;i<n;i++)P.push({x:Math.random()*600,y:Math.random()*300,a:Math.random()*6.28,t:i%2,p:0});for(let i=0;i<n;i++)P[i].t=i%2}
+  tp.oninput=()=>{};cc.oninput=reset;const ct=b.querySelector("#ct");if(ct)ct.onclick=()=>{cat=!cat;ct.textContent=cat?"включён":"выключен";ct.classList.toggle("on",cat)};
+  const dark=matchMedia("(prefers-color-scheme:dark)").matches;
+  function step(){const T=+tp.value,sp=1+T*.55;g.clearRect(0,0,600,300);
+    for(const p of P){if(p.p)continue;p.x+=Math.cos(p.a)*sp;p.y+=Math.sin(p.a)*sp;if(p.x<8||p.x>592){p.a=Math.PI-p.a;p.x=Math.max(8,Math.min(592,p.x))}if(p.y<8||p.y>292){p.a=-p.a;p.y=Math.max(8,Math.min(292,p.y))}}
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const A=P[i],B=P[j];if(A.p||B.p||A.t===B.t||A.t===2||B.t===2)continue;const d=Math.hypot(A.x-B.x,A.y-B.y);if(d<20){hits++;const Ea=cat?2.5:5.5,E=T+Math.random()*4;if(E>Ea){A.p=1;B.p=1;made++;P.push({x:(A.x+B.x)/2,y:(A.y+B.y)/2,a:Math.random()*6.28,t:2,p:0,flash:20})}else{const t=A.a;A.a=B.a;B.a=t}}}
+    P=P.filter(p=>!p.p);for(const p of P){if(p.t===2){p.x+=Math.cos(p.a)*sp*.6;p.y+=Math.sin(p.a)*sp*.6;if(p.x<8||p.x>592)p.a=Math.PI-p.a;if(p.y<8||p.y>292)p.a=-p.a}
+      g.beginPath();g.arc(p.x,p.y,p.t===2?11:9,0,7);g.fillStyle=p.t===0?"#e0562f":p.t===1?"#2f6fe0":"#25b28a";g.fill();if(p.flash){g.beginPath();g.arc(p.x,p.y,9+p.flash,0,7);g.strokeStyle="rgba(255,200,0,"+p.flash/20+")";g.lineWidth=3;g.stroke();p.flash--}}
+    const sec=(performance.now()-t0)/1000;b.querySelector("#ps").innerHTML=`🔴 + 🔵 → 🟢 продукт. Столкновений: <b>${hits}</b>, удачных (реакций): <b>${made}</b>.<br>Скорость ≈ <b>${(made/Math.max(sec,1)).toFixed(1)}</b> реакций/сек ${made>0&&P.filter(p=>p.t<2).length<2?" — реагенты закончились! Сдвинь концентрацию, чтобы начать заново.":""}`;
+    raf=requestAnimationFrame(step)}
+  reset();step();el._stop=()=>cancelAnimationFrame(raf)};
+
+/* ================= энергия активации ================= */
+W.energy=(el)=>{const b=wbox(el,"Горка энергии активации");let cat=false;b.innerHTML=`<svg viewBox="0 0 320 200"></svg><div class="wrow"><button class="chip">Добавить катализатор</button></div><div class="out"></div>`;
+  const bt=b.querySelector("button");bt.onclick=()=>{cat=!cat;bt.textContent=cat?"Убрать катализатор":"Добавить катализатор";bt.classList.toggle("on",cat);draw()};
+  function draw(){const h=cat?95:40;b.querySelector("svg").innerHTML=`<line x1="30" y1="185" x2="310" y2="185" stroke="var(--muted)"/><line x1="30" y1="185" x2="30" y2="10" stroke="var(--muted)"/><text x="36" y="20" font-size="11" fill="var(--muted)">энергия</text>
+    <path d="M30 130 L90 130 C140 130 140 40 160 40 C180 40 180 160 230 160 L310 160" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M30 130 L90 130 C140 130 140 ${h} 160 ${h} C180 ${h} 180 160 230 160 L310 160" fill="none" stroke="var(--pen)" stroke-width="4" style="transition:all .5s"/>
+    <line x1="160" y1="130" x2="160" y2="${h}" stroke="var(--amber)" stroke-width="2"/><text x="166" y="${(130+h)/2+4}" font-size="13" fill="var(--amber)" font-weight="700">Eₐ</text>
+    <text x="45" y="122" font-size="12" fill="var(--ink)">реагенты</text><text x="240" y="152" font-size="12" fill="var(--ink)">продукты</text>`;
+    b.querySelector(".out").innerHTML=cat?`С катализатором «горка» <b>ниже</b>: больше молекул могут перепрыгнуть — реакция быстрее. Сам катализатор в конце <b>не расходуется</b>.`:`Чтобы реагировать, молекулы должны «перепрыгнуть горку» — <b>энергию активации</b> Eₐ. Не хватило энергии — отскочили ни с чем.`}draw()};
+
+/* ================= 4.1 равновесие ================= */
+W.equil=(el)=>{const b=wbox(el,"Две комнаты: A ⇄ B");const cv=document.createElement("canvas");cv.width=600;cv.height=260;b.appendChild(cv);const o=document.createElement("div");o.className="out";b.appendChild(o);
+  const rb=document.createElement("div");rb.className="wrow";rb.innerHTML=`<button class="chip">Начать заново</button>`;b.appendChild(rb);
+  const g=cv.getContext("2d");let A,hist,raf,tk;function reset(){A=Array.from({length:60},()=>({x:Math.random()*270+10,y:Math.random()*130+10,r:0}));hist=[];tk=0}rb.querySelector("button").onclick=reset;
+  function step(){tk++;if(tk%3===0)A.forEach(p=>{if(p.r===0&&Math.random()<.012)p.r=1;else if(p.r===1&&Math.random()<.006)p.r=0});
+    A.forEach(p=>{const tx=p.r?310:10;if(p.x<tx||p.x>tx+280)p.x+=(tx+140-p.x)*.05;p.x+=(Math.random()-.5)*3;p.y+=(Math.random()-.5)*3;p.x=Math.max(tx-2,Math.min(tx+282,p.x));p.y=Math.max(8,Math.min(148,p.y))});
+    const nb=A.filter(p=>p.r).length;if(tk%6===0){hist.push(nb);if(hist.length>140)hist.shift()}
+    g.clearRect(0,0,600,260);g.fillStyle="rgba(224,86,47,.08)";g.fillRect(0,0,295,156);g.fillStyle="rgba(47,111,224,.08)";g.fillRect(305,0,295,156);
+    A.forEach(p=>{g.beginPath();g.arc(p.x,p.y,6,0,7);g.fillStyle=p.r?"#2f6fe0":"#e0562f";g.fill()});
+    g.strokeStyle="#999";g.beginPath();g.moveTo(0,250);g.lineTo(600,250);g.stroke();
+    g.strokeStyle="#e0562f";g.lineWidth=2.5;g.beginPath();hist.forEach((v,i)=>{const x=i*4.2,y=250-(60-v)/60*85;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+    g.strokeStyle="#2f6fe0";g.beginPath();hist.forEach((v,i)=>{const x=i*4.2,y=250-v/60*85;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.lineWidth=1;
+    o.innerHTML=`🔴 A: <b>${60-nb}</b> · 🔵 B: <b>${nb}</b>. Каждая частица A иногда превращается в B (прямая реакция), а B — обратно в A (обратная).<br>${hist.length>80?"<b>Числа почти не меняются</b>, хотя превращения не прекращаются! Это и есть <b>динамическое равновесие</b>: скорость A→B = скорость B→A.":"Сначала B быстро растёт… следи за графиком."}`;raf=requestAnimationFrame(step)}
+  reset();step();el._stop=()=>cancelAnimationFrame(raf)};
+
+/* ================= 4.2 Ле Шателье ================= */
+const LCH=[{eq:"N2(g) + 3H2(g) ⇄ 2NH3(g)",fmt:"N2 + 3H2 ⇄ 2NH3",l:4,r:2,dh:"exo",R:["N2","H2"],P:["NH3"]},{eq:"2SO2 + O2 ⇄ 2SO3",fmt:"2SO2 + O2 ⇄ 2SO3",l:3,r:2,dh:"exo",R:["SO2","O2"],P:["SO3"]},{eq:"H2 + I2 ⇄ 2HI",fmt:"H2 + I2 ⇄ 2HI",l:2,r:2,dh:"endo",R:["H2","I2"],P:["HI"]},{eq:"N2O4 ⇄ 2NO2",fmt:"N2O4 ⇄ 2NO2",l:1,r:2,dh:"endo",R:["N2O4"],P:["NO2"]}];
+W.lechat=(el)=>{const b=wbox(el,"Нажми на рычаг — куда сдвинется равновесие?");let k=0;
+  b.innerHTML=`<div class="chips"></div><div class="out" id="eqh"></div><div class="chips act"></div><svg viewBox="0 0 320 110"></svg><div class="out" id="res">Выбери воздействие.</div>`;
+  chips(b.querySelector(".chips"),LCH.map(x=>F(x.fmt)),0,i=>{k=i;head();acts();tilt(0)});
+  function head(){const x=LCH[k];b.querySelector("#eqh").innerHTML=`<div class="eq" style="margin:0"><div>${F(x.fmt)} &nbsp; ${x.dh==="exo"?"+ Q (тепло выделяется, экзо)":"− Q (тепло поглощается, эндо)"}</div></div><span class="en">Газов слева: ${x.l} моль, справа: ${x.r} моль.</span>`}
+  function tilt(d){const a=d*12;b.querySelector("svg").innerHTML=`<polygon points="160,100 148,80 172,80" fill="var(--muted)"/><g transform="rotate(${a} 160 78)" style="transition:transform .6s"><rect x="40" y="72" width="240" height="8" rx="4" fill="var(--pen)"/><text x="60" y="64" font-size="14" fill="var(--red)" font-weight="700">реагенты</text><text x="210" y="64" font-size="14" fill="var(--blue)" font-weight="700">продукты</text></g>${d?`<text x="160" y="20" text-anchor="middle" font-size="16" fill="var(--ok)" font-weight="700">${d>0?"сдвиг → (вправо)":"сдвиг ← (влево)"}</text>`:d===0?"":""}`}
+  function acts(){const x=LCH[k];const A=[["➕ добавить "+F(x.R[0]),()=>[1,`Добавили реагент — системе его «слишком много», она его расходует: равновесие <b>вправо</b>, продукта станет больше.`]],["➖ забрать "+F(x.P[0]),()=>[1,`Забрали продукт — система восполняет потерю: <b>вправо</b>. (Так на заводе выводят аммиак, чтобы реакция шла дальше.)`]],["➕ добавить "+F(x.P[0]),()=>[-1,`Продукта стало много — система его «съедает»: <b>влево</b>.`]],["🔼 давление",()=>x.l===x.r?[0,`Газов слева и справа поровну (${x.l} = ${x.r}) — давление на равновесие <b>не влияет</b>.`]:x.l>x.r?[1,`Сжали — система уменьшает число молекул газа: идёт туда, где газов меньше (${x.r} &lt; ${x.l}) → <b>вправо</b>.`]:[-1,`Сжали — система идёт туда, где газов меньше (${x.l} &lt; ${x.r}) → <b>влево</b>.`]],["🔥 нагреть",()=>x.dh==="exo"?[-1,`Реакция экзотермическая (тепло — как продукт). Нагрели — системе «жарко», она идёт в сторону, где тепло поглощается → <b>влево</b>.`]:[1,`Реакция эндотермическая (тепло — как реагент). Нагрели — равновесие <b>вправо</b>.`]],["❄ охладить",()=>x.dh==="exo"?[1,`Охладили экзотермическую — система «греется», выделяя тепло → <b>вправо</b>.`]:[-1,`Охладили эндотермическую → <b>влево</b>.`]],["⚗ катализатор",()=>[0,`Катализатор ускоряет <b>обе</b> реакции одинаково — равновесие наступает быстрее, но <b>не сдвигается</b>.`]]];
+    const h=b.querySelector(".act");h.innerHTML="";A.forEach(([t,f])=>{const bt=document.createElement("button");bt.className="chip";bt.innerHTML=t;bt.onclick=()=>{const[d,m]=f();tilt(d);b.querySelector("#res").innerHTML=(d===0?"⚖ <b>Не сдвигается.</b> ":"")+m};h.appendChild(bt)})}
+  head();acts();tilt(0)};
+
+/* ================= 5.1 степени окисления ================= */
+const OXQ=[{f:"K2CO3",x:"C",known:[["K",2,1],["O",3,-2]],ch:0,ans:4},{f:"H2SO4",x:"S",known:[["H",2,1],["O",4,-2]],ch:0,ans:6},{f:"HNO3",x:"N",known:[["H",1,1],["O",3,-2]],ch:0,ans:5},{f:"NH3",x:"N",known:[["H",3,1]],ch:0,ans:-3},{f:"KMnO4",x:"Mn",known:[["K",1,1],["O",4,-2]],ch:0,ans:7},{f:"Fe2O3",x:"Fe",known:[["O",3,-2]],ch:0,ans:3,n:2},{f:"H2S",x:"S",known:[["H",2,1]],ch:0,ans:-2},{f:"SO4^2-",x:"S",known:[["O",4,-2]],ch:-2,ans:6},{f:"HSO4^-",x:"S",known:[["H",1,1],["O",4,-2]],ch:-1,ans:6},{f:"Cr2O7^2-",x:"Cr",known:[["O",7,-2]],ch:-2,ans:6,n:2}];
+W.oxnum=(el)=>{const b=wbox(el,"Найди степень окисления");let k=0;b.innerHTML=`<div class="chips"></div><div class="out"></div>`;chips(b.querySelector(".chips"),OXQ.map(q=>F(q.f)),0,i=>{k=i;draw()});
+  function draw(){const q=OXQ[k],n=q.n||1;const s=q.known.map(([e,c,v])=>`${c}·(${v>0?"+":""}${v})`).join(" + ");
+    const o=b.querySelector(".out");o.innerHTML=`<b>${F(q.f)}</b>: ищем x у <b>${q.x}</b>.<br>Знаем: ${q.known.map(([e,c,v])=>`${e} = ${v>0?"+":""}${v}`).join(", ")}. Сумма всех = <b>${q.ch}</b> ${q.ch?"(это ион — сумма равна его заряду)":"(вещество нейтрально)"}.<div class="eq"><div>${s} + ${n>1?n+"x":"x"} = ${q.ch}</div></div><div class="wrow">x = <input class="minput" inputmode="numeric"> <button class="btn sec">Проверить</button></div><div class="exp" hidden></div>`;
+    const inp=o.querySelector("input"),ex=o.querySelector(".exp");o.querySelector("button").onclick=()=>{const v=+inp.value.replace("−","-").replace("+","");const ok=v===q.ans;inp.className="minput "+(ok?"good":"bad");ex.hidden=false;ex.className="exp "+(ok?"good":"bad");
+      const sum=q.known.reduce((a,[e,c,vv])=>a+c*vv,0);ex.innerHTML=ok?`Верно! ${q.x}${q.ans>0?"+":""}${q.ans}. Проверка: ${sum} + ${n>1?n+"·":""}(${q.ans}) = ${q.ch} ✔`:`Пока нет. Посчитай известное: ${s} = ${sum}. Тогда ${n>1?n+"x":"x"} = ${q.ch} − (${sum}) = ${q.ch-sum}${n>1?", x = "+(q.ch-sum)+" : "+n:""}.`}}
+  draw()};
+
+/* ================= 5.2 перенос электронов ================= */
+const ETR=[{l:"2Mg + O2 → 2MgO",red:"Mg",ox:"O2",r:"Mg⁰ → Mg⁺² + 2e⁻",o:"O₂⁰ + 4e⁻ → 2O⁻²",ne:2},{l:"Zn + CuSO4 → ZnSO4 + Cu",red:"Zn",ox:"Cu²⁺",r:"Zn⁰ → Zn⁺² + 2e⁻",o:"Cu⁺² + 2e⁻ → Cu⁰",ne:2},{l:"2Na + Cl2 → 2NaCl",red:"Na",ox:"Cl2",r:"Na⁰ → Na⁺¹ + 1e⁻",o:"Cl₂⁰ + 2e⁻ → 2Cl⁻¹",ne:1}];
+W.etrans=(el)=>{const b=wbox(el,"Кто отдаёт, кто забирает?");let k=0,st=0;b.innerHTML=`<div class="chips"></div><svg viewBox="0 0 320 120"></svg><div class="wrow"><button class="btn">▶ Перенести электроны</button></div><div class="out"></div>`;
+  chips(b.querySelector(".chips"),ETR.map(e=>F(e.l)),0,i=>{k=i;st=0;draw()});b.querySelector(".btn").onclick=()=>{st=1;draw()};
+  function draw(){const e=ETR[k];let s=`<circle cx="70" cy="60" r="38" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/><text x="70" y="67" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">${fm(e.red)}</text><circle cx="250" cy="60" r="38" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/><text x="250" y="67" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">${fm(e.ox)}</text>`;
+    for(let i=0;i<e.ne;i++)s+=`<circle cx="${st?230+i*14:88+i*14}" cy="${st?24:24}" r="7" fill="var(--blue)" style="transition:all 1s ${i*.15}s"/><text x="${st?230+i*14:88+i*14}" y="28" text-anchor="middle" font-size="9" fill="#fff" style="transition:all 1s ${i*.15}s">e</text>`;
+    if(st)s+=`<path d="M110 40 Q160 0 210 40" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="var(--blue)"/></marker></defs>`;
+    b.querySelector("svg").innerHTML=s;b.querySelector(".out").innerHTML=st?`<div class="eq"><div>${e.r} — <b>окисление</b> (отдал e⁻, заряд вырос)</div><div>${e.o} — <b>восстановление</b> (принял e⁻, заряд уменьшился)</div></div><b style="color:var(--amber)">${fm(e.red)}</b> — <b>восстановитель</b> (reducing agent): отдаёт электроны.<br><b style="color:var(--teal)">${fm(e.ox)}</b> — <b>окислитель</b> (oxidizing agent): забирает электроны.`:`Реакция: <b>${F(e.l)}</b>. Нажми кнопку.`}
+  draw()};
+
+/* ================= 5.3 электронный баланс ================= */
+const BAL=[{t:"Al + Cl2 → AlCl3",a:["Al⁰ → Al⁺³","Cl₂⁰ → 2Cl⁻¹"],e:[3,2],res:"2Al + 3Cl2 → 2AlCl3"},{t:"Fe²⁺ + Cl2 → Fe³⁺ + Cl⁻",a:["Fe⁺² → Fe⁺³","Cl₂⁰ → 2Cl⁻¹"],e:[1,2],res:"2Fe²⁺ + Cl2 → 2Fe³⁺ + 2Cl⁻"},{t:"KMnO4 + HCl → MnCl2 + Cl2 + KCl + H2O",a:["Mn⁺⁷ → Mn⁺²","2Cl⁻¹ → Cl₂⁰"],e:[5,2],res:"2KMnO4 + 16HCl → 2MnCl2 + 5Cl2 + 2KCl + 8H2O"},{t:"Cu + HNO3(разб.) → Cu(NO3)2 + NO + H2O",a:["Cu⁰ → Cu⁺²","N⁺⁵ → N⁺²"],e:[2,3],res:"3Cu + 8HNO3 → 3Cu(NO3)2 + 2NO + 4H2O"}];
+W.balance=(el)=>{const b=wbox(el,"Электронный баланс по шагам");let k=0;b.innerHTML=`<div class="chips"></div><div class="out"></div>`;chips(b.querySelector(".chips"),BAL.map((x,i)=>"Пример "+(i+1)),0,i=>{k=i;draw()});
+  function draw(){const x=BAL[k],o=b.querySelector(".out"),[e1,e2]=x.e,L=e1*e2/gcd(e1,e2);
+    o.innerHTML=`<div class="eq"><div>${F(x.t)}</div></div><b>Шаг 1.</b> Кто поменял степень окисления:<div class="eq"><div>${x.a[0]}</div><div>${x.a[1]}</div></div><b>Шаг 2.</b> Сколько электронов? <div class="wrow">первый: <input class="minput" data-i="0"> e⁻ &nbsp; второй: <input class="minput" data-i="1"> e⁻</div>
+    <div class="s3" hidden><b>Шаг 3.</b> Наименьшее общее кратное ${e1} и ${e2}: <input class="minput" data-i="2"></div><div class="s4" hidden><b>Шаг 4.</b> Множители: ${L} : ${e1} = <b>${L/e1}</b> и ${L} : ${e2} = <b>${L/e2}</b> — это коэффициенты!<div class="eq"><div>${F(x.res)}</div></div><span class="en">Остальные атомы (H, O, K…) уравниваем обычным подсчётом в конце.</span></div><div class="exp" hidden></div><button class="btn sec" style="margin-top:6px">Проверить</button>`;
+    const ex=o.querySelector(".exp");o.querySelector("button").onclick=()=>{const v=[...o.querySelectorAll("input")].map(i=>+i.value);const ok1=v[0]===e1&&v[1]===e2;o.querySelectorAll("input")[0].className="minput "+(v[0]===e1?"good":"bad");o.querySelectorAll("input")[1].className="minput "+(v[1]===e2?"good":"bad");
+      ex.hidden=false;if(!ok1){ex.className="exp bad";ex.innerHTML="Электроны = насколько изменилась степень окисления (на один атом), умноженное на число атомов. Например, Cl₂⁰ → 2Cl⁻¹: каждый Cl на 1, атомов 2 → 2e⁻.";return}
+      o.querySelector(".s3").hidden=false;if(!o.querySelector(".s3 input").value){ex.className="exp good";ex.innerHTML="Электроны верно! Теперь НОК.";return}
+      const ok3=v[2]===L;o.querySelector(".s3 input").className="minput "+(ok3?"good":"bad");if(!ok3){ex.className="exp bad";ex.innerHTML=`НОК — самое маленькое число, которое делится и на ${e1}, и на ${e2}.`;return}
+      o.querySelector(".s4").hidden=false;ex.className="exp good";ex.innerHTML="Отдано электронов = принято. Баланс сошёлся!"}}
+  draw()};
+
+/* ================= 6.1 металлы ================= */
+W.esea=(el)=>{const b=wbox(el,"Металлическая связь: «электронный газ»");b.innerHTML=`<svg viewBox="0 0 320 170"></svg><div class="wrow"><button class="chip">⚡ Подключить батарейку</button><button class="chip">🔨 Ударить молотком</button></div><div class="out">Катионы металла сидят в решётке, а свободные электроны носятся между ними, как море.</div>`;
+  let V=0,shift=0,t=0,raf;const E=Array.from({length:30},()=>({x:Math.random()*300+10,y:Math.random()*150+10,a:Math.random()*6.3}));const [bv,bh]=b.querySelectorAll("button");
+  bv.onclick=()=>{V=!V;bv.classList.toggle("on",V);b.querySelector(".out").innerHTML=V?"Электроны дружно поплыли в одну сторону — это <b>электрический ток</b>. Поэтому металлы — проводники.":"Без напряжения электроны движутся хаотично."};
+  bh.onclick=()=>{shift=shift?0:1;b.querySelector(".out").innerHTML=shift?"Слой ионов сдвинулся — но электронный «клей» остался вокруг, связь не порвалась. Поэтому металл <b>гнётся и куётся</b>, а не крошится (malleable, ductile).":"Вернули слой на место."};
+  function f(){t++;let s="";for(let r=0;r<4;r++)for(let c=0;c<7;c++){const x=30+c*43+(r===1&&shift?21:0),y=25+r*40;s+=`<circle cx="${x}" cy="${y}" r="14" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2" style="transition:all .5s"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--amber)">+</text>`}
+    E.forEach(e=>{if(V){e.x+=2;e.y+=(Math.random()-.5)*2}else{e.a+=(Math.random()-.5)*.8;e.x+=Math.cos(e.a)*2;e.y+=Math.sin(e.a)*2}if(e.x>315)e.x=5;if(e.x<5)e.x=315;if(e.y<5)e.y=165;if(e.y>165)e.y=5;s+=`<circle cx="${e.x}" cy="${e.y}" r="4" fill="var(--blue)"/>`});
+    b.querySelector("svg").innerHTML=s;raf=requestAnimationFrame(f)}f();el._stop=()=>cancelAnimationFrame(raf)};
+const SERIES=["K","Ca","Na","Mg","Al","Zn","Fe","Ni","Sn","Pb","H","Cu","Hg","Ag","Pt","Au"];
+W.activity=(el)=>{const b=wbox(el,"Ряд активности: опусти металл");let m=5,where=0;const env=[["в кислоту HCl","H"],["в раствор CuSO₄","Cu"],["в раствор AgNO₃","Ag"],["в раствор ZnSO₄","Zn"],["в воду","water"]];
+  b.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px" class="ser"></div><div class="chips mets"></div><div class="chips env"></div><div class="out"></div>`;
+  b.querySelector(".ser").innerHTML=SERIES.map((s,i)=>`<span style="flex:1;min-width:30px;text-align:center;padding:4px 0;border-radius:6px;font-weight:700;font-size:13px;background:${s==="H"?"var(--amber-soft)":`hsl(${10+i*12} 70% ${i<6?55:i<11?62:70}%)`};color:${s==="H"?"var(--amber)":"#fff"}">${s}</span>`).join("")+`<div style="width:100%;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>← активнее, легко отдают e⁻</span><span>пассивнее →</span></div>`;
+  const mets=["Na","Mg","Al","Zn","Fe","Pb","Cu","Ag","Au"];
+  chips(b.querySelector(".mets"),mets,3,i=>{m=SERIES.indexOf(mets[i]);draw()});m=SERIES.indexOf("Zn");chips(b.querySelector(".env"),env.map(e=>e[0]),0,i=>{where=i;draw()});
+  function draw(){const M=SERIES[m],[t,ref]=env[where];let r;
+    if(ref==="water")r=m<=2?`<b>${M}</b> бурно реагирует с водой: ${F(M==="Na"?"2Na + 2H2O → 2NaOH + H2":"…")}↑ — очень активный металл.`:m<=6?`<b>${M}</b> с холодной водой почти не реагирует (только при нагревании или в виде пара).`:`<b>${M}</b> с водой не реагирует.`;
+    else{const ri=SERIES.indexOf(ref);if(M===ref)r=`Это тот же металл — ничего не происходит.`;else if(m<ri)r=`✅ <b>Реакция идёт!</b> ${M} стоит <b>левее</b> ${ref} в ряду — он активнее и вытесняет ${ref==="H"?"водород (пузырьки H₂)":ref+" из соли (металл "+ref+" оседает на пластинке)"}.${M==="Na"&&ref!=="H"?" (Правда, натрий сначала реагирует с водой раствора — это особый случай.)":""}`;
+      else r=`❌ <b>Ничего.</b> ${M} стоит <b>правее</b> ${ref} — он слабее и не может отобрать место у ${ref==="H"?"водорода":ref}.`}
+    b.querySelector(".out").innerHTML=`Опускаем <b>${M}</b> ${t}:<br>${r}`}
+  draw()};
+
+/* ================= 6.2 сплавы ================= */
+W.alloy=(el)=>{const b=wbox(el,"Сколько углерода добавить в железо?");b.innerHTML=`<div class="wrow"><label>Углерод, %:</label><input type="range" min="0" max="45" value="8" id="cr"><b id="cv"></b></div><div class="out"></div>`;
+  const r=b.querySelector("#cr");r.oninput=draw;function draw(){const c=+r.value/10;b.querySelector("#cv").textContent=c.toFixed(1)+"%";
+    const t=c===0?["Чистое железо","мягкое, гнётся, быстро ржавеет — для конструкций почти не годится"]:c<2?["Сталь (steel)","твёрдая, прочная, но ещё пластичная: мосты, машины, рельсы, ножи. Добавь хром — получится нержавейка (stainless steel)"]:["Чугун (cast iron)","очень твёрдый, но хрупкий — не куётся, зато легко отливается в формы: батареи, сковородки, решётки"];
+    b.querySelector(".out").innerHTML=`<b>${t[0]}</b>: ${t[1]}.<br><span class="en">Граница сталь/чугун — 2% углерода. Чугун: 2–4% C.</span>`}draw()};
+
+/* ================= 6.3 получение ================= */
+W.produce=(el)=>{const b=wbox(el,"Как добыть металл из руды?");const L=[["Na","NaCl","электролиз расплава","Слишком активный: никакой химический восстановитель не отберёт у него кислород/хлор. Только электрический ток."],["Al","Al₂O₃ (боксит)","электролиз расплава","Очень активный. Электролиз Al₂O₃ — так получают весь алюминий (в Казахстане — Павлодар)."],["Fe","Fe₂O₃ (гематит)","восстановление углём / CO в доменной печи","Средняя активность: Fe₂O₃ + 3CO → 2Fe + 3CO₂ (пирометаллургия)."],["Zn","ZnO","восстановление углём","ZnO + C → Zn + CO"],["Cu","CuO, Cu₂S","восстановление (C, H₂) или электролиз раствора","Малоактивная — восстановить легко: CuO + H₂ → Cu + H₂O"],["Au","самородок","почти ничего не нужно","Золото в природе встречается чистым (самородки) — его только отделяют от песка."]];
+  b.innerHTML=`<div class="chips"></div><div class="out"></div>`;chips(b.querySelector(".chips"),L.map(l=>l[0]),0,i=>draw(i));
+  function draw(i){const[m,ore,how,w]=L[i];const pos=SERIES.indexOf(m);b.querySelector(".out").innerHTML=`<b>${m}</b> — руда: ${ore}. Место в ряду активности: ${pos+1} из 16.<br>Способ: <b>${how}</b>.<br><span class="en">${w}</span><br>Суть одна: в руде металл — катион (+), а нам нужен атом (0). Значит, металлу надо <b>вернуть электроны</b> — это <b>восстановление</b>.`}draw(0)};
+
+/* ================= 6.4 примеси ================= */
+W.impure=(el)=>{const b=wbox(el,"Калькулятор: руда с примесями");b.innerHTML=`<div class="wrow"><label>Руда Al₂O₃, кг</label><input type="range" min="10" max="100" value="34" id="m"><b id="mv"></b></div><div class="wrow"><label>Примеси, %</label><input type="range" min="0" max="80" value="40" id="p"><b id="pv"></b></div><div class="out"></div>`;
+  const m=b.querySelector("#m"),p=b.querySelector("#p");m.oninput=p.oninput=draw;function draw(){const M=+m.value,P=+p.value,pure=M*(100-P)/100,n=pure/102,al=n*2,mal=al*27;b.querySelector("#mv").textContent=M;b.querySelector("#pv").textContent=P+"%";
+    const bar=`<div style="display:flex;height:22px;border-radius:8px;overflow:hidden;margin:6px 0"><div style="width:${100-P}%;background:var(--ok)"></div><div style="width:${P}%;background:repeating-linear-gradient(45deg,#aaa,#aaa 4px,#ccc 4px,#ccc 8px)"></div></div>`;
+    b.querySelector(".out").innerHTML=`${bar}<b>1.</b> Чистого вещества: ${M} · ${100-P}% = <b>${pure.toFixed(1)} кг</b> (серое — «мусор», в реакции не участвует)<br><b>2.</b> n(Al₂O₃) = ${pure.toFixed(1)} / 102 = <b>${n.toFixed(3)} кмоль</b><br><b>3.</b> По уравнению 2Al₂O₃ → 4Al + 3O₂: Al в 2 раза больше → <b>${al.toFixed(3)} кмоль</b><br><b>4.</b> m(Al) = ${al.toFixed(3)} · 27 = <b>${mal.toFixed(1)} кг</b>`}draw()};
+
+const T=(en,ru)=>`<span class="term">${en} — ${ru}</span>`;
+const CH=[];
+/* ===================== ГЛАВА 0 ===================== */
+CH.push({n:"0",t:"Фундамент",s:"То, без чего химия непонятна. Начни отсюда!",c:"var(--c0)",L:[
+{id:"0.1",t:"Атом: из чего всё состоит",s:"Протоны, электроны и главная идея химии",cards:[
+ {h:"Химия — это про электроны",t:`Всё вокруг — вода, телефон, ты — состоит из <b>атомов</b>. Атом похож на крошечную солнечную систему:<br>• в центре — <b>ядро</b> с <b>протонами</b> (заряд +) и нейтронами (без заряда);<br>• вокруг летают <b>электроны</b> (заряд −).
+ <div class="idea"><b>Главная идея всего курса:</b> ядро в химических реакциях не меняется никогда. Меняются только <b>электроны</b> — атомы их отдают, забирают или делят. Вся химия 9 класса — это история про то, кто кому отдал электроны.</div>`,
+ q:{q:"Что меняется у атомов во время химической реакции?",o:["Электроны","Протоны в ядре","Само ядро целиком"],a:0,ex:"Ядро в химии не трогают (это уже ядерная физика). Химия — это перемещение электронов."}},
+ {h:"Атом нейтрален",t:`Номер элемента в таблице Менделеева = число протонов. У натрия Na номер 11 → 11 протонов. В обычном атоме электронов <b>столько же</b>, сколько протонов: 11 плюсов и 11 минусов → общий заряд 0.
+ <div class="ana">Протоны — это «плюсики», электроны — «минусики». Если их поровну, атом спокоен и не заряжен, как кошелёк, где долг равен деньгам.</div>`},
+ {h:"Электроны живут слоями",t:`Электроны располагаются слоями (оболочками): на первом слое помещается 2, на следующих — по 8. Самый важный — <b>внешний</b> слой. Атомы «мечтают», чтобы на внешнем слое было <b>8</b> электронов (как у благородных газов — они ни с кем не реагируют).
+ <div class="idea">Если на внешнем слое <b>мало</b> электронов (1–3) — атому проще их <b>отдать</b>. Это <b>металлы</b> (Na, Mg, Al).<br>Если <b>много</b> (5–7) — проще <b>забрать</b> недостающие. Это <b>неметаллы</b> (O, S, Cl).</div>`,w:"atom",
+ q:{q:"Попробуй в симуляторе: сколько электронов надо убрать у Mg, чтобы внешний слой стал полным?",o:["2","1","6"],a:0,ex:"У Mg 12 электронов: 2 + 8 + 2. Убираем 2 внешних — остаётся полный слой из 8. Получается ион Mg²⁺."}}],
+ quiz:[
+ {q:"У хлора Cl номер 17. Сколько у него протонов?",o:["17","35","7"],a:0,ex:"Номер в таблице = число протонов. 35,5 — это масса, а 7 — электроны внешнего слоя."},
+ {q:"Почему натрий легко отдаёт электрон?",o:["На внешнем слое у него всего 1 электрон — отдать его проще, чем найти ещё 7","Потому что у него много протонов","Потому что электрон тяжёлый"],a:0,ex:"Отдав 1 электрон, натрий открывает полный слой из 8. Это «дешевле», чем собрать 7 чужих."},
+ {q:"Атом получил 2 электрона. Какой у него теперь заряд?",o:["−2","+2","0"],a:0,ex:"Электроны — минусы. Получил 2 минуса — заряд стал −2."},
+ {q:"Кто чаще отдаёт электроны — металлы или неметаллы?",o:["Металлы","Неметаллы","Одинаково"],a:0,ex:"У металлов мало внешних электронов, им выгодно отдать. Запомни это — пригодится в главах 5 и 6!"}]},
+
+{id:"0.2",t:"Ионы и связи",s:"Почему соль — из ионов, а сахар — из молекул",cards:[
+ {h:"Ион — заряженный атом",t:`Атом, который отдал или забрал электроны, называется <b>ионом</b>.<br>• Отдал → стал <b>+</b> → <b>катион</b> ${T("cation","катион")} — например <f>Na^+</f>, <f>Mg^2+</f>.<br>• Забрал → стал <b>−</b> → <b>анион</b> ${T("anion","анион")} — например <f>Cl^-</f>, <f>O^2-</f>.
+ <div class="ana">Запомни: <b>кат</b>ион — как <b>кот</b>ик, «плюсик» и милый 😺. Анион — «минус».</div>`},
+ {h:"Ионная связь",t:`Когда встречаются металл и неметалл, металл <b>отдаёт</b> электрон неметаллу. Получаются + и −, которые притягиваются друг к другу. Это <b>ионная связь</b>. Так устроены соли (NaCl), щёлочи (NaOH).`,w:"bond"},
+ {h:"Ковалентная связь",t:`А если встречаются два неметалла (например, H и O в воде, или C, H, O в сахаре)? Оба хотят забрать, никто не хочет отдавать. Тогда они <b>делят</b> электроны пополам — это <b>ковалентная связь</b>. Ионов не получается — получаются <b>молекулы</b>.
+ <div class="idea"><b>Запомни на всю главу 1:</b> вещества из ионов (соли, щёлочи, кислоты в воде) в воде распадаются на ионы и проводят ток. Вещества из молекул (сахар, спирт) — нет.</div>`,
+ q:{q:"Сахар — это C, H и O (все неметаллы). Какая в нём связь?",o:["Ковалентная (общие электроны)","Ионная","Металлическая"],a:0,ex:"Неметаллы с неметаллами делят электроны → ковалентная связь → молекулы, а не ионы."}}],
+ quiz:[
+ {q:"Кальций Ca отдал 2 электрона. Что получилось?",o:["Катион Ca²⁺","Анион Ca²⁻","Нейтральный атом"],a:0,ex:"Отдал минусы → стал плюсом. Положительный ион — катион."},
+ {q:"Почему Na⁺ и Cl⁻ держатся вместе?",o:["Противоположные заряды притягиваются","У них общие электроны","Их склеивает вода"],a:0,ex:"Плюс и минус притягиваются — это ионная связь."},
+ {q:"В каком веществе связь ионная?",o:["KCl (металл + неметалл)","CO₂ (два неметалла)","H₂O (два неметалла)"],a:0,ex:"Металл + неметалл → металл отдаёт электроны → ионная связь."},
+ {q:"Чем молекула отличается от ионного вещества?",o:["В молекуле атомы делят электроны, зарядов нет","В молекуле есть и + и −","Молекулы бывают только у металлов"],a:0,ex:"Молекулы — нейтральные частицы с общими электронами. Ионы — заряженные частицы."}]},
+
+{id:"0.3",t:"Формулы и заряды",s:"Как прочитать и собрать формулу",cards:[
+ {h:"Что значат цифры в формуле",t:`<f>H2SO4</f>: маленькая цифра <b>после</b> символа — сколько таких атомов: 2 атома H, 1 атом S, 4 атома O.<br>Большая цифра <b>перед</b> формулой (коэффициент) — сколько таких частиц: 3<f>H2O</f> = три молекулы воды.`},
+ {h:"Сложные ионы — «команды» атомов",t:`Некоторые группы атомов держатся вместе и ведут себя как один ион. Их надо знать в лицо:
+ <div class="tbl"><table class="t"><tr><th>Ион</th><th>Название</th><th>English</th></tr><tr><td><f>OH^-</f></td><td>гидроксид</td><td>hydroxide</td></tr><tr><td><f>NO3^-</f></td><td>нитрат</td><td>nitrate</td></tr><tr><td><f>SO4^2-</f></td><td>сульфат</td><td>sulfate</td></tr><tr><td><f>CO3^2-</f></td><td>карбонат</td><td>carbonate</td></tr><tr><td><f>PO4^3-</f></td><td>фосфат</td><td>phosphate</td></tr><tr><td><f>NH4^+</f></td><td>аммоний</td><td>ammonium</td></tr></table></div>
+ Простые: <f>Cl^-</f> хлорид (chloride), <f>S^2-</f> сульфид, <f>O^2-</f> оксид.`},
+ {h:"Главное правило: сумма зарядов = 0",t:`Вещество в целом не заряжено. Значит, плюсов должно быть столько же, сколько минусов.<br><f>Al^3+</f> и <f>SO4^2-</f>: нужно 2 алюминия (+6) и 3 сульфата (−6) → <f>Al2(SO4)3</f>.`,w:"formula",
+ q:{q:"Собери формулу из Ca²⁺ и PO₄³⁻:",o:["Ca₃(PO₄)₂","CaPO₄","Ca₂(PO₄)₃"],a:0,ex:"3 · (+2) = +6 и 2 · (−3) = −6. Заряды «крест-накрест»: 3 кальция и 2 фосфата."}}],
+ quiz:[
+ {q:"Сколько атомов кислорода в Ca(NO₃)₂?",o:["6","3","2"],a:0,ex:"В одной группе NO₃ три кислорода, а групп две (индекс за скобкой): 3 · 2 = 6."},
+ {q:"Какая формула правильная для Fe³⁺ и Cl⁻?",o:["FeCl₃","FeCl","Fe₃Cl"],a:0,ex:"+3 нужно уравновесить тремя −1."},
+ {q:"Что такое SO₄²⁻?",o:["Сульфат-ион: одна «команда» атомов с зарядом −2","Пять отдельных ионов","Молекула газа"],a:0,ex:"Сложный ион держится вместе и в реакциях часто переходит целиком."},
+ {q:"Na₂CO₃: какие ионы его образуют?",o:["2 Na⁺ и 1 CO₃²⁻","Na²⁺ и CO₃⁻","Na⁺, C⁴⁺ и 3 O²⁻"],a:0,ex:"2 · (+1) + (−2) = 0. Карбонат — целая группа."}]},
+
+{id:"0.4",t:"Кислоты, основания, соли",s:"Четыре семьи веществ",cards:[
+ {h:"Четыре класса",t:`<div class="tbl"><table class="t"><tr><th>Класс</th><th>Как узнать</th><th>Пример</th></tr>
+ <tr><td><b>Оксид</b> (oxide)</td><td>два элемента, один из них O</td><td><f>CO2</f>, <f>MgO</f></td></tr>
+ <tr><td><b>Кислота</b> (acid)</td><td>H + кислотный остаток</td><td><f>HCl</f>, <f>H2SO4</f></td></tr>
+ <tr><td><b>Основание</b> (base)</td><td>металл + OH</td><td><f>NaOH</f>, <f>Ca(OH)2</f></td></tr>
+ <tr><td><b>Соль</b> (salt)</td><td>металл + кислотный остаток</td><td><f>NaCl</f>, <f>CuSO4</f></td></tr></table></div>
+ <div class="ana">Соль — «ребёнок» кислоты и основания: от основания взяла металл, от кислоты — кислотный остаток. <f>NaOH</f> + <f>HCl</f> → <f>NaCl</f> + <f>H2O</f>.</div>`},
+ {h:"Потренируйся",t:`Смотри на формулу и решай, к какой семье она относится.`,w:"classify"},
+ {h:"Щёлочи и сила",t:`Основания, которые хорошо растворяются в воде, называют <b>щелочами</b> ${T("alkali","щёлочь")}: NaOH, KOH, Ca(OH)₂. Нерастворимые основания: Cu(OH)₂, Fe(OH)₃ — это осадки (они пригодятся в главе 2).<br><br>Кислоты бывают <b>сильные</b>: HCl, H₂SO₄, HNO₃ — и <b>слабые</b>: уксусная CH₃COOH, угольная H₂CO₃, H₂S. Что значит «сильная» — разберём в уроке 1.3.`,
+ q:{q:"Кто «родители» соли K₂SO₄?",o:["KOH и H₂SO₄","K₂O и SO₂","KCl и H₂O"],a:0,ex:"Металл K взяли у основания KOH, кислотный остаток SO₄ — у серной кислоты H₂SO₄."}}],
+ quiz:[
+ {q:"HNO₃ — это…",o:["кислота","соль","основание"],a:0,ex:"Начинается с H, дальше кислотный остаток NO₃."},
+ {q:"Mg(OH)₂ — это…",o:["основание","кислота","оксид"],a:0,ex:"Металл + группы OH."},
+ {q:"Почему NaCl — соль, а не кислота?",o:["В ней нет водорода H впереди: металл + кислотный остаток","Потому что она солёная","Потому что в ней есть хлор"],a:0,ex:"Соль = металл + кислотный остаток. HCl — кислота, а NaCl — её соль."},
+ {q:"Какое вещество получится из Ca(OH)₂ и HCl (кроме воды)?",o:["CaCl₂","CaO","CaH₂"],a:0,ex:"Ca от основания + Cl от кислоты, заряды +2 и −1 → CaCl₂."}]},
+
+{id:"0.5",t:"Моль: химическая «дюжина»",s:"Как считать частицы, которых не видно",cards:[
+ {h:"Зачем нужен моль",t:`Атомы невероятно маленькие — в капле воды их триллионы триллионов. Считать поштучно невозможно, поэтому химики считают <b>пачками</b>. Одна пачка = <b>1 моль</b> ${T("mole","моль")} ≈ 6·10²³ частиц.
+ <div class="ana">Как яйца считают дюжинами, а бумагу — пачками по 500 листов, так атомы считают молями.</div>`},
+ {h:"Молярная масса M",t:`Масса одного моля в граммах = сумма атомных масс из таблицы Менделеева.<br>M(<f>H2O</f>) = 2·1 + 16 = <b>18 г/моль</b>.<br>Значит, 18 г воды — это 1 моль, 36 г — 2 моль.
+ <div class="idea">Главная формула: <b>n = m / M</b> &nbsp; (моли = масса : молярная масса)</div>`,w:"molar"},
+ {h:"Коэффициенты — это моли",t:`Уравнение реакции — это рецепт в молях:<div class="eq"><div>2<f>H2</f> + <f>O2</f> → 2<f>H2O</f></div></div>Читаем: <b>2 моль</b> водорода + <b>1 моль</b> кислорода → <b>2 моль</b> воды. Если водорода взяли 4 моль, кислорода нужно 2 моль. Это нам пригодится в уроках 2.4 и 6.4.`,
+ q:{q:"Сколько моль в 88 г CO₂? (M = 44 г/моль)",o:["2 моль","0,5 моль","44 моль"],a:0,ex:"n = m / M = 88 / 44 = 2 моль."}}],
+ quiz:[
+ {q:"M(NaOH) = ? (Na 23, O 16, H 1)",o:["40 г/моль","39 г/моль","24 г/моль"],a:0,ex:"23 + 16 + 1 = 40."},
+ {q:"Сколько граммов в 3 моль воды (M = 18)?",o:["54 г","6 г","21 г"],a:0,ex:"m = n · M = 3 · 18 = 54 г."},
+ {q:"По уравнению 2Al₂O₃ → 4Al + 3O₂: из 1 моль Al₂O₃ сколько моль Al?",o:["2 моль","4 моль","1 моль"],a:0,ex:"Отношение 2 : 4 = 1 : 2. Из 1 моль оксида — 2 моль алюминия."},
+ {q:"Что значит «1 моль»?",o:["Определённое количество частиц (≈ 6·10²³)","1 грамм вещества","1 литр вещества"],a:0,ex:"Моль — это счёт частиц пачками. Масса моля у разных веществ разная."}]}
+]});
+
+/* ===================== ГЛАВА 1 ===================== */
+CH.push({n:"1",t:"Электролитическая диссоциация",s:"Chapter 1. Electrolytic dissociation",c:"var(--c1)",L:[
+{id:"1.1",t:"Электролиты и неэлектролиты",s:"Почему солёная вода проводит ток, а сладкая — нет",cards:[
+ {h:"Загадка",t:`Возьмём два стакана воды: в один насыплем соль, в другой — сахар. Опустим провода с лампочкой. В солёной воде лампочка загорится, в сладкой — нет. Почему?`,w:"lamp",wo:{only:["NaCl","C12H22O11","H2O","CuSO4"]}},
+ {h:"Разгадка: ионы",t:`Ток — это движение <b>заряженных</b> частиц. В металлическом проводе это электроны, а в растворе — <b>ионы</b>.<br>• Соль — ионное вещество. В воде она распадается на <f>Na^+</f> и <f>Cl^-</f>, они плывут к электродам → ток есть.<br>• Сахар — молекулы (ковалентная связь). В воде молекулы остаются целыми, зарядов нет → тока нет.
+ <div class="idea"><b>Электролит</b> ${T("electrolyte","электролит")} — вещество, которое в воде (или в расплаве) распадается на ионы и поэтому проводит ток.<br><b>Неэлектролит</b> ${T("nonelectrolyte","неэлектролит")} — ионов не даёт, ток не проводит.</div>`,
+ q:{q:"Почему раствор сахара не проводит ток?",o:["В нём нет ионов — сахар остаётся целыми молекулами","Сахар слишком сладкий","Сахар не растворяется"],a:0,ex:"Сахар растворяется, но на ионы не распадается. Нет зарядов — нет тока."}},
+ {h:"Электролитическая диссоциация",t:`Распад вещества на ионы в воде называется <b>электролитической диссоциацией</b> ${T("dissociation","диссоциация")}. Эту теорию в 1887 году придумал шведский химик <b>Сванте Аррениус</b> (Нобелевская премия 1903 г.).
+ <div class="eq"><div><f>NaCl</f> → <f>Na^+</f> + <f>Cl^-</f></div></div>
+ <b>Кто электролиты?</b> Кислоты, основания (щёлочи) и соли — то есть вещества с ионной или сильно полярной связью.<br><b>Кто неэлектролиты?</b> Сахар, спирт, кислород, дистиллированная вода — вещества с ковалентной связью.<br><br>Интересно: обычная <b>водопроводная</b> вода проводит ток — в ней растворены соли. А <b>дистиллированная</b> (чистая) — почти нет. Наше тело тоже проводит ток: в крови и клетках полно ионов Na⁺, K⁺, Cl⁻.`}],
+ quiz:[
+ {q:"Аккумулятор машины содержит серную кислоту H₂SO₄. Зачем?",o:["Это сильный электролит: в растворе много ионов, они проводят ток","Чтобы аккумулятор был тяжелее","Кислота не проводит ток, она для охлаждения"],a:0,ex:"Кислота в воде даёт ионы H⁺ и SO₄²⁻ — раствор хорошо проводит электричество."},
+ {q:"Что объединяет все электролиты?",o:["В воде они дают ионы","Все они кислые","Все они металлы"],a:0,ex:"Определение электролита: распадается на ионы."},
+ {q:"Почему дистиллированная вода почти не проводит ток, а водопроводная проводит?",o:["В водопроводной растворены соли — есть ионы","Водопроводная холоднее","Дистиллированная — это лёд"],a:0,ex:"Сама вода почти не распадается на ионы. Проводят растворённые в ней соли."},
+ {q:"Какое из веществ — неэлектролит?",o:["спирт C₂H₅OH","NaOH","KCl"],a:0,ex:"Спирт — молекулы с ковалентной связью. NaOH и KCl — ионные."},
+ {q:"Твёрдая соль NaCl не проводит ток, а раствор — проводит. Почему?",o:["В кристалле ионы зажаты на местах, а в воде они освобождаются и могут двигаться","В кристалле нет ионов","Вода сама проводит ток"],a:0,ex:"Ионы в кристалле есть, но сидят неподвижно. Ток — это движение зарядов, поэтому нужен раствор или расплав."}]},
+
+{id:"1.2",t:"Диссоциация кислот, оснований и солей",s:"Что именно получается в воде",cards:[
+ {h:"Кислоты дают H⁺",t:`Любая кислота в воде отдаёт ион водорода <f>H^+</f> (точнее, он садится на воду: <f>H3O^+</f> — ион гидроксония, но пишем просто H⁺).
+ <div class="eq"><div><f>HNO3</f> → <f>H^+</f> + <f>NO3^-</f></div></div>
+ <div class="idea"><b>Кислота</b> (по Аррениусу) — вещество, которое в воде даёт ионы <b>H⁺</b>. Именно H⁺ делает лимон кислым и красит индикатор в красный.</div>
+ Кислоты с несколькими H (многоосновные, ${T("polyprotic","многоосновная")}) отдают их <b>по одному</b>, ступенями:
+ <div class="eq"><div>1) <f>H2SO4</f> → <f>H^+</f> + <f>HSO4^-</f></div><div>2) <f>HSO4^-</f> ⇄ <f>H^+</f> + <f>SO4^2-</f></div><div>итого: <f>H2SO4</f> → 2<f>H^+</f> + <f>SO4^2-</f></div></div>`},
+ {h:"Основания дают OH⁻, соли — металл + остаток",t:`<div class="eq"><div><f>NaOH</f> → <f>Na^+</f> + <f>OH^-</f></div><div><f>Ca(OH)2</f> → <f>Ca^2+</f> + 2<f>OH^-</f></div></div><div class="idea"><b>Основание</b> — вещество, которое даёт ионы <b>OH⁻</b> (гидроксид-ионы).<br><b>Соль</b> — распадается на катион металла и анион кислотного остатка.</div>Аммиак <f>NH3</f> сам не содержит OH, но забирает H⁺ у воды: <f>NH3</f> + <f>H2O</f> ⇄ <f>NH4^+</f> + <f>OH^-</f> — поэтому он тоже основание.`,w:"dissoc",
+ q:{q:"Сколько ионов даст одна «формула» Al₂(SO₄)₃?",o:["5: 2 Al³⁺ и 3 SO₄²⁻","2","17"],a:0,ex:"Индексы показывают, сколько ионов каждого вида: 2 + 3 = 5. SO₄ не распадается на S и O."}},
+ {h:"Как узнать среду: pH",t:`Если в растворе больше H⁺ — среда <b>кислая</b>, больше OH⁻ — <b>щелочная</b> (основная), поровну — <b>нейтральная</b>. Это показывает число <b>pH</b> от 0 до 14 и <b>индикатор</b> ${T("universal indicator","универсальный индикатор")}.`,w:"ph"}],
+ quiz:[
+ {q:"Что общего у всех кислот?",o:["В воде они дают H⁺","В них всегда есть кислород","Они все жидкие"],a:0,ex:"HCl без кислорода — тоже кислота. Общее — ион H⁺."},
+ {q:"Как диссоциирует KOH?",o:["K⁺ + OH⁻","K⁻ + OH⁺","K + O + H"],a:0,ex:"Металл — катион, гидроксид — анион."},
+ {q:"Почему H₂SO₄ распадается «ступенями»?",o:["Второй H⁺ оторвать труднее, чем первый","Так записывать красивее","Потому что серы много"],a:0,ex:"После потери первого H⁺ остаётся отрицательный HSO₄⁻, он сильнее удерживает второй H⁺."},
+ {q:"pH раствора = 12. Какая среда?",o:["щелочная (много OH⁻)","кислая","нейтральная"],a:0,ex:"Больше 7 — щелочная, меньше 7 — кислая."},
+ {q:"В воде H⁺ и OH⁻ поровну. Поэтому вода…",o:["нейтральная, pH = 7","кислая","щелочная"],a:0,ex:"Вода может быть и кислотой и основанием, но ионов H⁺ и OH⁻ даёт одинаково."}]},
+
+{id:"1.3",t:"Сильные и слабые электролиты",s:"Степень диссоциации α",cards:[
+ {h:"Не все распадаются полностью",t:`Помнишь лампочку? В соляной кислоте она горит ярко, а в уксусе — еле-еле, хотя оба — кислоты.`,w:"lamp",wo:{only:["HCl","CH3COOH","NaOH","NH3·H2O"]}},
+ {h:"Степень диссоциации α",t:`Чтобы сравнить, считают долю распавшихся молекул:<div class="idea"><b>α = (распавшиеся молекулы / все молекулы) · 100%</b></div>
+ Пример: растворили 200 молекул, распались 40 → α = 40/200 · 100% = <b>20%</b>.`,w:"alpha",
+ q:{q:"Растворили 500 молекул, на ионы распались 15. Какой это электролит?",o:["Слабый: α = 3%","Сильный: α = 15%","Сильный: α = 97%"],a:0,ex:"15 / 500 · 100% = 3% — граница слабых (меньше 3%) и средних."}},
+ {h:"Кто сильный, кто слабый",t:`<div class="tbl"><table class="t"><tr><th>Сильные (α > 30%)</th><th>Слабые (α < 3%)</th></tr>
+ <tr><td>• почти все <b>соли</b><br>• кислоты <f>HCl</f>, <f>HNO3</f>, <f>H2SO4</f>, HBr, HI<br>• щёлочи <f>NaOH</f>, <f>KOH</f>, <f>Ba(OH)2</f></td><td>• <f>CH3COOH</f> (уксус), <f>H2CO3</f>, <f>H2S</f>, <f>HNO2</f><br>• <f>NH3·H2O</f> (нашатырь)<br>• вода, лимонный сок</td></tr></table></div>
+ Для слабых пишут обратимую стрелку: <f>CH3COOH</f> ⇄ <f>H^+</f> + <f>CH3COO^-</f>.
+ <div class="ana">Сильная кислота — как класс, где все сразу подняли руку (все молекулы распались). Слабая — где руку подняли двое, остальные сидят.</div>`}],
+ quiz:[
+ {q:"Почему соляная кислота разъедает сильнее уксуса той же концентрации?",o:["Она сильный электролит — в растворе намного больше ионов H⁺","У неё больше атомов","Уксус — не кислота"],a:0,ex:"Кислотность — это ионы H⁺. У сильной кислоты почти все молекулы их отдали."},
+ {q:"α = 70%. Электролит…",o:["сильный","слабый","неэлектролит"],a:0,ex:"Больше 30% — сильный."},
+ {q:"Какая стрелка нужна для слабого электролита и почему?",o:["⇄ — ионы снова собираются в молекулы, процесс идёт в обе стороны","→ — распадаются полностью","Стрелка не нужна"],a:0,ex:"У слабых электролитов распад обратим: часть ионов всё время соединяется обратно."},
+ {q:"Какое из веществ — сильный электролит?",o:["H₂SO₄","H₂S","CH₃COOH"],a:0,ex:"Серная кислота — сильная. H₂S и уксус — слабые."},
+ {q:"Лимон содержит лимонную кислоту. Это…",o:["слабый электролит","сильный электролит","неэлектролит"],a:0,ex:"Лимонный сок проводит ток слабо — органические кислоты слабые."}]},
+
+{id:"1.4",t:"Реакции ионного обмена",s:"Когда ионы находят новых партнёров",cards:[
+ {h:"Идея: обмен партнёрами",t:`Смешаем два раствора солей. В стакане окажутся 4 вида ионов, плавающих вместе. Реакция пойдёт <b>только если</b> какая-то пара ионов «уйдёт из игры»:
+ <div class="idea">Реакция обмена идёт, если образуется:<br>1) <b>осадок</b> ↓ (нерастворимое вещество, precipitate);<br>2) <b>газ</b> ↑;<br>3) <b>вода</b> (или другой слабый электролит).<br>Если ничего из этого нет — ионы просто плавают вместе, реакции нет.</div>
+ <div class="ana">Танцпол: пары меняются. Если новая пара так понравилась друг другу, что ушла с танцпола (выпала в осадок или улетела газом) — что-то реально изменилось. Если все продолжают танцевать — ничего не произошло.</div>`},
+ {h:"Попробуй сам",t:`Смешивай растворы и смотри, что происходит. Начни с классики из учебника: <f>Pb(NO3)2</f> + <f>KI</f> → жёлтый осадок.`,w:"mixer"},
+ {h:"Три записи одной реакции",t:`<b>1. Молекулярное</b> — как обычно: <f>Pb(NO3)2</f> + 2<f>KI</f> → <f>PbI2</f>↓ + 2<f>KNO3</f><br><b>2. Полное ионное</b> — всё растворимое и сильное пишем ионами, осадок/газ/воду — целиком:<div class="eq"><div><f>Pb^2+</f> + <span class="x">2<f>NO3^-</f></span> + <span class="x">2<f>K^+</f></span> + 2<f>I^-</f> → <f>PbI2</f>↓ + <span class="x">2<f>K^+</f></span> + <span class="x">2<f>NO3^-</f></span></div></div>
+ <b>3. Сокращённое ионное</b> ${T("net ionic equation","сокращённое ионное уравнение")} — вычёркиваем ионы, которые есть слева и справа (они наблюдатели):<div class="eq"><div><b><f>Pb^2+</f> + 2<f>I^-</f> → <f>PbI2</f>↓</b></div></div>Оно показывает <b>суть</b>: встретились Pb²⁺ и I⁻ — и вместе в растворе им не жить.
+ <p class="tip">📋 Растворимость проверяют по <b>таблице растворимости</b> (solubility table). Запомни основное: все соли Na⁺, K⁺, NH₄⁺ и все нитраты растворимы; AgCl, BaSO₄, CaCO₃ — осадки; почти все гидроксиды, кроме NaOH, KOH, Ba(OH)₂, — осадки.</p>`,
+ q:{q:"Какое сокращённое уравнение у реакции NaOH + HCl?",o:["H⁺ + OH⁻ → H₂O","Na⁺ + Cl⁻ → NaCl","NaOH → Na⁺ + OH⁻"],a:0,ex:"Na⁺ и Cl⁻ — наблюдатели. Суть нейтрализации — H⁺ и OH⁻ образуют воду."}}],
+ quiz:[
+ {q:"Смешали KNO₃ и NaCl. Что будет?",o:["Ничего: все возможные продукты растворимы","Белый осадок","Выделится газ"],a:0,ex:"Обменяв партнёров, получим NaNO₃ и KCl — оба растворимы. Признаков нет — реакции нет."},
+ {q:"Почему при смешивании соды Na₂CO₃ с кислотой идут пузырьки?",o:["Образуется H₂CO₃, которая распадается на CO₂↑ и H₂O","Сода кипит","Выделяется кислород"],a:0,ex:"Угольная кислота неустойчива: H₂CO₃ → CO₂↑ + H₂O. Газ уходит — реакция идёт."},
+ {q:"Что такое ионы-наблюдатели?",o:["Ионы, которые были до реакции и остались после — в реакции не участвуют","Ионы, которые выпали в осадок","Ионы воды"],a:0,ex:"Их вычёркивают, получая сокращённое ионное уравнение."},
+ {q:"Сокращённое уравнение Ba²⁺ + SO₄²⁻ → BaSO₄↓. Какая пара растворов подойдёт?",o:["BaCl₂ и Na₂SO₄","BaSO₄ и NaCl","Ba и H₂SO₄ (металл)"],a:0,ex:"Нужны растворимые вещества с ионами Ba²⁺ и SO₄²⁻. Наблюдатели — Na⁺ и Cl⁻."},
+ {q:"Почему в полном ионном уравнении AgCl пишут целиком, а не Ag⁺ + Cl⁻?",o:["Это осадок — он нерастворим и ионами в растворе не плавает","Так короче","AgCl — газ"],a:0,ex:"Ионами пишем только растворимые сильные электролиты."}]},
+
+{id:"1.5",t:"Свойства кислот, оснований и солей",s:"Все реакции через призму ионов",cards:[
+ {h:"Кислоты: что умеют делать H⁺",t:`Все свойства кислот — это свойства иона <b>H⁺</b>:
+ <div class="eq"><div><b>а) + активный металл</b> → соль + водород: <f>Zn</f> + 2<f>HCl</f> → <f>ZnCl2</f> + <f>H2</f>↑ &nbsp; суть: 2<f>H^+</f> + Zn → <f>Zn^2+</f> + <f>H2</f></div>
+ <div><b>б) + основный оксид</b> → соль + вода: <f>MgO</f> + <f>H2SO4</f> → <f>MgSO4</f> + <f>H2O</f></div>
+ <div><b>в) + основание</b> → соль + вода (<b>нейтрализация</b>): <f>H^+</f> + <f>OH^-</f> → <f>H2O</f></div>
+ <div><b>г) + карбонат</b> → соль + CO₂↑ + вода: 2<f>H^+</f> + <f>CO3^2-</f> → <f>CO2</f>↑ + <f>H2O</f></div></div>
+ ⚠ Медь, серебро, золото с HCl <b>не реагируют</b> — они стоят в ряду активности правее водорода (подробно — урок 6.1).`},
+ {h:"Основания и соли",t:`<b>Основания (OH⁻)</b> реагируют с кислотами (нейтрализация) и с кислотными оксидами:<div class="eq"><div><f>Ca(OH)2</f> + <f>CO2</f> → <f>CaCO3</f>↓ + <f>H2O</f> &nbsp; (известковая вода мутнеет от CO₂ — это способ найти углекислый газ!)</div></div>
+ <b>Соли</b> реагируют с более активным металлом — он вытесняет менее активный:<div class="eq"><div><f>Pb(NO3)2</f> + <f>Zn</f> → <f>Zn(NO3)2</f> + <f>Pb</f> &nbsp; суть: <f>Pb^2+</f> + Zn → <f>Zn^2+</f> + Pb</div></div>И, конечно, соли, кислоты и основания вступают в реакции обмена из урока 1.4.`,w:"mixer",wo:{title:"Кислоты, щёлочи и соли",list:["HCl","H2SO4","NaOH","KOH","Na2CO3","CuSO4","FeCl3","BaCl2","NH4Cl"]},
+ q:{q:"Почему NaOH так хорошо прочищает засоры в трубах?",o:["Щёлочь разрушает жиры и органику (много OH⁻)","Она растворяет металл трубы","Она охлаждает трубу"],a:0,ex:"Сильная щёлочь реагирует с жирами (омыляет их) — засор растворяется."}}],
+ quiz:[
+ {q:"Fe + H₂SO₄ → ? Пойдёт ли реакция?",o:["Да: FeSO₄ + H₂↑ — железо активнее водорода","Нет: железо не реагирует с кислотами","Да, получится Fe(OH)₂"],a:0,ex:"Fe стоит в ряду активности левее H — вытесняет водород."},
+ {q:"Cu + HCl → ?",o:["Реакции нет: медь правее водорода","CuCl₂ + H₂","CuH + Cl₂"],a:0,ex:"Медь малоактивна и не может вытеснить водород из кислоты."},
+ {q:"Какая суть у ЛЮБОЙ реакции нейтрализации сильной кислоты и щёлочи?",o:["H⁺ + OH⁻ → H₂O","Na⁺ + Cl⁻ → NaCl","Металл + кислота"],a:0,ex:"Меняются наблюдатели, но суть одна — образование воды."},
+ {q:"Почему газировка шипит?",o:["В ней угольная кислота H₂CO₃, она распадается на CO₂ и воду","В ней есть водород","Её нагревают"],a:0,ex:"Факт из учебника: пузырьки — это CO₂ из неустойчивой H₂CO₃."},
+ {q:"Как доказать, что выделяется CO₂?",o:["Пропустить газ через известковую воду Ca(OH)₂ — она помутнеет (CaCO₃↓)","Поднести горящую спичку — будет хлопок","Понюхать"],a:0,ex:"Помутнение известковой воды — признак CO₂. Хлопок — это признак водорода."}]},
+
+{id:"1.6",t:"Гидролиз солей",s:"Почему раствор соли бывает кислым или щелочным",cards:[
+ {h:"Неожиданность",t:`Раствор соды <f>Na2CO3</f> — щелочной (pH ≈ 11), раствор <f>NH4Cl</f> — кислый, а раствор <f>NaCl</f> — нейтральный. Хотя всё это соли! В чём дело?
+ <div class="idea"><b>Гидролиз</b> ${T("hydrolysis","гидролиз")} — реакция ионов соли с водой. Её «делают» только ионы <b>слабых</b> родителей: они отбирают у воды H⁺ или OH⁻, и баланс H⁺/OH⁻ нарушается.</div>`},
+ {h:"Правило «сильный родитель побеждает»",t:`У каждой соли есть «папа»-основание и «мама»-кислота (урок 0.4).
+ <div class="tbl"><table class="t"><tr><th>Основание</th><th>Кислота</th><th>Среда</th><th>Пример</th></tr>
+ <tr><td>сильное</td><td>сильная</td><td>нейтральная, гидролиза нет</td><td>NaCl, K₂SO₄</td></tr>
+ <tr><td>сильное</td><td>слабая</td><td><b>щелочная</b>, pH > 7</td><td>Na₂CO₃, CH₃COONa</td></tr>
+ <tr><td>слабое</td><td>сильная</td><td><b>кислая</b>, pH < 7</td><td>NH₄Cl, CuSO₄</td></tr></table></div>
+ Сильные основания: Li, Na, K, Ca, Ba + OH. Сильные кислоты: HCl, HBr, HI, HNO₃, H₂SO₄.`,w:"hydro"},
+ {h:"Как это выглядит в уравнении",t:`Сода: слабая часть — ион <f>CO3^2-</f> (от слабой H₂CO₃). Он забирает H⁺ у воды, а OH⁻ остаётся:<div class="eq"><div><f>CO3^2-</f> + <f>H2O</f> ⇄ <f>HCO3^-</f> + <b><f>OH^-</f></b> → среда щелочная</div></div>
+ Хлорид аммония: слабая часть — <f>NH4^+</f>:<div class="eq"><div><f>NH4^+</f> + <f>H2O</f> ⇄ <f>NH3·H2O</f> + <b><f>H^+</f></b> → среда кислая</div></div>
+ <p class="tip">🌸 Гортензии синие на кислой почве и розовые на щелочной. Садоводы меняют цвет, удобряя почву солями, которые гидролизуются!</p>`,
+ q:{q:"Какой ион в CH₃COONa вступает в гидролиз?",o:["CH₃COO⁻ — он от слабой уксусной кислоты","Na⁺","Оба"],a:0,ex:"Na⁺ — от сильной щёлочи, он «равнодушен» к воде. Гидролиз идёт по иону слабого родителя."}}],
+ quiz:[
+ {q:"Какая среда у раствора K₂CO₃?",o:["щелочная","кислая","нейтральная"],a:0,ex:"KOH — сильное основание, H₂CO₃ — слабая кислота. Побеждает сильный → щелочная."},
+ {q:"Почему раствор NaNO₃ нейтральный?",o:["Оба родителя сильные (NaOH и HNO₃) — ионы не реагируют с водой","В нём нет ионов","Нитраты всегда кислые"],a:0,ex:"Нет слабого иона — нет гидролиза."},
+ {q:"Какую соль добавить в воду, чтобы среда стала кислой?",o:["ZnCl₂ (слабое основание + сильная кислота)","NaCl","Na₂CO₃"],a:0,ex:"Zn(OH)₂ — слабое основание, HCl — сильная кислота → кислая среда."},
+ {q:"Что делает слабый ион при гидролизе?",o:["Отбирает у воды H⁺ или OH⁻, нарушая их равенство","Испаряется","Превращается в металл"],a:0,ex:"Из-за этого в растворе оказывается избыток OH⁻ (щелочная) или H⁺ (кислая)."},
+ {q:"Раствор CuSO₄ окрасит лакмус в…",o:["красный (кислая среда)","синий (щелочная)","не окрасит"],a:0,ex:"Cu(OH)₂ — слабое основание, H₂SO₄ — сильная кислота → кислая среда."}]}
+]});
+
+/* ===================== ГЛАВА 2 ===================== */
+CH.push({n:"2",t:"Качественный анализ",s:"Chapter 2. Qualitative analysis",c:"var(--c2)",L:[
+{id:"2.1",t:"Качественные реакции на катионы",s:"Как узнать металл по цвету",cards:[
+ {h:"Химия-детектив",t:`<b>Качественная реакция</b> ${T("qualitative reaction","качественная реакция")} — реакция с <b>заметным признаком</b> (цвет, осадок, газ), по которому можно точно узнать ион. Как отпечаток пальца у человека.`},
+ {h:"Способ 1: пламя",t:`Ионы некоторых металлов окрашивают пламя в свой цвет. Электроны получают энергию от огня, а отдавая её, светятся определённым цветом.`,w:"flame",
+ q:{q:"Соль окрасила пламя в жёлтый цвет. Какой ион в ней скорее всего?",o:["Na⁺","K⁺","Cu²⁺"],a:0,ex:"Натрий — ярко-жёлтый (как уличные фонари). Калий — фиолетовый, медь — сине-зелёная."}},
+ {h:"Способ 2: щёлочь и цветные осадки",t:`Добавим к раствору щёлочь <f>NaOH</f>. Многие металлы дают нерастворимые гидроксиды разного цвета:
+ <div class="tbl"><table class="t"><tr><th>Ион</th><th>Осадок</th><th>Цвет</th></tr><tr><td><f>Cu^2+</f></td><td><f>Cu(OH)2</f></td><td>🔵 голубой</td></tr><tr><td><f>Fe^2+</f></td><td><f>Fe(OH)2</f></td><td>🟢 серо-зелёный (на воздухе буреет)</td></tr><tr><td><f>Fe^3+</f></td><td><f>Fe(OH)3</f></td><td>🟤 красно-бурый</td></tr><tr><td><f>Al^3+</f>, <f>Zn^2+</f></td><td>гидроксид</td><td>⚪ белый (растворяется в избытке щёлочи)</td></tr></table></div>
+ Сокращённое уравнение, например: <f>Cu^2+</f> + 2<f>OH^-</f> → <f>Cu(OH)2</f>↓. А <f>NH4^+</f> со щёлочью даёт газ аммиак с резким запахом. <f>Ba^2+</f> узнают по белому осадку с <f>SO4^2-</f>.`,w:"mixer",wo:{title:"Добавь щёлочь к солям",list:["NaOH","CuSO4","FeSO4","FeCl3","AlCl3","NH4Cl","BaCl2","Na2SO4"]}}],
+ quiz:[
+ {q:"К раствору добавили NaOH — выпал бурый осадок. Какой ион был?",o:["Fe³⁺","Cu²⁺","Na⁺"],a:0,ex:"Fe(OH)₃ — красно-бурый."},
+ {q:"Почему по пламени нельзя различить все металлы?",o:["Некоторые дают похожие цвета (Li и Sr — красный), а многие вообще не окрашивают пламя","Пламя всегда одного цвета","Металлы сгорают"],a:0,ex:"Пламенная проба удобна, но не универсальна."},
+ {q:"Какой реактив поможет отличить CuSO₄ от FeSO₄?",o:["NaOH: голубой осадок против зелёного","Вода","HCl: в обоих случаях ничего"],a:0,ex:"Гидроксиды Cu и Fe(II) разного цвета."},
+ {q:"Зелёный цвет фейерверка дают ионы…",o:["Ba²⁺","Na⁺","Sr²⁺"],a:0,ex:"Барий — жёлто-зелёный, стронций — красный, натрий — жёлтый."},
+ {q:"Что такое качественная реакция?",o:["Реакция с заметным признаком, по которому узнают ион","Реакция, которая идёт качественно и быстро","Любая реакция с водой"],a:0,ex:"«Качественный» анализ отвечает на вопрос «что?», а не «сколько?»."}]},
+
+{id:"2.2",t:"Качественные реакции на анионы",s:"Серебро, барий и кислота — три главных сыщика",cards:[
+ {h:"Нитрат серебра AgNO₃ — для галогенов",t:`<div class="tbl"><table class="t"><tr><th>Анион</th><th>+ Ag⁺</th><th>Цвет осадка</th></tr><tr><td><f>Cl^-</f></td><td><f>AgCl</f>↓</td><td>⚪ белый творожистый</td></tr><tr><td><f>Br^-</f></td><td><f>AgBr</f>↓</td><td>🟡 кремовый (бледно-жёлтый)</td></tr><tr><td><f>I^-</f></td><td><f>AgI</f>↓</td><td>🟨 жёлтый</td></tr><tr><td><f>PO4^3-</f></td><td><f>Ag3PO4</f>↓</td><td>🟨 жёлтый</td></tr></table></div>`},
+ {h:"Барий — для сульфата, кислота — для карбоната",t:`<b>Сульфат</b> <f>SO4^2-</f> + <f>Ba^2+</f> → <f>BaSO4</f>↓ — белый осадок, который не растворяется даже в кислотах. (BaSO₄ используют в рентгене желудка и даже в пластике «Лего»!)<br><br><b>Карбонат</b> <f>CO3^2-</f> + 2<f>H^+</f> → <f>CO2</f>↑ + <f>H2O</f> — «вскипание» от кислоты. Газ без запаха, мутит известковую воду.`,w:"mixer",wo:{title:"Найди анионы",list:["AgNO3","BaCl2","HCl","NaCl","KBr","KI","K3PO4","Na2SO4","Na2CO3"]},
+ q:{q:"К раствору добавили AgNO₃ — жёлтый осадок. Какой ион мог быть?",o:["I⁻ или PO₄³⁻","Cl⁻","SO₄²⁻"],a:0,ex:"Жёлтые: AgI и Ag₃PO₄. AgCl — белый."}},
+ {h:"«Золотой дождь»",t:`Красивый опыт из учебника: горячий раствор <f>PbI2</f> при охлаждении даёт блестящие золотые кристаллы — они медленно «падают» в пробирке. Это пример того, что растворимость зависит от температуры.`}],
+ quiz:[
+ {q:"Как доказать, что в минеральной воде есть хлорид-ионы?",o:["Добавить AgNO₃ — появится белый осадок AgCl","Добавить BaCl₂","Нагреть воду"],a:0,ex:"Серебро — главный реактив на Cl⁻."},
+ {q:"Даны NaCl и Na₂SO₄. Каким одним реактивом их различить?",o:["BaCl₂: с сульфатом белый осадок, с хлоридом ничего","NaOH","Фенолфталеин"],a:0,ex:"Ba²⁺ «ловит» только SO₄²⁻."},
+ {q:"При добавлении HCl к порошку пошло бурное «шипение». Какой анион?",o:["CO₃²⁻","Cl⁻","NO₃⁻"],a:0,ex:"Карбонаты с кислотой выделяют CO₂."},
+ {q:"Почему для Cl⁻, Br⁻ и I⁻ подходит один реактив?",o:["Все три дают с Ag⁺ осадки, а отличаются цветом","Они одинаковые","Это не так, нужны разные"],a:0,ex:"Белый, кремовый, жёлтый — по цвету и узнают."},
+ {q:"Как доказать, что выделившийся газ — именно CO₂?",o:["Пропустить через известковую воду — она помутнеет","Газ горит","Газ пахнет"],a:0,ex:"CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O."}]},
+
+{id:"2.3",t:"Анализ неизвестной соли",s:"Собираем улики",cards:[
+ {h:"Стратегия детектива",t:`Неизвестная соль = неизвестный <b>катион</b> + неизвестный <b>анион</b>. Ищем их отдельно:
+ <div class="eq"><div>1️⃣ Посмотри на цвет раствора (голубой — Cu²⁺, жёлто-бурый — Fe³⁺, бледно-зелёный — Fe²⁺)</div><div>2️⃣ Катион: пламя и NaOH</div><div>3️⃣ Анион: AgNO₃ (галогены), BaCl₂ (сульфат), HCl (карбонат)</div><div>4️⃣ Сложи улики → формула соли</div></div>
+ <div class="ana">Как в «Шерлоке»: каждая проба отсекает подозреваемых. Чем меньше проб понадобилось, тем ты круче.</div>`},
+ {h:"Игра",t:`Тебе дают пробирку. Делай пробы и называй соль!`,w:"detective"}],
+ quiz:[
+ {q:"Раствор голубой, с BaCl₂ — белый осадок. Что это?",o:["CuSO₄","CuCl₂","FeSO₄"],a:0,ex:"Голубой — Cu²⁺, белый осадок с барием — SO₄²⁻."},
+ {q:"Пламя жёлтое, с HCl — пузырьки. Что это?",o:["Na₂CO₃","NaCl","K₂CO₃"],a:0,ex:"Жёлтое пламя — Na⁺, пузырьки с кислотой — CO₃²⁻."},
+ {q:"Пламя фиолетовое, с AgNO₃ жёлтый осадок, с BaCl₂ ничего. Что это?",o:["KI или K₃PO₄","K₂SO₄","NaI"],a:0,ex:"Фиолетовое — K⁺, жёлтый с серебром — I⁻ или PO₄³⁻."},
+ {q:"Почему перед анализом удобно сначала посмотреть на цвет раствора?",o:["Некоторые ионы (Cu²⁺, Fe³⁺) окрашивают раствор — это бесплатная улика","Цвет ничего не значит","Чтобы не испачкаться"],a:0,ex:"Окрашенные ионы — первая подсказка."}]},
+
+{id:"2.4",t:"Задачи на недостаток и избыток",s:"Limiting reagent: кто закончится первым",cards:[
+ {h:"Бутерброды",t:`Представь: рецепт — 2 ломтика хлеба + 1 сыр. Если хлеба 10, а сыра 3, сделаешь всего 3 бутерброда — сыр кончился первым. Хлеб останется лишним.`,w:"sandwich"},
+ {h:"В химии то же самое",t:`<div class="idea"><b>Limiting reagent</b> (вещество в недостатке) — то, что закончится первым. <b>Именно по нему считают продукт!</b><br><b>Excess reagent</b> (в избытке) — то, что останется.</div>
+ <b>Алгоритм:</b><div class="eq"><div>1) Найди моли каждого реагента: n = m / M</div><div>2) Раздели моли на коэффициент в уравнении</div><div>3) У кого результат <b>меньше</b> — тот в недостатке</div><div>4) Продукт считай по недостатку</div></div>`},
+ {h:"Пример",t:`2<f>H2</f> + <f>O2</f> → 2<f>H2O</f>. Взяли 8 г H₂ и 32 г O₂. Сколько воды?
+ <div class="eq"><div>n(H₂) = 8 / 2 = 4 моль → 4 / 2 = <b>2</b></div><div>n(O₂) = 32 / 32 = 1 моль → 1 / 1 = <b>1</b> ← меньше, <b>O₂ в недостатке</b></div><div>По O₂: из 1 моль O₂ → 2 моль H₂O → m = 2 · 18 = <b>36 г</b></div><div>Водород: нужно было 2 моль, взяли 4 → 2 моль H₂ (4 г) <b>остались</b></div></div>`,
+ q:{q:"Почему нельзя считать воду по водороду в этом примере?",o:["Водород в избытке — часть его не прореагирует, кислород кончится раньше","Водород легче","Так можно, ответ тот же"],a:0,ex:"По водороду вышло бы 72 г воды — а кислорода на столько не хватит."}}],
+ quiz:[
+ {q:"Zn + 2HCl → ZnCl₂ + H₂. Взяли 1 моль Zn и 1 моль HCl. Что в недостатке?",o:["HCl: на 1 моль Zn нужно 2 моль HCl","Zn","Оба поровну"],a:0,ex:"Делим на коэффициенты: Zn 1/1 = 1, HCl 1/2 = 0,5 — меньше у HCl."},
+ {q:"По какому веществу считают продукт?",o:["По тому, что в недостатке","По тому, что в избытке","По любому"],a:0,ex:"Продукта не может получиться больше, чем позволяет закончившийся реагент."},
+ {q:"Есть 12 ломтиков хлеба и 8 кусочков сыра (2 хлеба + 1 сыр). Сколько бутербродов?",o:["6","8","4"],a:0,ex:"Хлеба хватит на 6, сыра — на 8. Хлеб — недостаток."},
+ {q:"Зачем делить моли на коэффициент?",o:["Чтобы учесть, сколько каждого вещества нужно по «рецепту»","Чтобы получить массу","Так просто принято"],a:0,ex:"Без этого сравнение несправедливо: H₂ нужно вдвое больше, чем O₂."}]}
+]});
+
+/* ===================== ГЛАВА 3 ===================== */
+CH.push({n:"3",t:"Скорость химической реакции",s:"Chapter 3. The rate of chemical reaction",c:"var(--c3)",L:[
+{id:"3.1",t:"Скорость реакции и теория столкновений",s:"Почему одни реакции мгновенны, а другие идут годами",cards:[
+ {h:"Быстрые и медленные",t:`Взрыв фейерверка — доли секунды. Ржавление гвоздя — месяцы. Скисание молока — дни. <b>Скорость реакции</b> ${T("rate of reaction","скорость реакции")} показывает, как быстро расходуются реагенты или появляются продукты:
+ <div class="idea"><b>v = Δ(количество) / Δt</b> — изменение концентрации (массы, объёма, молей) за единицу времени.</div>Например, за 10 секунд выделилось 50 мл газа → скорость 5 мл/с.`},
+ {h:"Главная идея: столкновения",t:`<div class="idea"><b>Теория столкновений</b> ${T("collision theory","теория столкновений")}: чтобы прореагировать, частицы должны <b>столкнуться</b>, причём <b>достаточно сильно</b> (с нужной энергией). Больше удачных столкновений в секунду → выше скорость.</div>Почти всё в этой главе объясняется одной этой мыслью. Посмотри сам:`,w:"particles",
+ q:{q:"В симуляторе подними концентрацию. Почему реакций в секунду стало больше?",o:["Частиц стало больше — они чаще сталкиваются","Частицы стали быстрее","Частицы стали больше по размеру"],a:0,ex:"Больше частиц в том же объёме → больше столкновений → больше удачных."}},
+ {h:"Пять факторов",t:`<div class="tbl"><table class="t"><tr><th>Фактор</th><th>Что делаем</th><th>Почему быстрее</th></tr>
+ <tr><td>🔥 Температура</td><td>нагреваем</td><td>частицы быстрее и сильнее сталкиваются</td></tr>
+ <tr><td>🧪 Концентрация</td><td>делаем раствор крепче</td><td>больше частиц → чаще встречи</td></tr>
+ <tr><td>🔨 Площадь поверхности</td><td>измельчаем твёрдое</td><td>больше «открытых» частиц для удара</td></tr>
+ <tr><td>⚗ Катализатор</td><td>добавляем</td><td>снижает нужную энергию удара</td></tr>
+ <tr><td>🎈 Давление (для газов)</td><td>сжимаем</td><td>газ плотнее → чаще встречи</td></tr></table></div>
+ <p class="tip">🍬 Порошок мела в кислоте шипит гораздо бурнее, чем кусок мела: у порошка огромная поверхность. По той же причине мучная пыль может взорваться, а мешок муки — нет.</p>`}],
+ quiz:[
+ {q:"Почему дрова лучше разжигать щепками, а не целым поленом?",o:["У щепок больше площадь поверхности — больше места для реакции с кислородом","Щепки легче","В щепках больше энергии"],a:0,ex:"Измельчение увеличивает поверхность — больше частиц сразу может реагировать."},
+ {q:"Что обязательно нужно для реакции по теории столкновений?",o:["Столкновение частиц с достаточной энергией","Свет","Вода"],a:0,ex:"Слабые удары — частицы отскакивают ни с чем."},
+ {q:"За 20 с выделилось 60 мл газа. Средняя скорость?",o:["3 мл/с","1200 мл/с","0,33 мл/с"],a:0,ex:"60 / 20 = 3 мл/с."},
+ {q:"Какая реакция самая медленная?",o:["ржавление железа","горение бензина","взрыв петарды"],a:0,ex:"Ржавление идёт неделями и месяцами."}]},
+
+{id:"3.2",t:"Влияние температуры и концентрации",s:"Правило «+10 °C — вдвое быстрее»",cards:[
+ {h:"Температура",t:`Нагрев делает две вещи сразу: частицы <b>чаще</b> сталкиваются и, главное, столкновения становятся <b>сильнее</b> — больше из них «пробивают» энергетический барьер.
+ <div class="idea">Примерное правило: нагрев на <b>10 °C</b> ускоряет реакцию примерно в <b>2 раза</b> (правило Вант-Гоффа). +20 °C → в 4 раза, +30 °C → в 8 раз.</div>
+ Поэтому продукты хранят в холодильнике (медленнее портятся), а рыбы и насекомые зимой почти замирают — реакции в их телах замедляются.`,w:"particles"},
+ {h:"Концентрация",t:`Скорость прямо пропорциональна концентрации реагентов: чем «гуще» раствор, тем чаще встречи.<br>Опыт из учебника: мел в <b>концентрированной</b> HCl шипит бурно, в <b>разбавленной</b> — спокойно. По мере реакции кислота расходуется, концентрация падает — и реакция постепенно замедляется.`,
+ q:{q:"Реакцию нагрели с 20 °C до 40 °C. Во сколько примерно раз она ускорится?",o:["в 4 раза","в 2 раза","в 20 раз"],a:0,ex:"+10 °C → ×2, ещё +10 °C → ещё ×2. Итого 2 · 2 = 4."}}],
+ quiz:[
+ {q:"Почему молоко в холодильнике скисает медленнее?",o:["При низкой температуре реакции (и работа бактерий) идут медленнее","В холодильнике нет кислорода","Холод убивает молоко"],a:0,ex:"Чем холоднее, тем меньше энергичных столкновений."},
+ {q:"Почему реакция со временем замедляется, даже если ничего не трогать?",o:["Реагенты расходуются, их концентрация падает","Продукты охлаждают смесь","Частицы устают"],a:0,ex:"Меньше частиц реагентов — реже встречи."},
+ {q:"Нагрев увеличивает скорость, потому что…",o:["растёт и число, и сила столкновений","частицы становятся больше","появляется катализатор"],a:0,ex:"Главное — больше столкновений с достаточной энергией."},
+ {q:"Реакцию охладили на 20 °C. Как изменится скорость?",o:["уменьшится примерно в 4 раза","увеличится в 4 раза","не изменится"],a:0,ex:"Правило работает в обе стороны."}]},
+
+{id:"3.3",t:"Давление, катализаторы и ингибиторы",s:"Как ускорить реакцию, ничего не тратя",cards:[
+ {h:"Давление",t:`Для реакций с <b>газами</b>: если сжать газ (повысить давление), частицы окажутся ближе друг к другу — это как повысить концентрацию. Столкновения чаще → реакция быстрее. На жидкости и твёрдые вещества давление почти не влияет.`},
+ {h:"Энергия активации",t:`Представь, что реагентам нужно перекатиться через горку — это <b>энергия активации</b> ${T("activation energy","энергия активации")}. Чем ниже горка, тем больше частиц её перепрыгнет.`,w:"energy"},
+ {h:"Катализаторы и ингибиторы",t:`<div class="idea"><b>Катализатор</b> ${T("catalyst","катализатор")} — вещество, которое <b>ускоряет</b> реакцию и в конце остаётся <b>неизменным</b>. Он прокладывает «обходной путь» с более низкой горкой.<br><b>Ингибитор</b> ${T("inhibitor","ингибитор")} — вещество, которое <b>замедляет</b> реакцию.</div>
+ Примеры: перекись водорода <f>H2O2</f> разлагается сама очень медленно, но с щепоткой <f>MnO2</f> — бурно (2<f>H2O2</f> → 2<f>H2O</f> + <f>O2</f>↑). <b>Ферменты</b> в нашем теле — природные катализаторы. Антиоксиданты в продуктах и добавки против ржавчины — ингибиторы.`,w:"particles",wo:{cat:1},
+ q:{q:"Включи катализатор в симуляторе. Что изменилось?",o:["Больше столкновений стали удачными — энергия активации ниже","Частиц стало больше","Частицы стали двигаться быстрее"],a:0,ex:"Число столкновений то же, но больше из них приводит к реакции."}}],
+ quiz:[
+ {q:"Чем катализатор отличается от реагента?",o:["Он не расходуется — в конце реакции остаётся тем же","Он реагирует первым","Он всегда газ"],a:0,ex:"Катализатор участвует, но восстанавливается — его можно использовать снова."},
+ {q:"Почему повышение давления ускоряет реакцию газов?",o:["Газ сжимается — частицы ближе, сталкиваются чаще","Газ нагревается до кипения","Давление — это катализатор"],a:0,ex:"Сжатие газа = рост концентрации."},
+ {q:"A₂(г) + B₂(г) + тепло → 2AB(г). Что НЕ ускорит реакцию?",o:["Увеличить объём сосуда (давление упадёт)","Нагреть","Добавить катализатор"],a:0,ex:"Больший объём → газ разреженный → реже столкновения."},
+ {q:"Ферменты в организме — это…",o:["природные катализаторы","ингибиторы","продукты реакции"],a:0,ex:"Они ускоряют реакции в клетках в миллионы раз."},
+ {q:"Как катализатор ускоряет реакцию?",o:["Снижает энергию активации («горку»)","Добавляет энергию","Увеличивает число частиц"],a:0,ex:"Ниже барьер → больше удачных столкновений."}]}
+]});
+
+/* ===================== ГЛАВА 4 ===================== */
+CH.push({n:"4",t:"Химическое равновесие",s:"Chapter 4. Chemical equilibrium",c:"var(--c4)",L:[
+{id:"4.1",t:"Химическое равновесие",s:"Когда реакция идёт, но ничего не меняется",cards:[
+ {h:"Обратимые реакции",t:`Многие реакции идут в <b>обе стороны</b> одновременно: продукты снова превращаются в реагенты. Пишут стрелку ⇄.<div class="eq"><div><f>N2</f> + 3<f>H2</f> ⇄ 2<f>NH3</f></div></div>Направо — <b>прямая</b> реакция ${T("forward","прямая")}, налево — <b>обратная</b> ${T("reverse","обратная")}.`},
+ {h:"Посмотри, как наступает равновесие",t:`Сначала есть только A. Прямая реакция идёт быстро, обратной почти нет. Но чем больше B, тем чаще B превращается обратно…`,w:"equil"},
+ {h:"Динамическое равновесие",t:`<div class="idea"><b>Химическое равновесие</b> ${T("equilibrium","равновесие")} — состояние, когда скорость прямой реакции <b>равна</b> скорости обратной. Количества веществ перестают меняться, хотя обе реакции продолжаются. Поэтому равновесие называют <b>динамическим</b>.</div>
+ Признаки равновесия: 1) прямая и обратная реакции идут постоянно; 2) видимых изменений нет; 3) его можно достичь с любой стороны (начав с реагентов или с продуктов); 4) система должна быть закрытой.
+ <div class="ana">Эскалатор: ты идёшь вверх с той же скоростью, с какой он едет вниз. Ты двигаешься, но стоишь на месте. Или футбольный матч, где игроки выходят на поле и уходят с той же частотой — число игроков постоянно.</div>
+ Равновесие есть и в нашем теле — <b>гомеостаз</b>: температура, давление, сахар в крови держатся постоянными, хотя в организме всё время что-то меняется.`,
+ q:{q:"В состоянии равновесия реакции…",o:["продолжают идти с одинаковой скоростью в обе стороны","полностью останавливаются","идут только вправо"],a:0,ex:"Это главное слово: динамическое. Ничего не меняется, но всё движется."}}],
+ quiz:[
+ {q:"Что такое химическое равновесие?",o:["Скорость прямой реакции равна скорости обратной","Все реагенты закончились","Количество реагентов равно количеству продуктов"],a:0,ex:"Равны СКОРОСТИ, а не количества. Продуктов может быть много больше или меньше, чем реагентов."},
+ {q:"Почему равновесие называют динамическим?",o:["Реакции не прекращаются, просто идут с равной скоростью","Оно быстро наступает","Оно бывает только в движущихся сосудах"],a:0,ex:"Частицы постоянно превращаются туда и обратно."},
+ {q:"В закрытой бутылке вода и пар: сколько испаряется, столько конденсируется. Это…",o:["физическое равновесие","химическая реакция","разложение воды"],a:0,ex:"Пример из учебника: равновесие жидкость ⇄ пар."},
+ {q:"Можно ли достичь равновесия, начав только с продуктов?",o:["Да, с любой стороны","Нет, только с реагентов","Только при нагревании"],a:0,ex:"Обратная реакция тоже приведёт систему к равновесию."}]},
+
+{id:"4.2",t:"Смещение равновесия: принцип Ле Шателье",s:"Система всегда сопротивляется",cards:[
+ {h:"Принцип «назло»",t:`<div class="idea"><b>Принцип Ле Шателье</b>: если на систему в равновесии подействовать, она сдвинется так, чтобы <b>ослабить</b> это воздействие.</div>
+ <div class="ana">Система — как упрямый человек: ей добавили — она убирает, ей убавили — она добавляет, её нагрели — она охлаждает, её сжали — она занимает меньше места.</div>`},
+ {h:"Четыре рычага",t:`<div class="tbl"><table class="t"><tr><th>Делаем</th><th>Система отвечает</th></tr>
+ <tr><td>добавили вещество</td><td>расходует его (сдвиг <b>от</b> него)</td></tr>
+ <tr><td>убрали вещество</td><td>производит его (сдвиг <b>к</b> нему)</td></tr>
+ <tr><td>повысили давление</td><td>сдвиг туда, где <b>меньше молекул газа</b></td></tr>
+ <tr><td>нагрели</td><td>сдвиг в сторону <b>эндотермической</b> реакции (которая поглощает тепло)</td></tr>
+ <tr><td>катализатор</td><td><b>не сдвигает</b>, только ускоряет наступление равновесия</td></tr></table></div>
+ Считать молекулы газа — по коэффициентам: <f>N2</f> + 3<f>H2</f> → 1 + 3 = 4 моль слева, 2<f>NH3</f> → 2 моль справа.`,w:"lechat"},
+ {h:"Зачем это заводу",t:`Аммиак (для удобрений) получают из N₂ и H₂ (реакция экзотермическая). Как получить больше?<br>• <b>высокое давление</b> → сдвиг к NH₃ (там меньше газа);<br>• <b>выводить NH₃</b> из системы → сдвиг вправо;<br>• температура — компромисс: охлаждение сдвигает вправо, но реакция идёт слишком медленно, поэтому берут умеренную температуру и <b>катализатор</b> (железо).`,
+ q:{q:"2SO₂ + O₂ ⇄ 2SO₃ + Q. Как сместится равновесие при нагревании?",o:["влево — в сторону поглощения тепла","вправо","не сместится"],a:0,ex:"Прямая реакция выделяет тепло (экзо). При нагреве выгоднее обратная, которая тепло поглощает."}}],
+ quiz:[
+ {q:"N₂ + 3H₂ ⇄ 2NH₃. Повысили давление. Куда сдвиг?",o:["вправо (к NH₃: 2 молекулы газа вместо 4)","влево","никуда"],a:0,ex:"Давление толкает систему туда, где газа меньше."},
+ {q:"H₂ + I₂ ⇄ 2HI. Повысили давление. Куда сдвиг?",o:["никуда: газа слева 2 и справа 2","вправо","влево"],a:0,ex:"Если число молекул газа одинаково, давление не влияет."},
+ {q:"Добавили в систему продукт. Что сделает система?",o:["сдвинется влево, расходуя продукт","сдвинется вправо","остановится"],a:0,ex:"«Добавили — расходует»."},
+ {q:"Почему катализатор не смещает равновесие?",o:["Он одинаково ускоряет и прямую, и обратную реакцию","Он расходуется","Он охлаждает систему"],a:0,ex:"Равновесие просто наступает быстрее."},
+ {q:"N₂O₄ (бесцветный) ⇄ 2NO₂ (бурый) − Q. Смесь нагрели. Что увидим?",o:["окраска станет темнее (больше NO₂)","смесь обесцветится","ничего"],a:0,ex:"Прямая реакция эндотермическая — нагрев сдвигает вправо, к бурому NO₂."}]}
+]});
+
+/* ===================== ГЛАВА 5 ===================== */
+CH.push({n:"5",t:"Окислительно-восстановительные реакции",s:"Chapter 5. Oxidation-reduction (redox)",c:"var(--c5)",L:[
+{id:"5.1",t:"Степени окисления",s:"Учимся считать «условные заряды»",cards:[
+ {h:"Что это такое",t:`<b>Степень окисления</b> ${T("oxidation state","степень окисления")} — условный заряд атома, как если бы все связи были ионными. Она показывает, сколько электронов атом «отдал» (+) или «забрал» (−).
+ <div class="idea">Зачем? Чтобы следить, <b>кто кому отдал электроны</b> в реакции. Это главный инструмент главы 5.</div>`},
+ {h:"Правила-шпаргалка",t:`<div class="eq"><div>1. Простое вещество: <b>0</b> (Fe, <f>O2</f>, <f>H2</f>, <f>Cl2</f>)</div><div>2. Кислород почти всегда <b>−2</b></div><div>3. Водород почти всегда <b>+1</b></div><div>4. Металлы 1 группы (Na, K) <b>+1</b>, 2 группы (Mg, Ca, Ba) <b>+2</b>, Al <b>+3</b></div><div>5. Сумма в веществе = <b>0</b>, в ионе = <b>заряду иона</b></div></div>
+ <b>Пример:</b> углерод в <f>K2CO3</f>: 2·(+1) + x + 3·(−2) = 0 → 2 + x − 6 = 0 → <b>x = +4</b>.<br><b>Пример с ионом:</b> сера в <f>HSO4^-</f>: (+1) + x + 4·(−2) = −1 → <b>x = +6</b>.`,w:"oxnum"},
+ {h:"Окисление и восстановление",t:`Когда медь горит: 2Cu + <f>O2</f> → 2CuO:<div class="eq"><div>Cu⁰ − 2e⁻ → Cu⁺² &nbsp; — <b>окисление</b> (oxidation): атом <b>отдаёт</b> электроны, степень окисления растёт</div><div>O₂⁰ + 4e⁻ → 2O⁻² &nbsp; — <b>восстановление</b> (reduction): атом <b>принимает</b> электроны, степень окисления падает</div></div>
+ <div class="idea">Эти процессы идут <b>всегда вместе</b>: если кто-то отдал электроны, кто-то их забрал.<br>Запомни по-английски: <b>OIL RIG</b> — Oxidation Is Loss, Reduction Is Gain.</div>`,
+ q:{q:"S⁰ → S⁺⁴. Это…",o:["окисление (отдал 4 электрона)","восстановление","ничего не произошло"],a:0,ex:"Степень окисления выросла — значит, электроны ушли. Это окисление."}}],
+ quiz:[
+ {q:"Степень окисления азота в HNO₃?",o:["+5","+3","−3"],a:0,ex:"(+1) + x + 3·(−2) = 0 → x = +5."},
+ {q:"Степень окисления серы в H₂S?",o:["−2","+2","+6"],a:0,ex:"2·(+1) + x = 0 → x = −2."},
+ {q:"Какая степень окисления у Fe в простом веществе — железном гвозде?",o:["0","+2","+3"],a:0,ex:"Атомы в простом веществе ничего не отдали и не забрали."},
+ {q:"Fe⁺³ + 1e⁻ → Fe⁺². Это…",o:["восстановление","окисление","нейтрализация"],a:0,ex:"Принял электрон — степень окисления уменьшилась."},
+ {q:"Почему окисление не может идти без восстановления?",o:["Электроны не исчезают: если один атом отдал, другой должен забрать","Так написано в правилах","Это одно и то же"],a:0,ex:"Электроны просто переходят от одного атома к другому."}]},
+
+{id:"5.2",t:"Окислители и восстановители",s:"Кто отдаёт, а кто забирает",cards:[
+ {h:"Redox — это передача электронов",t:`Реакции, где меняются степени окисления, называются <b>окислительно-восстановительными</b> ${T("redox reaction","ОВР")}. Посмотри, как электроны переходят от одного атома к другому:`,w:"etrans"},
+ {h:"Путаница с названиями — разберёмся раз и навсегда",t:`<div class="tbl"><table class="t"><tr><th></th><th>Восстановитель (reducing agent)</th><th>Окислитель (oxidizing agent)</th></tr>
+ <tr><td>Что делает с e⁻</td><td><b>отдаёт</b></td><td><b>забирает</b></td></tr><tr><td>Что с ним происходит</td><td>сам <b>окисляется</b></td><td>сам <b>восстанавливается</b></td></tr><tr><td>Степень окисления</td><td>растёт ↑</td><td>падает ↓</td></tr><tr><td>Типичные</td><td>металлы, H₂, C, CO</td><td>O₂, Cl₂, HNO₃, KMnO₄</td></tr></table></div>
+ <div class="ana">Восстановитель — «щедрый друг»: отдаёт свои электроны и тем самым «восстанавливает» другого. Окислитель — «грабитель»: отбирает электроны.<br>Запоминалка: <b>Восстановитель Отдаёт, Окислитель Отбирает</b>.</div>`,
+ q:{q:"2Na + Cl₂ → 2NaCl. Кто восстановитель?",o:["Na — отдаёт электроны","Cl₂ — забирает электроны","NaCl"],a:0,ex:"Na⁰ → Na⁺: отдал. Отдающий — восстановитель."}},
+ {h:"В жизни",t:`• <b>Ржавление</b> железа — окисление: железо отдаёт электроны кислороду.<br>• <b>Порча продуктов</b> — тоже окисление. Поэтому добавляют <b>антиоксиданты</b> (витамин C, E) — они окисляются вместо продукта.<br>• <b>Фотосинтез</b> и <b>дыхание</b> — главные ОВР на Земле.<br>• Даже приготовление кумыса основано на ОВР (факт из учебника).`}],
+ quiz:[
+ {q:"Zn + CuSO₄ → ZnSO₄ + Cu. Кто окислитель?",o:["Cu²⁺ — забирает электроны у цинка","Zn","SO₄²⁻"],a:0,ex:"Cu⁺² + 2e⁻ → Cu⁰ — принял электроны, значит окислитель."},
+ {q:"Восстановитель в ходе реакции сам…",o:["окисляется","восстанавливается","не меняется"],a:0,ex:"Отдавая электроны, он окисляется. Главная ловушка темы!"},
+ {q:"Какая реакция НЕ окислительно-восстановительная?",o:["NaOH + HCl → NaCl + H₂O","2Mg + O₂ → 2MgO","Zn + 2HCl → ZnCl₂ + H₂"],a:0,ex:"В нейтрализации все степени окисления остаются прежними (Na +1, Cl −1, H +1, O −2)."},
+ {q:"2CO + O₂ → 2CO₂. Сколько всего электронов переходит?",o:["4","2","1"],a:0,ex:"C⁺² → C⁺⁴ — 2 электрона на атом, атомов 2 → 4 e⁻. Кислород O₂⁰ → 2O⁻² принимает 4 e⁻."},
+ {q:"Зачем в продукты добавляют антиоксиданты?",o:["Чтобы замедлить окисление (порчу) продуктов","Для цвета","Чтобы ускорить созревание"],a:0,ex:"Антиоксиданты — ингибиторы окисления."}]},
+
+{id:"5.3",t:"Метод электронного баланса",s:"Как расставить коэффициенты в ОВР",cards:[
+ {h:"Главное правило",t:`<div class="idea">Сколько электронов <b>отдал</b> восстановитель — столько <b>принял</b> окислитель. Электроны не теряются!</div>По этому правилу и подбирают коэффициенты.`},
+ {h:"Алгоритм на примере Al + Cl₂",t:`<div class="eq"><div><b>1.</b> Расставь степени окисления, найди тех, кто их поменял: Al⁰ → Al⁺³; Cl₂⁰ → 2Cl⁻¹</div><div><b>2.</b> Посчитай электроны: Al отдаёт <b>3</b> e⁻; Cl₂ принимает <b>2</b> e⁻ (по 1 на каждый из двух атомов)</div><div><b>3.</b> НОК(3, 2) = 6</div><div><b>4.</b> Множители: 6 : 3 = <b>2</b> для Al, 6 : 2 = <b>3</b> для Cl₂</div><div><b>5.</b> 2Al + 3<f>Cl2</f> → 2<f>AlCl3</f> ✔</div></div>`,w:"balance",
+ q:{q:"Fe⁺² → Fe⁺³ и Cl₂⁰ → 2Cl⁻. Какой коэффициент у Fe²⁺?",o:["2","1","3"],a:0,ex:"Fe отдаёт 1 e⁻, Cl₂ берёт 2 e⁻. НОК = 2 → Fe²⁺ умножаем на 2."}},
+ {h:"Сложный пример: KMnO₄ + HCl",t:`<div class="eq"><div>Mn⁺⁷ + 5e⁻ → Mn⁺² &nbsp;| ×2 (окислитель)</div><div>2Cl⁻ − 2e⁻ → Cl₂⁰ &nbsp;| ×5 (восстановитель)</div><div>→ 2<f>KMnO4</f> + 16<f>HCl</f> → 2<f>MnCl2</f> + 5<f>Cl2</f> + 2<f>KCl</f> + 8<f>H2O</f></div></div>Сначала ставим коэффициенты из баланса (2 и 5), потом считаем K, Cl, H, O обычным подсчётом. Почему HCl 16? 10 Cl⁻ стали Cl₂, а ещё 6 пошли в соли (2MnCl₂ + 2KCl).
+ <p class="tip">Ловушка: часть HCl может не менять степень окисления (уходит в соль). Поэтому HCl в конце всегда пересчитывают отдельно.</p>`}],
+ quiz:[
+ {q:"Mg + O₂ → MgO. Коэффициенты?",o:["2Mg + O₂ → 2MgO","Mg + O₂ → MgO","Mg + 2O₂ → MgO"],a:0,ex:"Mg отдаёт 2 e⁻, O₂ принимает 4 e⁻. НОК 4 → 2Mg."},
+ {q:"Первый шаг метода электронного баланса?",o:["Найти элементы, которые поменяли степень окисления","Сразу подбирать коэффициенты","Посчитать кислород"],a:0,ex:"Без степеней окисления баланс не построить."},
+ {q:"Сколько электронов принимает N⁺⁵ → N⁺²?",o:["3","5","2"],a:0,ex:"От +5 до +2 — разница 3."},
+ {q:"4Ca + 10HNO₃ → 4Ca(NO₃)₂ + X + 5H₂O. Что такое X? Посчитай атомы слева и справа.",o:["N₂O","NO","NH₄NO₃"],a:0,ex:"N: 10 − 8 = 2. H: 10 − 10 (в воде) = 0. O: 30 − 24 − 5 = 1. Значит X = N₂O. Азот восстановился с +5 до +1."},
+ {q:"Зачем нужно НОК?",o:["Чтобы число отданных и принятых электронов стало одинаковым","Чтобы получить массу","Чтобы найти степень окисления"],a:0,ex:"НОК — общее число электронов, которое передаётся в реакции."}]}
+]});
+
+/* ===================== ГЛАВА 6 ===================== */
+CH.push({n:"6",t:"Металлы и сплавы",s:"Chapter 6. Metals and metal alloys",c:"var(--c6)",L:[
+{id:"6.1",t:"Общие свойства металлов",s:"Электронное море и ряд активности",cards:[
+ {h:"Металлическая связь",t:`У металлов мало внешних электронов, и держатся они слабо. В куске металла эти электроны отрываются и свободно гуляют между ионами — получается <b>«электронный газ»</b> или «электронное море» ${T("electron sea","электронный газ")}.`,w:"esea"},
+ {h:"Отсюда все свойства",t:`<div class="tbl"><table class="t"><tr><th>Свойство</th><th>Почему</th></tr>
+ <tr><td>проводят ток и тепло</td><td>свободные электроны переносят заряд и энергию</td></tr>
+ <tr><td>блестят</td><td>электроны отражают свет</td></tr>
+ <tr><td>ковкие, тянутся в проволоку (malleable, ductile)</td><td>слои ионов сдвигаются, а электронный «клей» остаётся</td></tr>
+ <tr><td>твёрдые (кроме ртути Hg)</td><td>сильная металлическая связь</td></tr></table></div>
+ Металлов около <b>80%</b> всех элементов. Атомы в них уложены в кристаллические решётки трёх типов: <b>объёмно-центрированная кубическая</b> (bcc: Na, K, W, Fe), <b>гранецентрированная кубическая</b> (fcc: Cu, Ag, Au, Al) и <b>гексагональная</b> (hcp: Mg, Zn, Ca). Самый тугоплавкий — вольфрам W (3422 °C, нити лампочек), самый легкоплавкий — ртуть (−39 °C).`},
+ {h:"Химия металлов = отдать электроны",t:`<div class="idea">В реакциях металлы <b>отдают</b> электроны, то есть они <b>восстановители</b> (свяжи с главой 5!): Na → Na⁺ + e⁻, Mg → Mg²⁺ + 2e⁻.</div>
+ Насколько охотно металл отдаёт электроны, показывает <b>ряд активности</b> (electrochemical series). Левее — активнее:<br>• реагируют с кислородом: 2Mg + O₂ → 2MgO<br>• самые активные — с водой: 2Na + 2H₂O → 2NaOH + H₂↑<br>• металлы левее H — с кислотами: Zn + H₂SO₄ → ZnSO₄ + H₂↑<br>• более активный вытесняет менее активный из соли: Zn + CuSO₄ → ZnSO₄ + Cu`,w:"activity",
+ q:{q:"Можно ли хранить раствор CuSO₄ в железном ведре?",o:["Нет: Fe активнее Cu и вытеснит её — ведро разрушится","Да, ничего не будет","Только холодный"],a:0,ex:"Fe левее Cu в ряду: Fe + CuSO₄ → FeSO₄ + Cu."}}],
+ quiz:[
+ {q:"Почему металлы проводят ток?",o:["В них есть свободные электроны («электронный газ»)","В них есть ионы, которые плавают","Они холодные"],a:0,ex:"Свободные электроны движутся по металлу под действием напряжения."},
+ {q:"Почему металл гнётся, а соль при ударе крошится?",o:["В металле электроны «склеивают» сдвинутые слои, а в соли сдвиг сталкивает одинаковые заряды","Соль мягче","Металл жидкий"],a:0,ex:"Металлическая связь не направленная — слои могут скользить."},
+ {q:"Металлы в реакциях — это…",o:["восстановители (отдают электроны)","окислители","катализаторы"],a:0,ex:"Отдают электроны → окисляются → восстановители."},
+ {q:"Какой металл вытеснит медь из раствора CuCl₂?",o:["Zn","Ag","Au"],a:0,ex:"Только более активный (левее в ряду) — цинк."},
+ {q:"Красно-оранжевый, пластичный, отлично проводит ток, из него делают провода. Это…",o:["медь Cu","алюминий","золото"],a:0,ex:"Задание из учебника: медь."}]},
+
+{id:"6.2",t:"Сплавы",s:"Почему чистые металлы почти не используют",cards:[
+ {h:"Что такое сплав",t:`Чистые металлы часто слишком мягкие, ржавеют или дорогие. Поэтому их смешивают с другими элементами в расплаве — получается <b>сплав</b> ${T("alloy","сплав")}.
+ <div class="ana">Как тесто: из одной муки хлеб не испечь, а добавишь воду, соль и дрожжи — получишь то, что нужно. Сплав — «рецепт» металла с нужными свойствами.</div>
+ Почему сплав твёрже: чужие атомы другого размера «застревают» между слоями и мешают им скользить.`},
+ {h:"Сталь и чугун",t:`Самые важные сплавы — железа с углеродом.`,w:"alloy"},
+ {h:"Другие сплавы и Казахстан",t:`<div class="tbl"><table class="t"><tr><th>Сплав</th><th>Состав</th><th>Где</th></tr><tr><td>нержавеющая сталь</td><td>Fe + C + Cr (+Ni)</td><td>ложки, раковины, хирургия</td></tr><tr><td>бронза</td><td>Cu + Sn</td><td>памятники, медали</td></tr><tr><td>латунь</td><td>Cu + Zn</td><td>краны, музыкальные трубы</td></tr><tr><td>дюралюминий</td><td>Al + Cu + Mg</td><td>самолёты</td></tr><tr><td>ювелирное золото</td><td>Au + Ag + Cu</td><td>украшения (чистое золото мягкое)</td></tr></table></div>
+ В Казахстане есть почти все элементы таблицы Менделеева: на Алтае около 900 месторождений полиметаллов, в Жезказгане — медь, свинец, цинк, на хребте Каратау — свинец, цинк, ванадий. Минус: горные заводы сильно загрязняют воздух, почву и воду.`,
+ q:{q:"Почему нержавейка не ржавеет?",o:["В ней хром — он образует на поверхности прочную защитную плёнку","В ней нет железа","Её покрывают краской"],a:0,ex:"Хром защищает железо от кислорода и воды."}}],
+ quiz:[
+ {q:"Сталь отличается от чугуна…",o:["количеством углерода: сталь < 2%, чугун 2–4%","цветом","тем, что в чугуне нет железа"],a:0,ex:"Граница — 2% углерода."},
+ {q:"Почему из чугуна делают сковородки и батареи, но не пружины?",o:["Чугун твёрдый и легко отливается, но хрупкий — не гнётся","Чугун мягкий","Чугун лёгкий"],a:0,ex:"Пружина должна гнуться — для этого нужна сталь."},
+ {q:"Зачем золото сплавляют с медью и серебром?",o:["Чистое золото слишком мягкое — сплав прочнее","Чтобы сделать дороже","Чтобы оно блестело"],a:0,ex:"Проба 585 значит 58,5% золота, остальное — металлы для прочности."},
+ {q:"Бронза — это сплав меди с…",o:["оловом","цинком","железом"],a:0,ex:"Медь + цинк — это латунь."}]},
+
+{id:"6.3",t:"Получение металлов",s:"Металлургия: как вернуть металлу электроны",cards:[
+ {h:"Металлы в природе",t:`Только малоактивные металлы (золото, серебро, платина) встречаются в природе <b>чистыми</b> — самородками. Остальные спрятаны в <b>рудах</b> (ore): в виде оксидов (<f>Fe2O3</f>, <f>Al2O3</f>) или сульфидов (<f>Cu2S</f>, <f>ZnS</f>).
+ <div class="idea">В руде металл — <b>катион</b> (+). Чтобы получить чистый металл (0), ему надо <b>вернуть электроны</b>. Значит, получение металла — это всегда <b>восстановление</b>. Чем активнее металл, тем труднее его восстановить.</div>`},
+ {h:"Три шага и три способа",t:`<b>1. Подготовка руды</b> — отделяют полезный минерал от пустой породы: флотацией (пеной) или магнитом (Fe, Co, Ni притягиваются).<br><b>2. Восстановление:</b>
+ <div class="tbl"><table class="t"><tr><th>Способ</th><th>Для каких металлов</th><th>Пример</th></tr><tr><td><b>пирометаллургия</b> (высокая температура + восстановитель C, CO, H₂)</td><td>средней активности: Fe, Zn, Cu, Pb</td><td><f>Fe2O3</f> + 3CO → 2Fe + 3<f>CO2</f></td></tr><tr><td><b>электролиз</b> (электрический ток)</td><td>самые активные: Na, K, Ca, Al</td><td>2<f>Al2O3</f> → 4Al + 3<f>O2</f></td></tr><tr><td><b>гидрометаллургия</b> (раствор + более активный металл)</td><td>Cu, Ag, Au</td><td><f>CuSO4</f> + Fe → <f>FeSO4</f> + Cu</td></tr></table></div><b>3. Очистка</b> полученного металла.`,w:"produce"},
+ {h:"Металлургия Казахстана",t:`<b>Чёрная металлургия</b> (ferrous — железо и его сплавы): Темиртау, Актобе, Соколовско-Сарбайский комбинат, Лисаковск.<br><b>Цветная металлургия</b> (non-ferrous — все остальные металлы): Усть-Каменогорск (Өскемен), Риддер, Шымкент, Павлодар (алюминий), Балхаш и Жезказган (медь).`,
+ q:{q:"Почему натрий не получают, нагревая NaCl с углём?",o:["Натрий слишком активный — уголь не сможет отдать ему электроны, нужен электролиз","Натрий сгорит","Уголь дорогой"],a:0,ex:"Чем активнее металл, тем сильнее он держит свой «плюс». Для самых активных — только электрический ток."}}],
+ quiz:[
+ {q:"Получение металла из руды — это процесс…",o:["восстановления","окисления","нейтрализации"],a:0,ex:"Катион металла получает электроны: Fe⁺³ + 3e⁻ → Fe⁰."},
+ {q:"Какой металл встречается в природе в самородках?",o:["золото","железо","алюминий"],a:0,ex:"Малоактивные металлы почти не реагируют и сохраняются чистыми."},
+ {q:"Как получают алюминий?",o:["электролизом расплава Al₂O₃","нагреванием с углём","его находят чистым"],a:0,ex:"Al очень активный — нужен электролиз."},
+ {q:"Fe₂O₃ + 3CO → 2Fe + 3CO₂. Что здесь восстановитель?",o:["CO","Fe₂O₃","Fe"],a:0,ex:"C⁺² в CO отдаёт электроны и становится C⁺⁴ в CO₂."},
+ {q:"Чёрная металлургия — это производство…",o:["железа и его сплавов (сталь, чугун)","всех тёмных металлов","меди"],a:0,ex:"Ferrous (лат. ferrum — железо)."}]},
+
+{id:"6.4",t:"Задачи с примесями",s:"Когда в руде есть «мусор»",cards:[
+ {h:"Идея",t:`Руда — это не чистое вещество: в ней есть песок, глина и прочее. Это <b>примеси</b> ${T("impurities","примеси")}. В реакции участвует <b>только чистое вещество</b>!
+ <div class="idea">Если примесей 40%, значит чистого вещества 100% − 40% = <b>60%</b>.<br>m(чистого) = m(руды) · (доля чистого)</div>
+ <div class="ana">Купили 10 кг яблок, но 3 кг — гнилые. Сок выжмешь только из 7 кг.</div>`},
+ {h:"Задача 1 из учебника",t:`Сколько алюминия получат из 34 кг Al₂O₃, если примесей 40%?
+ <div class="eq"><div><b>1.</b> Уравнение: 2<f>Al2O3</f> → 4Al + 3<f>O2</f></div><div><b>2.</b> Чистого Al₂O₃: 34 · 0,6 = 20,4 кг</div><div><b>3.</b> n(Al₂O₃) = 20,4 / 102 = 0,2 кмоль</div><div><b>4.</b> По уравнению Al в 2 раза больше: 0,4 кмоль</div><div><b>5.</b> m(Al) = 0,4 · 27 = <b>10,8 кг</b></div></div>Подвигай ползунки — посмотри, как примеси «съедают» выход металла:`,w:"impure"},
+ {h:"Обратная задача",t:`Сколько корунда (30% примесей) нужно, чтобы получить 37,8 кг алюминия?
+ <div class="eq"><div>n(Al) = 37,8 / 27 = 1,4 кмоль</div><div>n(Al₂O₃) = 1,4 / 2 = 0,7 кмоль → m = 0,7 · 102 = 71,4 кг <b>чистого</b></div><div>Это 70% от руды → m(руды) = 71,4 / 0,7 = <b>102 кг</b></div></div>
+ <p class="tip">⚠ Самая частая ошибка: умножить на долю примесей вместо доли чистого вещества. Всегда сначала посчитай «100% − примеси».</p>`,
+ q:{q:"200 г известняка, примесей 20%. Сколько чистого CaCO₃?",o:["160 г","40 г","180 г"],a:0,ex:"Чистого 80%: 200 · 0,8 = 160 г."}}],
+ quiz:[
+ {q:"В руде 25% примесей. Какая доля чистого вещества?",o:["75%","25%","125%"],a:0,ex:"100 − 25 = 75%."},
+ {q:"Почему примеси не учитывают в расчёте по уравнению?",o:["Они не участвуют в этой реакции","Они слишком лёгкие","Они испаряются"],a:0,ex:"Уравнение описывает только реагирующее вещество."},
+ {q:"Из 10 т руды получили всего 100 кг металла. Выход…",o:["1%","10%","99%"],a:0,ex:"100 кг / 10 000 кг = 0,01 = 1%. Остальное — пустая порода и примеси."},
+ {q:"Чтобы найти массу руды по массе чистого вещества, нужно…",o:["разделить на долю чистого вещества","умножить на долю примесей","прибавить примеси"],a:0,ex:"m(руды) = m(чистого) / доля чистого. 71,4 / 0,7 = 102."}]}
+]});
+
+/* ================= app ================= */
+const KEY="chem9-dariya";let P={};try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const ALL=[];CH.forEach(c=>c.L.forEach(l=>{l.ch=c;ALL.push(l)}));
+const root=document.getElementById("app");let live=[];
+function stopLive(){live.forEach(e=>e._stop&&e._stop());live=[]}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function nextLesson(){return ALL.find(l=>!(P[l.id]&&P[l.id].done))}
+function route(){stopLive();const h=location.hash.slice(1);window.scrollTo(0,0);
+  if(h.startsWith("l/"))return lesson(h.slice(2));if(h==="gloss")return gloss();home()}
+window.addEventListener("hashchange",route);
+
+function home(){const done=ALL.filter(l=>P[l.id]&&P[l.id].done).length,nx=nextLesson();
+  let h=`<div class="hero"><span class="bub" style="width:160px;height:160px;right:-40px;top:-50px"></span><span class="bub" style="width:70px;height:70px;right:60px;bottom:-20px"></span>
+   <div style="font-size:13px;font-weight:700;opacity:.9;letter-spacing:.05em">ХИМИЯ 9 · ДЛЯ ДАРИИ</div><h1>Химия, которую можно понять</h1>
+   <p>Весь первый семестр — от атома до металлов. Шаг за шагом, с живыми опытами. Не надо зубрить: здесь важно понять <b>почему</b>.</p>
+   <div class="hprog"><span>${done} из ${ALL.length}</span><div class="tr"><div class="fl" style="width:${done/ALL.length*100}%"></div></div></div>
+   ${nx?`<a class="btn" style="display:inline-block;margin-top:14px;background:#fff;color:#5b3fd6;text-decoration:none" href="#l/${nx.id}">${done?"Продолжить":"Начать"}: ${nx.id} ${esc(nx.t)} →</a>`:`<div style="margin-top:12px;font-weight:700">🎉 Все уроки пройдены!</div>`}</div>
+   <div class="tip">🧭 <b>Как заниматься:</b> один урок — 15–20 минут. Читай карточку, трогай опыт, отвечай на вопрос 🤔, жми «Дальше». В конце — квиз. Если меньше 4 из 5 — пройди урок ещё раз завтра. Англоязычные термины из учебника — в серых рамочках.</div>`;
+  CH.forEach(c=>{h+=`<div class="chap"><div class="no" style="background:${c.c}">${c.n}</div><h2>${esc(c.t)}<small>${esc(c.s)}</small></h2></div>`;
+    c.L.forEach(l=>{const p=P[l.id]||{};h+=`<a class="lesson${p.done?" done":""}${nx===l?" next":""}" href="#l/${l.id}"><div class="ic">${p.done?"✓":l.id}</div><div><b>${esc(l.t)}</b><span>${esc(l.s)}</span></div>${p.best!=null?`<div class="sc">${p.best}/${l.quiz.length}</div>`:""}</a>`})});
+  h+=`<div class="chap"><div class="no" style="background:var(--teal)">Aa</div><h2>Словарь терминов<small>English — русский</small></h2></div><a class="lesson" href="#gloss"><div class="ic">📖</div><div><b>Все термины из уроков</b><span>Поиск по английскому и русскому</span></div></a>
+   <div class="foot">Chemistry Grade 9 (Astana-kitap), главы 1–6 · прогресс сохраняется на этом телефоне</div>`;
+  root.innerHTML=h}
+
+function lesson(id){const L=ALL.find(l=>l.id===id);if(!L)return home();const p=P[id]||(P[id]={});let step=Math.min(p.step||0,L.cards.length-1);
+  root.innerHTML=`<div class="top"><a href="#">← Карта</a></div><div class="lhead" style="background:${L.ch.c}"><div class="k">ГЛАВА ${L.ch.n} · УРОК ${L.id}</div><h1>${esc(L.t)}</h1><p>${esc(L.s)}</p><div class="steps">${L.cards.map(()=>"<i></i>").join("")}<i></i></div></div><div id="cards"></div><div id="nav"></div>`;
+  const cards=$("#cards"),nav=$("#nav");
+  function bars(n){root.querySelectorAll(".steps i").forEach((x,i)=>x.classList.toggle("on",i<=n))}
+  function addCard(i){const c=L.cards[i],d=document.createElement("div");d.className="card";
+    d.innerHTML=`<h2><span class="n">${i+1}/${L.cards.length}</span>${esc(c.h)}</h2><div>${rich(c.t)}</div>`;
+    if(c.w){const w=document.createElement("div");d.appendChild(w);W[c.w](w,c.wo||{});live.push(w)}
+    if(c.q){const q=document.createElement("div");q.className="check";d.appendChild(q);ask(q,c.q,()=>{})}
+    cards.appendChild(d);return d}
+  function navBtns(){nav.innerHTML="";const bar=document.createElement("div");bar.className="nextbar";
+    if(step<L.cards.length-1){const b=document.createElement("button");b.className="btn wide";b.textContent="Дальше →";b.onclick=()=>{step++;p.step=step;save();bars(step);const d=addCard(step);navBtns();d.scrollIntoView({behavior:"smooth",block:"start"})};bar.appendChild(b)}
+    else{const b=document.createElement("button");b.className="btn wide";b.textContent="Я понял(а) — к квизу 🎯";b.onclick=()=>quiz(L);bar.appendChild(b)}
+    nav.appendChild(bar)}
+  for(let i=0;i<=step;i++)addCard(i);bars(step);navBtns()}
+
+function ask(host,q,cb,qz){const order=shuffle(q.o.map((t,i)=>i));host.innerHTML=`<div class="qq">${rich(q.q)}</div><div class="opts"></div>`;const box=host.querySelector(".opts");let done=false;
+  order.forEach(i=>{const b=document.createElement("button");b.className="opt";b.innerHTML=rich(q.o[i]);b.onclick=()=>{if(done)return;done=true;const ok=i===q.a;
+    box.querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add(ok?"good":"bad");if(!ok)box.children[order.indexOf(q.a)].classList.add("good");
+    const e=document.createElement("div");e.className="exp "+(ok?"good":"bad");e.innerHTML=(ok?"<b>Верно!</b> ":"<b>Не совсем.</b> ")+rich(q.ex);host.appendChild(e);cb(ok)};box.appendChild(b)})}
+
+function quiz(L){stopLive();window.scrollTo(0,0);const qs=shuffle(L.quiz);let i=0,score=0;
+  function show(){if(i>=qs.length)return result();root.innerHTML=`<div class="top"><button class="backbtn" id="bk">← Назад к уроку</button></div><div class="lhead" style="background:${L.ch.c}"><div class="k">КВИЗ · УРОК ${L.id}</div><h1>${esc(L.t)}</h1><p>Отвечай, думая «почему». После ответа — объяснение.</p></div><div class="card qcard"><div class="qtop"><span>Вопрос ${i+1} из ${qs.length}</span><span>✓ ${score}</span></div><div id="q"></div></div><div id="qn"></div>`;
+    $("#bk").onclick=()=>route();ask($("#q"),qs[i],ok=>{if(ok)score++;$("#qn").innerHTML=`<button class="btn wide">${i<qs.length-1?"Следующий вопрос →":"Результат"}</button>`;$("#qn button").onclick=()=>{i++;show()};$("#qn").scrollIntoView({behavior:"smooth",block:"center"})})}
+  function result(){const p=P[L.id]||(P[L.id]={}),pct=score/qs.length;p.best=Math.max(p.best||0,score);if(pct>=0.75)p.done=true;save();const nx=ALL[ALL.indexOf(L)+1];
+    root.innerHTML=`<div class="top"><a href="#">← Карта</a></div><div class="card result"><h2>${pct>=0.75?"🎉 Отлично, тема понята!":pct>=0.5?"👍 Неплохо, но есть пробелы":"🤔 Тема пока не уложилась"}</h2><div class="big">${score} / ${qs.length}</div><p>${pct>=0.75?"Урок отмечен как пройденный. Можно идти дальше!":"Перечитай карточки урока (особенно фиолетовые блоки с главной идеей) и попробуй квиз ещё раз. Урок засчитается от 75%."}</p>
+     <div class="nextbar" style="flex-direction:column">${pct>=0.75&&nx?`<a class="btn" href="#l/${nx.id}" style="text-decoration:none;text-align:center">Следующий урок: ${nx.id} ${esc(nx.t)} →</a>`:""}<button class="btn sec" id="rq">Пройти квиз ещё раз</button><a class="btn sec" href="#l/${L.id}" style="text-decoration:none;text-align:center">Перечитать урок</a></div></div>`;
+    $("#rq").onclick=()=>quiz(L)}
+  show()}
+
+function gloss(){const set=new Map();ALL.forEach(l=>l.cards.forEach(c=>{(c.t.match(/<span class="term">(.*?)<\/span>/g)||[]).forEach(m=>{const t=m.replace(/<[^>]+>/g,"");if(!set.has(t))set.set(t,l.id)})}));
+  const arr=[...set.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+  root.innerHTML=`<div class="top"><a href="#">← Карта</a></div><h1>Словарь</h1><div class="gloss"><input placeholder="Поиск: precipitate, осадок…" id="gq"></div><div id="gl"></div>`;
+  const draw=()=>{const q=$("#gq").value.toLowerCase();$("#gl").innerHTML=arr.filter(([t])=>t.toLowerCase().includes(q)).map(([t,id])=>{const[en,ru]=t.split(" — ");return`<div class="gl"><b>${esc(en)}</b> — ${esc(ru)} <a href="#l/${id}" style="color:var(--muted);font-size:13px">урок ${id}</a></div>`}).join("")};$("#gq").oninput=draw;draw()}
+route();
+</script></body></html>
