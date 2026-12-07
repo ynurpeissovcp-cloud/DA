@@ -1,0 +1,414 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Геометрия · с. 85 · № 10–14</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Layout: тетрадь в клетку, одна колонка: 5 шагов объяснения → разминка → домашка с проверкой */
+:root{
+  --paper:#f6f8fc; --grid:rgba(60,90,170,.07); --card:#ffffff; --ink:#1b2236; --muted:#5d6782;
+  --pen:#2546c4; --pen-soft:#e6ebfb; --red:#c4382e; --red-soft:#fbe9e7; --line:#dde3f0;
+  --amber:#a8670f; --amber-soft:#fdf1dc; --ok:#1f8a57; --ok-soft:#e3f4ea;
+  --dom:#2546c4; --dom-soft:#dfe6fb; --ran:#0f8a6a; --ran-soft:#dcf2ea;
+  --display:"Unbounded","Golos Text",system-ui,sans-serif; --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#11151e; --grid:rgba(140,165,240,.06); --card:#191f2c; --ink:#e7ebf5; --muted:#9aa4bf;
+  --pen:#8aa2ff; --pen-soft:#232d4a; --red:#ff8a7e; --red-soft:#3a2224; --line:#2a3245;
+  --amber:#f0b75a; --amber-soft:#382c17; --ok:#5fd39a; --ok-soft:#1d3329;
+  --dom:#8aa2ff; --dom-soft:#232d4a; --ran:#4fd1a8; --ran-soft:#173229; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11151e; --grid:rgba(140,165,240,.06); --card:#191f2c; --ink:#e7ebf5; --muted:#9aa4bf;
+  --pen:#8aa2ff; --pen-soft:#232d4a; --red:#ff8a7e; --red-soft:#3a2224; --line:#2a3245;
+  --amber:#f0b75a; --amber-soft:#382c17; --ok:#5fd39a; --ok-soft:#1d3329;
+  --dom:#8aa2ff; --dom-soft:#232d4a; --ran:#4fd1a8; --ran-soft:#173229; color-scheme:dark}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pen);font-weight:600}
+h1{font-family:var(--display);font-size:clamp(23px,5vw,32px);line-height:1.15;margin:6px 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;font-size:19px;margin:0 0 12px;text-wrap:balance;display:flex;gap:10px;align-items:baseline}
+h2 span{font-size:12.5px;color:var(--pen);flex:none}
+.lead{color:var(--muted);margin:0;max-width:62ch}
+section{margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+.card>p:first-child{margin-top:0}.card>p:last-child{margin-bottom:0}
+.D{color:var(--dom);font-weight:700}.E{color:var(--ran);font-weight:700}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.big2>div{border-radius:10px;padding:12px;min-width:0}
+.big2 .d{background:var(--dom-soft)}.big2 .e{background:var(--ran-soft)}
+.big2 b{font-family:var(--display);font-weight:500;font-size:15px;display:block;margin-bottom:2px}
+.big2 .d b{color:var(--dom)}.big2 .e b{color:var(--ran)}
+@media (max-width:480px){.big2{grid-template-columns:1fr}}
+.rule{border-left:3px solid var(--pen);background:var(--pen-soft);padding:10px 12px;border-radius:0 8px 8px 0;margin:12px 0}
+.pairs{display:flex;flex-wrap:wrap;gap:6px;font-variant-numeric:tabular-nums;font-size:17px;margin:8px 0}
+.pairs span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.ex{display:grid;gap:4px;margin:8px 0}
+.ex div{padding-left:12px}
+.note{font-size:14px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;font-variant-numeric:tabular-nums;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.track{flex:1;height:8px;background:var(--pen-soft);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--ok);width:0;transition:width .3s}
+.notation{width:100%;border-collapse:collapse;font-size:15px}
+.notation td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.notation td:first-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto}
+/* demo */
+.demo-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pick{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:20px;cursor:pointer}
+.pick[aria-pressed="true"]{background:var(--pen);color:var(--card);border-color:var(--pen)}
+.demo-out{margin-top:6px;font-variant-numeric:tabular-nums}
+/* figures */
+.fig{display:block;width:100%;max-width:300px;height:auto;color:var(--ink)}
+.fig .g{stroke:var(--line);stroke-width:1}
+.fig .ax{stroke:var(--ink);stroke-width:1.4}
+.fig text{fill:var(--muted);font-size:10.5px;font-family:var(--body)}
+.fig .pt{fill:var(--red)}
+.fig .cv{stroke:var(--red);stroke-width:2.2;fill:none}
+.fig .end{fill:var(--red)}
+.fig .bandD{stroke:var(--dom);stroke-width:6;stroke-linecap:round;opacity:.85}
+.fig .bandE{stroke:var(--ran);stroke-width:6;stroke-linecap:round;opacity:.85}
+.fig .tickD{fill:var(--dom)}.fig .tickE{fill:var(--ran)}
+.fig .drop{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.fig .arD{fill:var(--dom)}.fig .arE{fill:var(--ran)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:6px 0}
+/* tasks */
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;min-width:0}
+.task.done{border-color:var(--ok)}
+.tno{font-family:var(--display);font-size:13px;color:var(--pen);display:block;margin-bottom:4px}
+.task.done .tno::after{content:" ✓";color:var(--ok)}
+.en{font-style:italic;color:var(--muted);font-size:14.5px;margin:0 0 4px}
+.ru{margin:0 0 6px}
+.like{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.item{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px;min-width:0}
+.ilabel{font-weight:600;margin-bottom:6px}
+.ask{font-weight:600;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}
+.kind{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:5px 10px;border-radius:8px;cursor:pointer;font-variant-numeric:tabular-nums}
+.kind[aria-pressed="true"]{border-color:var(--pen);background:var(--pen-soft);font-weight:600}
+.slot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:17px;font-variant-numeric:tabular-nums}
+.slot input{width:84px}
+.slot input.wide{width:auto;flex:1;min-width:0;max-width:300px}
+.irow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.irow input{flex:1;min-width:0;max-width:280px}
+input.ans{font:inherit;font-size:17px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+input.ans:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
+.item.good input.ans{border-color:var(--ok);background:var(--ok-soft)}
+.pre{font-weight:600;white-space:nowrap}
+button{font:inherit;font-size:14.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--pen)}
+button:focus-visible,.kind:focus-visible,.pick:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+button.go{background:var(--pen);color:var(--card);border-color:var(--pen);font-weight:600;margin-top:10px}
+.choices{display:grid;gap:6px;margin-top:6px}
+.choices button{text-align:left}
+.choices button.on{border-color:var(--pen);background:var(--pen-soft)}
+.fb{margin-top:8px;font-size:15px}
+.msg{padding:8px 11px;border-radius:8px;margin-top:6px}
+.msg.ok{background:var(--ok-soft)}.msg.ok b{color:var(--ok)}
+.msg.no{background:var(--red-soft)}
+.msg.hint{background:var(--amber-soft)}.msg.hint b{color:var(--amber)}
+.msg.sol{background:var(--pen-soft)}
+.msg.sol ol{margin:4px 0 0;padding-left:20px}
+.foot{margin-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+sup{font-size:.72em;line-height:0}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+<style>
+.slider-row{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+.slider-row label{font-weight:700;min-width:22px}
+.slider-row input[type=range]{flex:1;min-width:150px;accent-color:var(--pen)}
+.slider-row output{min-width:44px;font-variant-numeric:tabular-nums;font-weight:600}
+.mval{font-family:var(--display);font-size:21px;margin:4px 0 6px;font-variant-numeric:tabular-nums;color:var(--pen)}
+.fig .ln{stroke:var(--pen);stroke-width:2.6;fill:none}
+.fig .ln2{stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.fig .nmark{fill:var(--ran)}
+.vals{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0}
+.vals th,.vals td{border:1px solid var(--line);padding:0;text-align:center;min-width:54px;height:40px}
+.vals th{background:var(--pen-soft);color:var(--pen);padding:0 8px}
+.vals td.g{font-weight:600;padding:0 8px}
+.vals td.pair{color:var(--muted);padding:0 8px;min-width:76px}
+.vals input.ans{width:64px;border:0;border-radius:0;text-align:center;padding:7px 2px;font-size:16px;background:transparent}
+.vals input.ans.good{background:var(--ok-soft)}
+.vals input.ans.bad{background:var(--red-soft)}
+.plot{display:block;width:100%;max-width:340px;height:auto;touch-action:manipulation;cursor:crosshair;border:1px solid var(--line);border-radius:10px;background:var(--card);user-select:none;-webkit-user-select:none}
+.plot .g{stroke:var(--line);stroke-width:1}
+.plot .ax{stroke:var(--ink);stroke-width:1.4}
+.plot text{fill:var(--muted);font-size:10.5px;font-family:var(--body)}
+.plot .good{fill:var(--ok)}.plot .bad{fill:var(--red)}
+.plot .ln{stroke:var(--pen);stroke-width:2.6}
+.step-h{font-weight:600;margin:10px 0 4px;color:var(--pen);font-size:14.5px}
+.locked{opacity:.45;pointer-events:none}
+.keys{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.keys button{padding:4px 0;width:38px;font-size:15px}
+.ex div b{color:var(--pen)}
+</style>
+
+<style>
+.tri{display:block;width:100%;height:auto;max-width:420px;margin:6px auto}
+.tri .s{stroke:#1aa3d9;stroke-width:3;fill:none;stroke-linejoin:round}
+.tri .s.hl{stroke:var(--amber);stroke-width:6}
+.tri .s.inc{stroke:var(--ok);stroke-width:6}
+.tri .tk,.tri .ar{stroke:var(--red);stroke-width:2.4;fill:none}
+.tri .ar.hl{stroke:var(--pen);stroke-width:3.2}
+.tri text{fill:var(--ink);font:600 20px var(--body)}
+.tri circle{fill:var(--ink)}
+.signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.signs>div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}
+.signs b{font-family:var(--display);font-weight:500;color:var(--pen);display:block}
+.signs small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.signs .tri{max-width:160px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;margin:6px 0}
+.algo{counter-reset:a;list-style:none;padding:0;margin:8px 0}
+.algo li{counter-increment:a;padding:6px 0 6px 34px;position:relative;border-bottom:1px dashed var(--line)}
+.algo li::before{content:counter(a);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--pen-soft);color:var(--pen);font-weight:700;text-align:center;line-height:24px;font-size:13px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts .kind.good{border-color:var(--ok);background:var(--ok-soft)}
+.opts .kind.bad{border-color:var(--red);background:var(--red-soft)}
+.sub{font-weight:600;margin:12px 0 2px}
+.sub.locked{opacity:.45}
+.lockwrap.locked{opacity:.45;pointer-events:none}
+.readout{margin-top:6px;min-height:48px}
+</style>
+<style>
+.gridfig{display:block;width:100%;max-width:340px;margin:8px auto;height:auto;touch-action:manipulation}
+.gridfig .gl{stroke:#5bb4e6;stroke-width:1.4}
+.gridfig .bd{fill:var(--ink)}
+.gridfig .nd{fill:transparent;cursor:pointer}
+.gridfig .pick{fill:var(--pen)}
+.gridfig .leg{stroke:var(--pen);stroke-width:2.5;fill:none;opacity:.7}
+.gridfig .leg.good{stroke:var(--ok);opacity:.9}
+.gridfig .plb{font:700 16px var(--body);fill:var(--red);paint-order:stroke;stroke:var(--card,#fff);stroke-width:4px;pointer-events:none}
+.nrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px}
+.nrow input{width:96px;text-align:center}
+.tri .lb{font:700 18px var(--body);fill:var(--red)}
+.tri .sg{stroke:#1aa3d9;stroke-width:2.4}
+.tri .sq{stroke:var(--red);stroke-width:2;fill:none}
+.cnt{font-size:14.5px;color:var(--muted);margin-top:4px;text-align:center}
+</style>
+<div class="wrap">
+  <div class="eyebrow">Геометрия 7 · Isosceles triangles · с. 85, № 10–14</div>
+  <h1>Равнобедренный треугольник: клетки, доказательства, периметр</h1>
+  <p class="lead">Сначала 4 коротких шага, потом разминка. Домашку страница проверяет сама. Если ошибёшься, появится подсказка, а решение откроется только после трёх неудачных попыток.</p>
+  <div class="prog"><span>Домашка:</span><div class="track"><div class="fill" id="pf"></div></div><span id="pt">0 из 5</span></div>
+
+  <section>
+    <h2><span>Шаг 1</span>Как сравнить отрезки на клетках (№ 10, 11)</h2>
+    <div class="card">
+      <div id="fig1"></div>
+      <p>У каждого отрезка есть <b>«шаги»</b>: сколько клеток <b>вбок</b> и сколько <b>вверх/вниз</b>. Оранжевый: 2 вбок и 1 вверх. Зелёный: 1 вбок и 2 вверх.</p>
+      <div class="rule">Если у двух отрезков <b>те же два числа</b> (в любом порядке и в любую сторону), отрезки <b>равны</b>. Оранжевый = зелёный.</div>
+      <p>Равнобедренный треугольник — это когда <b>две из трёх сторон</b> имеют одинаковые «шаги».</p>
+      <p class="note">Подсказка: если две точки на одной горизонтали, третья вершина равнобедренного треугольника стоит ровно под (или над) серединой между ними.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>Шаг 2</span>Признаки равенства треугольников (№ 12, 13)</h2>
+    <div class="card">
+      <p>Чтобы доказать, что два отрезка равны, часто находят <b>два равных треугольника</b>, где эти отрезки — соответствующие стороны.</p>
+      <div class="ex">
+        <div>• <b>SAS</b> — две стороны и угол <b>между ними</b>;</div>
+        <div>• <b>ASA</b> — сторона и два угла <b>на её концах</b>;</div>
+        <div>• <b>SSS</b> — три стороны.</div>
+      </div>
+      <div class="rule">В равных треугольниках все соответствующие стороны и углы равны.</div>
+      <p class="note">S — side (сторона), A — angle (угол).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>Шаг 3</span>Биссектриса и высота</h2>
+    <div class="card">
+      <div id="fig3"></div>
+      <p><b>Биссектриса</b> (angle bisector) делит угол <b>пополам</b> — две одинаковые дужки.</p>
+      <p><b>Высота</b> (altitude) падает на сторону под <b>прямым углом</b> — красный квадратик, 90°.</p>
+      <div class="rule">Если угол B = углу C, то и их половинки равны. Это пригодится в № 12.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>Шаг 4</span>Периметр (№ 14)</h2>
+    <div class="card">
+      <p><b>Периметр</b> P — сумма длин <b>всех сторон</b> треугольника. P(ΔABD) = AB + BD + AD.</p>
+      <div class="rule">Внутренний отрезок (например, BD внутри ΔABC) в периметр большого треугольника <b>не входит</b>.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>Шаг 5</span>Разминка</h2>
+    <p class="lead" style="margin-bottom:12px">Такие же задачи, но проще.</p>
+    <div id="warm"></div>
+  </section>
+
+  <section>
+    <h2><span>Шаг 6</span>Домашка: Problems C, № 10–14, с. 85</h2>
+    <p class="lead" style="margin-bottom:12px">Засчитанное перепиши в тетрадь: в № 10–11 начерти треугольники по клеточкам, в № 12–13 запиши доказательство по шагам.</p>
+    <div id="hw"></div>
+  </section>
+
+  <div class="foot"><span>Учебник Geometry 7, с. 79–85</span><button type="button" id="reset">Начать заново</button></div>
+</div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=s=>{s=String(s).trim().replace(/\s|°/g,"").replace(",",".").replace(/[−–]/g,"-");return s===""?NaN:Number(s)};
+/* ---------- чертёж треугольника ---------- */
+function tri(d){
+  const P=d.P,tris=d.tris;let s="";const k=Math.max(1,+d.vb.split(" ")[2]/400),sw=`style="stroke-width:${3*k}px"`;
+  const tOf=v=>tris.find(t=>t.includes(v));
+  const cen=t=>[0,1].map(q=>(P[t[0]][q]+P[t[1]][q]+P[t[2]][q])/3);
+  tris.forEach(t=>{for(let i=0;i<3;i++){const a=t[i],b=t[(i+1)%3];s+=`<line class="s" ${sw} x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke-linecap="round"/>`}});
+  (d.segs||[]).forEach(([a,b])=>{s+=`<line class="sg" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`});
+  (d.ticks||[]).forEach(([a,b,n])=>{const[x1,y1]=P[a],[x2,y2]=P[b],L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux,mx=(x1+x2)/2,my=(y1+y2)/2;
+    for(let j=0;j<n;j++){const o=(j-(n-1)/2)*7*k,q=9*k;s+=`<line class="tk" style="stroke-width:${2.4*k}px" x1="${mx+ux*o-nx*q}" y1="${my+uy*o-ny*q}" x2="${mx+ux*o+nx*q}" y2="${my+uy*o+ny*q}"/>`}});
+  (d.arcs||[]).forEach(([v,n,o])=>{o=o||tOf(v).filter(x=>x!==v);const[vx,vy]=P[v];
+    const a1=Math.atan2(P[o[0]][1]-vy,P[o[0]][0]-vx),a2=Math.atan2(P[o[1]][1]-vy,P[o[1]][0]-vx);
+    let da=a2-a1;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;const f=da>0?1:0;
+    for(let j=0;j<n;j++){const r=(22+j*6)*k;s+=`<path class="ar" style="stroke-width:${2.4*k}px" d="M${vx+r*Math.cos(a1)},${vy+r*Math.sin(a1)} A${r},${r} 0 0 ${f} ${vx+r*Math.cos(a2)},${vy+r*Math.sin(a2)}"/>`}});
+  (d.sq||[]).forEach(([v,a,b])=>{const[vx,vy]=P[v],u=[a,b].map(p=>{const dx=P[p][0]-vx,dy=P[p][1]-vy,L=Math.hypot(dx,dy);return[dx/L*13,dy/L*13]});
+    s+=`<path class="sq" d="M${vx+u[0][0]},${vy+u[0][1]} L${vx+u[0][0]+u[1][0]},${vy+u[0][1]+u[1][1]} L${vx+u[1][0]},${vy+u[1][1]}"/>`});
+  const done={};
+  tris.forEach(t=>{const c=cen(t);t.forEach(v=>{if(done[v])return;done[v]=1;const[x,y]=P[v],o=(d.lpos&&d.lpos[v]);let dx=x-c[0],dy=y-c[1];if(o){dx=o[0];dy=o[1]}const L=Math.hypot(dx,dy)||1;
+    s+=`<circle cx="${x}" cy="${y}" r="${3.5*k}"/><text style="font-size:${20*k}px" x="${x+dx/L*22*k-7*k}" y="${y+dy/L*22*k+7*k}">${v}</text>`})});
+  Object.entries(d.P).forEach(([v,p])=>{if(!done[v]&&!(d.hide||[]).includes(v)){const o=(d.lpos&&d.lpos[v])||[0,-1];const L=Math.hypot(o[0],o[1]);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5"/><text style="font-size:20px" x="${p[0]+o[0]/L*20-7}" y="${p[1]+o[1]/L*20+7}">${v}</text>`}});
+  (d.labels||[]).forEach(([x,y,t])=>{s+=`<text class="lb" x="${x}" y="${y}">${esc(t)}</text>`});
+  return `<svg class="tri" viewBox="${d.vb}" role="img" aria-label="${esc(d.label||"чертёж")}">${s}</svg>`}
+
+/* ---------- клетчатая сетка ---------- */
+const CELL=46,PAD=14;
+function gridSvg(g,picks,marks,showPerp){const n=g.n,W=n*CELL+2*PAD,X=x=>PAD+x*CELL,Y=y=>PAD+(n-y)*CELL;let s="";
+  for(let i=0;i<=n;i++)s+=`<line class="gl" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(n)}"/><line class="gl" x1="${X(0)}" y1="${Y(i)}" x2="${X(n)}" y2="${Y(i)}"/>`;
+  const[A,B]=g.base;
+  if(showPerp){const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=-(B[1]-A[1]),dy=B[0]-A[0];s+=`<line class="perp" x1="${X(mx-dx*5)}" y1="${Y(my-dy*5)}" x2="${X(mx+dx*5)}" y2="${Y(my+dy*5)}"/>`}
+  picks.forEach(p=>{const c=marks&&marks[p.join()]||"";s+=`<path class="leg ${c}" d="M${X(A[0])},${Y(A[1])} L${X(p[0])},${Y(p[1])} L${X(B[0])},${Y(B[1])}"/>`});
+  s+=`<line class="base" x1="${X(A[0])}" y1="${Y(A[1])}" x2="${X(B[0])}" y2="${Y(B[1])}"/><circle class="bd" cx="${X(A[0])}" cy="${Y(A[1])}" r="6"/><circle class="bd" cx="${X(B[0])}" cy="${Y(B[1])}" r="6"/>`;
+  picks.forEach(p=>{const c=marks&&marks[p.join()]||"";s+=`<circle class="pick ${c}" cx="${X(p[0])}" cy="${Y(p[1])}" r="8"/>`});
+  for(let x=0;x<=n;x++)for(let y=0;y<=n;y++)s+=`<circle class="nd" data-x="${x}" data-y="${y}" cx="${X(x)}" cy="${Y(y)}" r="${CELL/2-2}"/>`;
+  return `<svg class="gridfig" viewBox="0 0 ${W} ${W}" role="img" aria-label="Клетчатая сетка с основанием">${s}</svg>`}
+const apexes=g=>{const[A,B]=g.base,r=[];for(let x=0;x<=g.n;x++)for(let y=0;y<=g.n;y++){const d1=(x-A[0])**2+(y-A[1])**2,d2=(x-B[0])**2+(y-B[1])**2,col=(B[0]-A[0])*(y-A[1])-(B[1]-A[1])*(x-A[0]);if(d1===d2&&col!==0)r.push([x,y])}return r};
+
+/* ---------- рисунки объяснения ---------- */
+function stepFig(){const n=5,C=46,P=16,X=x=>P+x*C,Y=y=>P+(n-y)*C,W=n*C+2*P;let s="";
+  for(let i=0;i<=n;i++)s+=`<line class="gl" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(n)}"/><line class="gl" x1="${X(0)}" y1="${Y(i)}" x2="${X(n)}" y2="${Y(i)}"/>`;
+  const seg=(a,b,c)=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" style="stroke:${c};stroke-width:4;stroke-linecap:round"/>`;
+  const st=(a,b,c)=>`<path d="M${X(a[0])},${Y(a[1])} H${X(b[0])} V${Y(b[1])}" style="stroke:${c};stroke-width:2;fill:none;stroke-dasharray:5 4"/>`;
+  s+=st([0,1],[2,2],"#e8590c")+seg([0,1],[2,2],"#e8590c")+st([3,1],[4,3],"#1f9d63")+seg([3,1],[4,3],"#1f9d63");
+  s+=`<text class="plb" x="${X(1)-6}" y="${Y(1)+20}">2</text><text class="plb" x="${X(2)+6}" y="${Y(1.5)+6}">1</text>`;
+  s+=`<text class="plb" x="${X(3.5)-6}" y="${Y(1)+20}">1</text><text class="plb" x="${X(4)+6}" y="${Y(2)+6}">2</text>`;
+  return `<svg class="gridfig" viewBox="0 0 ${W} ${W}" role="img" aria-label="Два равных отрезка на клетках">${s}</svg>`}
+document.getElementById("fig1").innerHTML=stepFig();
+document.getElementById("fig3").innerHTML=tri({vb:"0 0 400 250",P:{A:[200,25],B:[70,225],C:[330,225],H:[200,225]},tris:[["A","B","H"],["A","H","C"]],sq:[["H","A","C"]],arcs:[["A",1,["B","H"]],["A",1,["H","C"]]],lpos:{H:[0,1]},label:"AH — высота и биссектриса"});
+
+/* ---------- задания ---------- */
+const C=(q,opts,ans,hints,sol,wrong)=>({t:"c",q,opts,ans,hints,sol,wrong});
+const N=(q,pre,ans,hints,sol,wrong,u)=>({t:"n",q,pre,ans,hints,sol,wrong,u});
+const Pk=(n,pts,lab,hints,sol)=>({t:"p",n,pts,lab,tell:true,hints,sol});
+const WARM=[
+ {id:"w1",title:"Разминка 1 (как № 10)",ru:"Нажми на три точки, чтобы получился равнобедренный треугольник. Нажми ещё раз — точка снимется.",steps:[
+  Pk(4,[[0,3],[4,3],[2,0],[3,1]],["A","B","C","D"],["Отрезок AB горизонтальный. Третья вершина должна стоять ровно под его серединой.","Середина AB — на 2-й вертикальной линии. Какая точка стоит на ней?"],"A, B и C: AC — «2 вбок, 3 вниз», BC — тоже «2 вбок, 3 вниз»")]},
+ {id:"w2",title:"Разминка 2",ru:"В треугольниках ABC и KLM: AB = KL, ∠A = ∠K, ∠B = ∠L. Равны ли треугольники?",steps:[
+  C("Что дано?",["сторона и два угла при ней","две стороны и угол между ними","три стороны"],"сторона и два угла при ней",["Углы A и B стоят на концах стороны AB."],"Сторона AB и два прилежащих угла"),
+  C("Признак:",["ASA","SAS","SSS"],"ASA",["A — angle (угол), S — side (сторона). Порядок: угол, сторона, угол."],"ASA — треугольники равны")]},
+ {id:"w3",title:"Разминка 3 (как № 14)",ru:"P(ΔABD) = 20 см, BD = 8 см. Найди AB + AD.",steps:[
+  N("AB + AD =","",12,["P(ΔABD) = AB + AD + BD.","20 − 8 = ?"],"20 − 8 = 12 см",null,"см")]}
+];
+const HW=[
+ {id:"h10",title:"№ 10",en:"Draw an isosceles triangle whose vertices are three of the given points.",ru:"Нажми на три точки, чтобы получился равнобедренный треугольник.",steps:[
+  Pk(6,[[1,4],[5,4],[3,0],[4,0]],["A","B","C","D"],["Точки A и B на одной горизонтали. Пусть AB — основание. Третья вершина — ровно под серединой AB.","Посчитай: от A до B 4 клетки, середина — через 2 клетки от A. Какая нижняя точка стоит на этой вертикали?"],"Треугольник ABC: AC — «2 вбок, 4 вниз», BC — «2 вбок, 4 вниз», значит AC = BC")]},
+ {id:"h11",title:"№ 11",en:"Draw an isosceles triangle(s) whose vertices are three of the given points.",ru:"Найди все равнобедренные треугольники с вершинами в этих точках. Их 4.",steps:[
+  Pk(6,[[1,5],[4,5],[5,4],[0,3],[3,3],[2,1],[2,0]],["A","B","C","D","E","F","G"],["Самый маленький — справа вверху, из трёх соседних точек B, C, E. Сравни «шаги» BE и CE.","Попробуй точку C с двумя другими: C, E, F и C, A, F. Сравни «шаги» сторон.","Последний — большой: B, D и одна нижняя точка. Какая — F или G?"],"BCE (BE = CE: 1 и 2 клетки), CEF (CE = EF: 2 и 1), ACF (AC = AF: 4 и 1), BDF (BD = BF: 4 и 2)")]},
+ {id:"h12",title:"№ 12",en:"ΔABC is an isosceles triangle. AB = AC, prove that BM = CN, if BM and CN are angle bisectors of triangle ΔABC.",ru:"AB = AC, BM и CN — биссектрисы. Докажи, что BM = CN. Доказательство по шагам.",fig:{vb:"0 0 400 270",P:{A:[200,38],B:[60,245],C:[340,245],N:[151,110],M:[249,110]},tris:[["A","B","C"]],segs:[["B","M"],["C","N"]],ticks:[["A","B",1],["A","C",1]],arcs:[["B",1,["C","M"]],["B",1,["M","A"]],["C",2,["B","N"]],["C",2,["N","A"]]],lpos:{N:[-1,-.3],M:[1,-.3]},label:"Треугольник ABC с биссектрисами BM и CN"},steps:[
+  C("AB = AC. Что это даёт про углы B и C?",["∠B = ∠C (углы при основании)","∠B = ∠A","ничего"],"∠B = ∠C (углы при основании)",["Основание — BC. Вспомни свойство равнобедренного треугольника."],"∠ABC = ∠ACB"),
+  C("BM делит ∠B пополам, CN делит ∠C пополам. Половинки…",["равны: ∠MBC = ∠NCB","разные"],"равны: ∠MBC = ∠NCB",["Половины равных углов тоже равны."],"∠MBC = ∠NCB = ∠B : 2"),
+  C("В каких двух треугольниках сидят отрезки BM и CN?",["ΔMCB и ΔNBC","ΔABC и ΔNBC","ΔAMN и ΔABC"],"ΔMCB и ΔNBC",["Нужны треугольники с общей стороной BC. Один содержит BM, другой — CN."],"ΔMCB (в нём BM) и ΔNBC (в нём CN)"),
+  C("Что у этих треугольников общее?",["сторона BC","сторона AB","угол A"],"сторона BC",["Посмотри на низ рисунка."],"BC — общая сторона"),
+  C("Какие углы при стороне BC у них равны?",["∠MCB = ∠NBC (это ∠C и ∠B) и ∠MBC = ∠NCB (половинки)","только прямые углы"],"∠MCB = ∠NBC (это ∠C и ∠B) и ∠MBC = ∠NCB (половинки)",["Это шаги 1 и 2."],"Два угла при BC равны"),
+  C("По какому признаку ΔMCB = ΔNBC?",["ASA","SAS","SSS"],"ASA",["Есть сторона BC и два угла на её концах."],"По ASA (угол – сторона – угол)"),
+  C("Почему тогда BM = CN?",["в равных треугольниках соответствующие стороны равны","потому что это биссектрисы","так видно на рисунке"],"в равных треугольниках соответствующие стороны равны",["BM и CN лежат напротив равных углов C и B."],"BM = CN как соответствующие стороны равных треугольников. Что и требовалось доказать")]},
+ {id:"h13",title:"№ 13",en:"ΔABC is a triangle. If the altitude and bisector are equal to AH, prove that triangle ΔABC is isosceles.",ru:"AH — одновременно высота и биссектриса. Докажи, что ΔABC равнобедренный.",fig:{vb:"0 0 400 260",P:{A:[200,38],B:[70,240],C:[330,240],H:[200,240]},tris:[["A","B","H"],["A","H","C"]],sq:[["H","A","C"]],arcs:[["A",1,["B","H"]],["A",1,["H","C"]]],lpos:{H:[0,1]},label:"Треугольник ABC с отрезком AH"},steps:[
+  C("AH — высота. Какие углы прямые (90°)?",["∠AHB и ∠AHC","∠B и ∠C","∠A"],"∠AHB и ∠AHC",["Высота перпендикулярна BC — прямые углы стоят в точке H."],"∠AHB = ∠AHC = 90°"),
+  C("AH — биссектриса. Значит…",["∠BAH = ∠CAH","∠B = ∠C","BH = HC"],"∠BAH = ∠CAH",["Биссектриса делит угол A пополам."],"∠BAH = ∠CAH"),
+  C("Сравним ΔABH и ΔACH. Что у них общее?",["сторона AH","сторона BC","сторона AB"],"сторона AH",["Отрезок, который принадлежит обоим треугольникам."],"AH — общая сторона"),
+  C("По какому признаку ΔABH = ΔACH?",["ASA","SAS","SSS"],"ASA",["Сторона AH и два угла на её концах: при A (половинки) и при H (прямые)."],"По ASA"),
+  C("Что следует из равенства треугольников?",["AB = AC","AB = BC","AH = BC"],"AB = AC",["AB и AC — соответствующие стороны (обе напротив прямых углов)."],"AB = AC"),
+  C("Вывод:",["ΔABC — равнобедренный","ΔABC — равносторонний","ΔABC — прямоугольный"],"ΔABC — равнобедренный",["Две стороны равны — как называется такой треугольник?"],"ΔABC равнобедренный, что и требовалось доказать")]},
+ {id:"h14",title:"№ 14",en:"ΔABC is an isosceles triangle. AB = BC, AD = DC, BD = 6 cm and P(ΔABD) = 18 cm. Find P(ΔABC).",ru:"AB = BC, AD = DC, BD = 6 см, P(ΔABD) = 18 см. Найди P(ΔABC).",fig:{vb:"0 0 400 260",P:{B:[200,38],A:[80,240],C:[320,240],D:[200,240]},tris:[["B","A","D"],["B","D","C"]],ticks:[["A","B",1],["B","C",1],["A","D",2],["D","C",2]],labels:[[212,150,"6"]],lpos:{D:[0,1]},label:"Треугольник ABC с отрезком BD"},steps:[
+  C("Из каких отрезков состоит P(ΔABD)?",["AB + BD + AD","AB + BC + AC","AB + AD"],"AB + BD + AD",["Периметр — сумма всех трёх сторон треугольника ABD."],"P(ΔABD) = AB + BD + AD"),
+  N("AB + AD =","",12,["AB + AD + 6 = 18.","18 − 6 = ?"],"AB + AD = 18 − 6 = 12 см",{"24":"Это уже похоже на ответ всей задачи. А сейчас нужно только AB + AD."},"см"),
+  C("P(ΔABC) = AB + BC + AC. BC = AB, а AC = AD + DC = 2·AD. Значит P(ΔABC) = …",["2·(AB + AD)","AB + AD + 6","3·AB"],"2·(AB + AD)",["AB + AB + AD + AD = ?"],"P(ΔABC) = 2·AB + 2·AD = 2·(AB + AD)"),
+  N("P(ΔABC) =","",24,["2 · 12 = ?"],"P(ΔABC) = 2 · 12 = 24 см",{"36":"18 · 2 — но BD = 6 попал в сумму дважды, а BD в периметр ABC не входит: он внутри.","30":"BD — внутренний отрезок, в периметр ABC он не входит."},"см")]}
+];
+
+
+/* ---------- состояние ---------- */
+const KEY="geo-p85-arsen";let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const S=id=>st[id]||(st[id]={a:0});
+function fbWrong(sp,s,msg){let h=`<div class="msg no">${esc(msg||"Пока неверно.")}${s.a>1?` Попытка ${s.a}.`:""}</div>`;
+  for(let k=0;k<Math.min(s.a,sp.hints.length);k++)h+=`<div class="msg hint"><b>Подсказка ${k+1}:</b> ${esc(sp.hints[k])}</div>`;
+  h+=s.a>=3?`<div class="msg sol"><b>Решение:</b> ${esc(sp.sol)}. Теперь сделай сам.</div>`:`<div class="note" style="margin-top:6px">Решение откроется после ${3-s.a} ${3-s.a===1?"неудачной попытки":"неудачных попыток"}.</div>`;return h}
+function renderTask(t,host,isHw){
+  const box=document.createElement("div");box.className="task";box.id=t.id;
+  box.innerHTML=`<span class="tno">${t.title}</span>${t.en?`<p class="en">${esc(t.en)}</p>`:""}<p class="ru">${esc(t.ru)}</p>${t.fig?tri(t.fig):""}`;
+  const wraps=[];
+  t.steps.forEach((sp,i)=>{const sid=t.id+"_"+i;const w=document.createElement("div");w.className="item lockwrap";
+    if(t.steps.length>1)w.innerHTML=`<div class="sub">Шаг ${i+1}. ${sp.t==="n"?"Найди ответ":esc(sp.q)}</div>`;
+    const fb=document.createElement("div");fb.className="fb";
+    const ok=extra=>{S(sid).ok=1;save();fb.innerHTML=`<div class="msg ok"><b>Верно!</b> ${esc(sp.sol)}.${i===t.steps.length-1&&isHw?" Перепиши в тетрадь.":""}</div>`;unlock();upd()};
+    if(sp.t==="c"){const ops=document.createElement("div");ops.className="opts";
+      let hs=0;for(const ch of sid)hs=(hs*31+ch.charCodeAt(0))>>>0;const oo=sp.opts.slice();for(let q=oo.length-1;q>0;q--){hs=(hs*1103515245+12345)>>>0;const r=hs%(q+1);[oo[q],oo[r]]=[oo[r],oo[q]]}
+      oo.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="kind";b.textContent=o;if(S(sid).ok&&o===sp.ans)b.classList.add("good");
+        b.onclick=()=>{const s=S(sid);if(s.ok)return;if(o===sp.ans){b.classList.add("good");ok();return}s.a++;save();b.classList.add("bad");fb.innerHTML=fbWrong(sp,s,sp.wrong&&sp.wrong[o])};ops.appendChild(b)});
+      w.appendChild(ops)}
+    else if(sp.t==="n"){const r=document.createElement("div");r.className="nrow";r.innerHTML=`<span>${esc(sp.q)}</span>`;const inp=document.createElement("input");inp.className="ans";inp.inputMode="decimal";inp.autocomplete="off";inp.id="in_"+sid;inp.setAttribute("aria-label",sp.q);
+      r.appendChild(inp);r.insertAdjacentHTML("beforeend",`<span>${sp.u==null?"°":sp.u}</span>`);const b=document.createElement("button");b.type="button";b.className="go";b.style.marginTop="0";b.textContent="Проверить";r.appendChild(b);w.appendChild(r);
+      if(S(sid).ok)inp.value=sp.ans;
+      const go=()=>{const s=S(sid);if(s.ok)return;const v=num(inp.value);if(isNaN(v)){fb.innerHTML=`<div class="msg no">Впиши число.</div>`;return}
+        if(Math.abs(v-sp.ans)<1e-9){inp.classList.add("good");ok();return}s.a++;save();fb.innerHTML=fbWrong(sp,s,sp.wrong&&sp.wrong[String(v)])};
+      b.onclick=go;inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()})}
+    else if(sp.t==="p"){const n=sp.n,X=x=>PAD+x*CELL,Y=y=>PAD+(n-y)*CELL,Wd=n*CELL+2*PAD;const d2=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
+      const isI=t=>{const[a,b,c]=t;if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])===0)return false;const s=[d2(a,b),d2(b,c),d2(a,c)].sort((u,v)=>u-v);return s[0]===s[1]||s[1]===s[2]};
+      const key=t=>t.map(p=>p.join()).sort().join("|");
+      const all=[];for(let i=0;i<sp.pts.length;i++)for(let j=i+1;j<sp.pts.length;j++)for(let k=j+1;k<sp.pts.length;k++){const t=[sp.pts[i],sp.pts[j],sp.pts[k]];if(isI(t))all.push(key(t))}
+      let found=S(sid).ok?all.map(k=>k.split("|").map(s=>s.split(",").map(Number))):(S(sid).f||[]),sel=[];
+      const holder=document.createElement("div");const cnt=document.createElement("div");cnt.className="cnt";
+      const draw=()=>{let s="";for(let i=0;i<=n;i++)s+=`<line class="gl" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(n)}"/><line class="gl" x1="${X(0)}" y1="${Y(i)}" x2="${X(n)}" y2="${Y(i)}"/>`;
+        found.forEach(t=>{s+=`<path class="leg good" style="fill:rgba(31,157,99,.12)" d="M${t.map(p=>X(p[0])+","+Y(p[1])).join(" L")} Z"/>`});
+        if(sel.length>1)s+=`<path class="leg" d="M${sel.map(p=>X(p[0])+","+Y(p[1])).join(" L")}"/>`;
+        sp.pts.forEach((p,pi)=>{const on=sel.some(q=>q.join()===p.join());s+=`<circle class="${on?"pick":"bd"}" cx="${X(p[0])}" cy="${Y(p[1])}" r="${on?9:6}"/>${sp.lab?`<text class="plb" x="${X(p[0])+7}" y="${Y(p[1])-7}">${sp.lab[pi]}</text>`:""}<circle class="nd" data-x="${p[0]}" data-y="${p[1]}" cx="${X(p[0])}" cy="${Y(p[1])}" r="20"/>`});
+        holder.innerHTML=`<svg class="gridfig" viewBox="0 0 ${Wd} ${Wd}" role="img" aria-label="Сетка с точками">${s}</svg>`;
+        cnt.textContent=`Найдено треугольников: ${found.length}${sp.tell?" из "+all.length:""}. Выбрано точек: ${sel.length}/3`;
+        holder.querySelectorAll(".nd").forEach(c=>c.addEventListener("click",()=>{if(S(sid).ok)return;const p=[+c.dataset.x,+c.dataset.y],j=sel.findIndex(q=>q.join()===p.join());if(j>=0)sel.splice(j,1);else sel.push(p);
+          if(sel.length===3){const s=S(sid),t=sel.slice();sel=[];if(!isI(t)){s.a++;save();const col=(t[1][0]-t[0][0])*(t[2][1]-t[0][1])-(t[1][1]-t[0][1])*(t[2][0]-t[0][0])===0;fb.innerHTML=fbWrong(sp,s,col?"Эти три точки лежат на одной прямой — треугольника нет.":"Этот треугольник не равнобедренный: посчитай клеточки — все три стороны разные.")}
+            else if(found.some(f=>key(f)===key(t)))fb.innerHTML=`<div class="msg no">Этот треугольник уже найден.</div>`;
+            else{found.push(t);s.f=found;save();if(found.length===all.length){ok();}else fb.innerHTML=`<div class="msg ok"><b>Есть!</b> Равнобедренный. ${sp.tell?"Ищи дальше.":""}</div>`}}
+          draw()}))};
+      draw();w.appendChild(holder);w.appendChild(cnt);
+      if(sp.tell===false){const b=document.createElement("button");b.type="button";b.className="go";b.textContent="Я нашёл все";w.appendChild(b);
+        b.onclick=()=>{const s=S(sid);if(s.ok)return;if(found.length===all.length){ok();return}s.a++;save();fb.innerHTML=fbWrong(sp,s,`Найдены ещё не все. Не хватает: ${all.length-found.length}.`)}}}
+    else{const ans=apexes(sp.g);let picks=S(sid).ok?ans.slice():(S(sid).p||[]);let marks=S(sid).ok?Object.fromEntries(ans.map(p=>[p.join(),"good"])):null;
+      const holder=document.createElement("div");const cnt=document.createElement("div");cnt.className="cnt";
+      const draw=()=>{holder.innerHTML=gridSvg(sp.g,picks,marks,false);cnt.textContent=`Отмечено вершин: ${picks.length}`;
+        holder.querySelectorAll(".nd").forEach(c=>c.addEventListener("click",()=>{if(S(sid).ok)return;const p=[+c.dataset.x,+c.dataset.y],k=p.join(),[A,B]=sp.g.base;
+          if(k===A.join()||k===B.join())return;const j=picks.findIndex(q=>q.join()===k);if(j>=0)picks.splice(j,1);else picks.push(p);marks=null;S(sid).p=picks;save();draw()}))};
+      draw();w.appendChild(holder);w.appendChild(cnt);
+      const b=document.createElement("button");b.type="button";b.className="go";b.textContent="Проверить";w.appendChild(b);
+      b.onclick=()=>{const s=S(sid);if(s.ok)return;if(!picks.length){fb.innerHTML=`<div class="msg no">Сначала нажми на узлы сетки.</div>`;return}
+        const A=sp.g.base[0],B=sp.g.base[1],key=new Set(ans.map(p=>p.join()));marks={};let bad=0,mid=0;
+        picks.forEach(p=>{const g=key.has(p.join());marks[p.join()]=g?"good":"bad";if(!g){bad++;if(p[0]*2===A[0]+B[0]&&p[1]*2===A[1]+B[1])mid++}});
+        const miss=ans.filter(p=>!picks.some(q=>q.join()===p.join())).length;draw();
+        if(!bad&&!miss){ok();return}
+        s.a++;save();let m=[];if(bad)m.push(mid?"Середина основания не подходит: треугольник получится «сплющенным» в отрезок.":`Красные точки (${bad}) не подходят: до концов основания от них разное расстояние.`);if(miss&&!bad)m.push(`Все отмеченные верны, но найдены не все. Не хватает: ${miss}.`);else if(miss)m.push(`И найдены не все вершины.`);
+        fb.innerHTML=fbWrong(sp,s,m.join(" "))}}
+    w.appendChild(fb);if(S(sid).ok)fb.innerHTML=`<div class="msg ok"><b>Верно!</b> ${esc(sp.sol)}.</div>`;
+    wraps.push({w,sid});box.appendChild(w)});
+  function unlock(){let open=true;wraps.forEach(({w,sid})=>{w.classList.toggle("locked",!open);if(!S(sid).ok)open=false})}
+  unlock();host.appendChild(box)}
+const done=t=>t.steps.every((s,i)=>st[t.id+"_"+i]&&st[t.id+"_"+i].ok);
+function upd(){let n=0;WARM.concat(HW).forEach(t=>{const d=done(t);document.getElementById(t.id).classList.toggle("done",d);if(d&&t.id[0]==="h")n++});
+  document.getElementById("pt").textContent=`${n} из 5`;document.getElementById("pf").style.width=(n/5*100)+"%"}
+function build(){const w=document.getElementById("warm"),h=document.getElementById("hw");w.innerHTML="";h.innerHTML="";WARM.forEach(t=>renderTask(t,w,false));HW.forEach(t=>renderTask(t,h,true));upd()}
+document.getElementById("reset").onclick=()=>{st={};save();build();scrollTo(0,0)};
+build();
+</script>
+</body></html>
