@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<title>Арсен: химия, SAU по главе 4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column "lab notebook" on faint graph paper; periodic-table tiles carry levels and scores. */
+:root{
+  --bg:#F2F5F7; --grid:rgba(30,91,216,.06); --card:#FFFFFF; --ink:#0F1E2A; --muted:#566876; --line:#D6DEE5;
+  --accent:#1E5BD8; --accent-soft:#E4ECFC; --flame:#D9660A; --flame-soft:#FCEBDD;
+  --good:#12805A; --good-soft:#E1F3EA; --bad:#C2303B; --bad-soft:#FBE5E7;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:780px; margin:0 auto; padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:26px}
+.tile{width:118px; height:132px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card);
+  display:grid; grid-template-rows:auto 1fr auto; padding:8px 10px; flex:none; box-shadow:6px 6px 0 var(--accent)}
+.tile .num{font-family:var(--f-mono); font-weight:700; font-size:15px}
+.tile .sym{font-family:var(--f-display); font-weight:800; font-size:50px; line-height:1; align-self:center}
+.tile .nm{font-size:12px; font-weight:700}
+.tile .ms{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.hero-text{flex:1; min-width:240px}
+.hero h1{font-size:clamp(26px,5vw,38px); line-height:1.1; margin-block:6px 10px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+.btn{border:2px solid var(--ink); background:var(--card); padding:10px 16px; border-radius:8px; font-weight:700;
+  display:inline-flex; gap:8px; align-items:center; transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.switch{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--muted);
+  border:1.5px dashed var(--line); padding:8px 12px; border-radius:8px; background:var(--card)}
+.switch input{accent-color:var(--accent); width:18px; height:18px}
+
+/* Levels grid */
+.levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.lvl{text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px 12px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; transition:border-color .12s, transform .12s}
+.lvl:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lvl .code{grid-row:span 3; width:52px; height:58px; border:2px solid var(--ink); border-radius:5px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:700; font-size:17px; background:var(--accent-soft)}
+.lvl .t{font-weight:800; line-height:1.25}
+.lvl .r{font-size:13px; color:var(--muted); line-height:1.3}
+.lvl .meta{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; display:flex; gap:10px; flex-wrap:wrap}
+.best{color:var(--good); font-weight:700}
+.boss{grid-column:1/-1; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+  border:none; border-radius:12px; padding:18px 20px; text-align:left}
+.boss .code{width:60px; height:66px; border:2px solid var(--bg); border-radius:6px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:800; font-size:18px; background:var(--flame); color:#fff; flex:none}
+.boss .t{font-family:var(--f-display); font-size:20px}
+.boss .r{opacity:.8; font-size:14px}
+.boss .grow{flex:1; min-width:200px}
+.boss:hover{transform:translateY(-2px)}
+.section-h{display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; gap:12px; flex-wrap:wrap}
+.section-h h2{font-size:18px}
+
+/* Quiz */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.qtop .grow{flex:1; min-width:140px}
+.bar{height:10px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.stats{display:flex; gap:8px; font-family:var(--f-mono); font-size:13px}
+.pill{padding:4px 10px; border-radius:99px; background:var(--card); border:1.5px solid var(--line); white-space:nowrap}
+.pill.streak{background:var(--flame-soft); border-color:var(--flame); color:var(--flame); font-weight:700}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:22px; box-shadow:6px 6px 0 var(--line)}
+.qtag{display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.qen{font-size:clamp(19px,3.2vw,23px); font-weight:800; line-height:1.3; margin:0}
+.qru{margin:8px 0 0; color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; background:var(--bg); border:2px solid var(--line);
+  border-radius:10px; padding:12px 14px; transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono); font-weight:700; width:26px; height:26px; border-radius:6px; border:1.5px solid currentColor;
+  display:grid; place-items:center; flex:none; font-size:13px; opacity:.7}
+.opt .ot{min-width:0}
+.opt .ot small{display:block; color:var(--muted); font-size:13px}
+.opt.correct{border-color:var(--good); background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+
+.sort{display:grid; gap:8px; margin-top:18px}
+.srow{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px;
+  border:2px solid var(--line); border-radius:10px; background:var(--bg)}
+.srow .it{font-weight:700; min-width:0; flex:1 1 160px}
+.srow .it small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+.seg{display:inline-flex; border:1.5px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{border:none; background:var(--card); padding:7px 11px; font-size:13px; font-weight:700; border-right:1.5px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent); color:#fff}
+.srow.ok{border-color:var(--good); background:var(--good-soft)}
+.srow.no{border-color:var(--bad); background:var(--bad-soft)}
+.srow .fix{font-size:13px; font-weight:700; color:var(--good); width:100%}
+
+.fb{margin-top:18px; border-radius:10px; padding:14px 16px; border:2px solid; display:grid; gap:6px}
+.fb.good{border-color:var(--good); background:var(--good-soft)}
+.fb.bad{border-color:var(--bad); background:var(--bad-soft)}
+.fb .v{font-weight:800}
+.fb p{margin:0}
+.term{font-family:var(--f-mono); font-size:13px; display:inline-block; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--line); justify-self:start}
+.qactions{display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center}
+.hint{font-size:13px; color:var(--muted)}
+
+/* Results */
+.res-head{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.mark{width:120px; height:134px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card); display:grid;
+  grid-template-rows:auto 1fr auto; padding:8px 10px; box-shadow:6px 6px 0 var(--flame); flex:none}
+.mark .sym{font-family:var(--f-display); font-weight:800; font-size:56px; line-height:1; align-self:center}
+.res-head h2{font-size:clamp(22px,4vw,30px)}
+.res-nums{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.mist{display:grid; gap:12px; margin-top:12px}
+.mi{background:var(--card); border:1.5px solid var(--line); border-left:5px solid var(--bad); border-radius:8px; padding:12px 14px}
+.mi .q{font-weight:800}
+.mi .a{color:var(--good); font-weight:700; margin-top:4px}
+.mi .e{color:var(--muted); font-size:14px; margin-top:4px}
+
+/* Cheat sheet */
+.cheat{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}.tbl{overflow-x:auto}
+.cs{background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:16px 18px}
+.cs h3{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.cs h3 .code{font-family:var(--f-mono); font-size:12px; border:1.5px solid var(--ink); border-radius:4px; padding:2px 6px; background:var(--accent-soft)}
+.cs ul{margin:0; padding-left:20px; display:grid; gap:4px; grid-template-columns:minmax(0,1fr)}
+.cs li{max-width:68ch}
+.cs b{font-weight:800}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse; font-size:14px; min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:left}
+.tbl th{font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+
+@media (max-width:520px){ .card{padding:16px} .tile{width:96px; height:110px} .tile .sym{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="tile" aria-hidden="true">
+      <span class="num">8</span><span class="sym">O</span>
+      <span><span class="nm">Arsen</span></span>
+    </div>
+    <div class="hero-text">
+      <div class="label">Chemistry · Grade 7 · Chapter 4 · SAU</div>
+      <h1>Арсен, готовимся к SAU по главе 4</h1>
+      <p>Глава 4 «Air. Combustion» (с. 66–79): состав воздуха, загрязнение, горение, топливо и история открытий. Все вопросы суммативной работы из учебника тоже здесь. Вопросы на английском, под каждым перевод и разбор по-русски. Пройди 4 части, в конце — пробный SAU.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openCheat" type="button">Шпаргалка</button>
+    <label class="switch" for="ruToggle"><input type="checkbox" id="ruToggle" checked> Показывать перевод на русский</label>
+  </div>
+
+  <div class="section-h"><h2>Части повторения</h2><span class="label" id="totalQ"></span></div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <button class="btn" id="quitBtn" type="button" aria-label="Выйти к темам">← Назад</button>
+    <div class="grow">
+      <div class="label" id="qLevelName" style="margin-bottom:6px"></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="stats"><span class="pill" id="qCount">1/10</span><span class="pill streak" id="qStreak" hidden></span></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-head">
+    <div class="mark" aria-hidden="true"><span class="label" id="rMarkLbl">оценка</span><span class="sym" id="rMark">5</span><span class="label" id="rPct">100%</span></div>
+    <div style="flex:1; min-width:220px">
+      <div class="label" id="rLevel"></div>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+      <div class="res-nums" id="rNums"></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:22px">
+    <button class="btn primary" id="retryMist" type="button">Повторить ошибки</button>
+    <button class="btn" id="retryAll" type="button">Пройти заново</button>
+    <button class="btn" id="toHome" type="button">В начало</button>
+  </div>
+  <div id="mistWrap">
+    <div class="section-h"><h2>Работа над ошибками</h2></div>
+    <div class="mist" id="mistList"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" hidden>
+  <div class="qtop"><button class="btn" id="cheatBack" type="button">← Назад</button><div class="grow"><div class="label">Шпаргалка · глава 4</div></div></div>
+  <div class="cheat" id="cheatBody"></div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const LEVELS = [
+ {id:'4.1', en:'Air and its composition', ru:'Воздух и его состав', qs:[
+  {en:'Air is…', ru:'Воздух — это…', o:[['a mixture of gases','смесь газов'],['a pure substance','чистое вещество'],['one element','один элемент'],['a compound','сложное вещество']], a:0, ex:'Воздух — смесь азота, кислорода и небольшого количества других газов. Он образует атмосферу Земли.', term:'mixture — смесь'},
+  {en:'Which gas makes up most of the air (78%)?', ru:'Какого газа в воздухе больше всего (78%)?', o:[['nitrogen','азот'],['oxygen','кислород'],['carbon dioxide','углекислый газ'],['argon','аргон']], a:0, ex:'Азот N₂ — 78%. Это главный газ воздуха.', term:'nitrogen — азот'},
+  {en:'How much oxygen is in the air?', ru:'Сколько в воздухе кислорода?', o:[['21%','21%'],['78%','78%'],['0.9%','0,9%'],['0.04%','0,04%']], a:0, ex:'Кислород O₂ — 21%. Именно им мы дышим, и он нужен для горения.', term:'oxygen — кислород'},
+  {t:'sort', en:'Match each gas with its percentage in the air.', ru:'Сопоставь газ и его долю в воздухе.', cats:[['78%','78%'],['21%','21%'],['0.9%','0,9%'],['0.04%','0,04%']], items:[['Nitrogen','азот',0],['Oxygen','кислород',1],['Argon','аргон',2],['Carbon dioxide','углекислый газ',3]], ex:'Азот 78, кислород 21, аргон 0,9, CO₂ 0,04. Эту таблицу точно спросят на SAU!'},
+  {en:'What are the two most important gases in the air?', ru:'Какие два самых важных газа в воздухе?', o:[['nitrogen and oxygen','азот и кислород'],['oxygen and carbon dioxide','кислород и CO₂'],['argon and helium','аргон и гелий'],['hydrogen and oxygen','водород и кислород']], a:0, ex:'Вместе азот и кислород — это 99% воздуха.', term:'important — важный'},
+  {en:'A candle burns under a jar and goes out. Water rises in the jar. Why?', ru:'Свеча горит под банкой и гаснет, вода в банке поднимается. Почему?', o:[['the candle used up the oxygen, so water took its place','свеча израсходовала кислород, и вода заняла его место'],['the water was boiling','вода закипела'],['the candle melted','свеча растаяла'],['nitrogen pushed the water','азот вытолкнул воду']], a:0, ex:'Лабораторная №6: без кислорода свеча гаснет, а давление внутри банки падает — вода поднимается.', term:'candle — свеча'},
+  {en:'Air has weight. Which example shows it?', ru:'Воздух имеет вес. Какой пример это показывает?', o:[['a deflated basketball weighs less than an inflated one','сдутый мяч весит меньше накачанного'],['warm air rises','тёплый воздух поднимается'],['lungs fill with air','лёгкие наполняются воздухом'],['air is colourless','воздух бесцветный']], a:0, ex:'Задание Literacy: «has weight» — мяч. «Takes up space» — лёгкие. «Expands when heated» — тёплый воздух поднимается.', term:'weight — вес'},
+  {en:'Why does warm air rise?', ru:'Почему тёплый воздух поднимается вверх?', o:[['it is lighter than cold air','он легче холодного'],['it is heavier','он тяжелее'],['it has more oxygen','в нём больше кислорода'],['it has no nitrogen','в нём нет азота']], a:0, ex:'Частицы тёплого воздуха движутся быстрее, воздух расширяется и становится легче. Холодный воздух тяжелее.', term:'expand — расширяться'},
+  {en:'Breathing 14 times a minute, 0.5 L each time. How many litres per minute?', ru:'14 вдохов в минуту по 0,5 л. Сколько литров в минуту?', o:[['7 L','7 л'],['14 L','14 л'],['28 L','28 л'],['0.5 L','0,5 л']], a:0, ex:'14 · 0,5 = 7 л.', term:'to breathe — дышать'},
+  {en:'A room 6.5 × 4 × 3.5 m. Its volume is…', ru:'Комната 6,5 × 4 × 3,5 м. Её объём…', o:[['91 m³','91 м³'],['14 m³','14 м³'],['26 m³','26 м³'],['910 m³','910 м³']], a:0, ex:'V = a · b · h = 6,5 · 4 · 3,5 = 91 м³ = 91 000 л. Кислорода 21%: 91 000 · 0,21 ≈ 19 110 л.', term:'volume — объём'},
+  {en:'How much oxygen is in 100 L of air?', ru:'Сколько кислорода в 100 л воздуха?', o:[['21 L','21 л'],['78 L','78 л'],['100 L','100 л'],['1 L','1 л']], a:0, ex:'21% от 100 = 21 л. А азота — 78 л.', term:'percentage — процент'}]},
+
+ {id:'Air', en:'Air pollution', ru:'Загрязнение воздуха', qs:[
+  {en:'Air pollution is…', ru:'Загрязнение воздуха — это…', o:[['a mixture of solid particles and gases in the air','смесь твёрдых частиц и газов в воздухе'],['clean air','чистый воздух'],['only water vapour','только водяной пар'],['oxygen','кислород']], a:0, ex:'Определение из Summary.', term:'air pollution — загрязнение воздуха'},
+  {t:'sort', en:'Natural or artificial source of pollution?', ru:'Природный или искусственный источник загрязнения?', cats:[['Natural','природный'],['Artificial','искусственный']], items:[['Volcanic activity','вулканы',0],['Forest fires','лесные пожары',0],['Dust storms','пыльные бури',0],['Industry','промышленность',1],['Transport','транспорт',1],['Heating homes','отопление домов',1]], ex:'Природные: вулканы, пожары, бури, гниение. Искусственные (сделал человек): заводы, транспорт, сельское хозяйство, электростанции, отопление.'},
+  {en:'Which gas is produced by burning coal and causes acid rain?', ru:'Какой газ образуется при сжигании угля и вызывает кислотные дожди?', o:[['sulfur dioxide SO₂','сернистый газ SO₂'],['oxygen O₂','кислород'],['nitrogen N₂','азот'],['argon Ar','аргон']], a:0, ex:'В угле есть сера: S + O₂ → SO₂. С водой в воздухе он даёт кислотный дождь.', term:'acid rain — кислотный дождь'},
+  {en:'Nitrogen dioxide NO₂ mostly comes from…', ru:'Диоксид азота NO₂ в основном выделяют…', o:[['vehicles and power plants','машины и электростанции'],['trees','деревья'],['the sea','море'],['people breathing','дыхание людей']], a:0, ex:'Двигатели машин и электростанции.', term:'vehicle — транспортное средство'},
+  {en:'Volatile organic compounds come from…', ru:'Летучие органические вещества выделяются из…', o:[['paints and solvents','красок и растворителей'],['rain','дождя'],['grass','травы'],['ice','льда']], a:0, ex:'Volatile — летучий: быстро испаряется. Краски, лаки, растворители.', term:'volatile — летучий'},
+  {en:'Which gas is increasing in the air and causes global warming?', ru:'Какой газ становится всё больше в воздухе и вызывает потепление?', o:[['carbon dioxide CO₂','углекислый газ CO₂'],['oxygen','кислород'],['argon','аргон'],['helium','гелий']], a:0, ex:'CO₂ удерживает тепло (парниковый эффект) → климат теплеет. Чарльз Килинг доказал, что CO₂ постоянно растёт.', term:'global warming — глобальное потепление'},
+  {en:'Air Quality Index (AQI) 151–200 means…', ru:'Индекс качества воздуха 151–200 значит…', o:[['unhealthy','вредно для здоровья'],['good','хорошо'],['moderate','умеренно'],['hazardous','опасно']], a:0, ex:'0–50 good, 51–100 moderate, 101–150 вредно для чувствительных, 151–200 unhealthy, 201–300 very unhealthy, 301–500 hazardous.', term:'AQI — индекс качества воздуха'},
+  {en:'What is the main source of Almaty\'s polluted air in winter?', ru:'Что главный источник грязного воздуха Алматы зимой?', o:[['burning coal for heating and transport','сжигание угля для отопления и транспорт'],['the mountains','горы'],['the trees','деревья'],['the rivers','реки']], a:0, ex:'Угольные ТЭЦ, частные дома с углём и машины. Горы мешают воздуху уходить.', term:'source — источник'},
+  {en:'The most common gas in the atmosphere of Mars and Venus is…', ru:'Какого газа больше всего в атмосфере Марса и Венеры?', o:[['carbon dioxide','углекислого газа'],['oxygen','кислорода'],['nitrogen','азота'],['water vapour','водяного пара']], a:0, ex:'Марс 95,9% CO₂, Венера 96,5% CO₂. На Земле есть кислород (21%) — поэтому тут можно жить.', term:'atmosphere — атмосфера'},
+  {en:'Volcanic gases: which one is an ELEMENT, not a compound?', ru:'Газы вулкана: какой из них — ПРОСТОЕ вещество?', o:[['hydrogen H₂','водород H₂'],['carbon dioxide CO₂','углекислый газ'],['hydrogen chloride HCl','хлороводород'],['water vapour H₂O','водяной пар']], a:0, ex:'H₂ — один элемент. CO₂, HCl, H₂O — сложные (compound). Токсичен из них HCl.', term:'element / compound'}]},
+
+ {id:'4.2', en:'Combustion process', ru:'Процесс горения', qs:[
+  {en:'Combustion is…', ru:'Горение — это…', o:[['a reaction with oxygen that gives heat and light','реакция с кислородом, при которой выделяются тепло и свет'],['melting','плавление'],['dissolving in water','растворение в воде'],['freezing','замерзание']], a:0, ex:'Combustion: вещество реагирует с кислородом воздуха, выделяя тепло и свет (пламя).', term:'combustion — горение'},
+  {en:'What three things are needed for combustion?', ru:'Какие три вещи нужны для горения?', o:[['heat, oxygen, fuel','тепло, кислород, топливо'],['water, air, light','вода, воздух, свет'],['fuel, water, nitrogen','топливо, вода, азот'],['heat, CO₂, water','тепло, CO₂, вода']], a:0, ex:'«Огненный треугольник»: heat + oxygen + fuel. Убери любое — огонь погаснет.', term:'fuel — топливо'},
+  {en:'Can a candle burn in outer space?', ru:'Может ли свеча гореть в открытом космосе?', o:[['no — there is no oxygen','нет — там нет кислорода'],['yes, better than on Earth','да, лучше чем на Земле'],['yes, the same','да, так же'],['only in the dark','только в темноте']], a:0, ex:'Нет кислорода — нет горения.', term:'outer space — открытый космос'},
+  {en:'What would happen if our atmosphere were pure oxygen?', ru:'Что было бы, если бы атмосфера была из чистого кислорода?', o:[['everything would burn very fast — huge fires','всё горело бы очень быстро — огромные пожары'],['nothing','ничего'],['fire could not burn','огонь не мог бы гореть'],['the sky would be green','небо было бы зелёным']], a:0, ex:'В чистом кислороде вещества горят намного быстрее, чем в воздухе. Азот «разбавляет» кислород.', term:'pure — чистый'},
+  {t:'sort', en:'Combustible or incombustible?', ru:'Горючее или негорючее?', cats:[['Combustible','горючее'],['Incombustible','негорючее']], items:[['Paper','бумага',0],['Coal','уголь',0],['Petrol','бензин',0],['Wood','дерево',0],['Glass','стекло',1],['Cement','цемент',1],['Brick','кирпич',1]], ex:'Горючее (combustible) — загорается. Стекло, цемент, кирпич не горят (incombustible).'},
+  {en:'Hydrocarbons burn in oxygen to produce…', ru:'Углеводороды сгорают в кислороде с образованием…', o:[['carbon dioxide and water','углекислого газа и воды'],['oxygen and nitrogen','кислорода и азота'],['only heat','только тепла'],['hydrogen and carbon','водорода и углерода']], a:0, ex:'Hydrocarbon = H + C. Горит: C → CO₂, H → H₂O.', term:'hydrocarbon — углеводород'},
+  {en:'Word equation for burning carbon (charcoal):', ru:'Словесное уравнение горения углерода (угля):', o:[['carbon + oxygen → carbon dioxide','углерод + кислород → углекислый газ'],['carbon + water → oxygen','углерод + вода → кислород'],['carbon → carbon dioxide + oxygen','углерод → CO₂ + кислород'],['carbon dioxide + oxygen → carbon','CO₂ + кислород → углерод']], a:0, ex:'C + O₂ → CO₂.', term:'word equation — словесное уравнение'},
+  {en:'Word equation for burning sulfur:', ru:'Словесное уравнение горения серы:', o:[['sulfur + oxygen → sulfur dioxide','сера + кислород → сернистый газ'],['sulfur + water → acid','сера + вода → кислота'],['sulfur → oxygen + sulfur dioxide','сера → кислород + SO₂'],['sulfur + nitrogen → sulfur nitride','сера + азот → нитрид серы']], a:0, ex:'S + O₂ → SO₂. Это и задание 8 суммативной работы, и задание про вулкан.', term:'sulfur dioxide — сернистый газ'},
+  {en:'Iron burns in oxygen to form…', ru:'Железо горит в кислороде и образует…', o:[['iron oxide','оксид железа'],['iron dioxide gas','газ диоксид железа'],['rust and water','ржавчину и воду'],['pure iron','чистое железо']], a:0, ex:'Iron + oxygen → iron oxide. Металлы и неметаллы при горении дают оксиды.', term:'oxide — оксид'},
+  {en:'Phosphorus burns in oxygen and forms…', ru:'Фосфор горит в кислороде и образует…', o:[['diphosphorus pentoxide (white smoke)','оксид фосфора(V) — белый дым'],['red liquid','красную жидкость'],['phosphoric gas','фосфорный газ'],['nothing','ничего']], a:0, ex:'Белый дым — P₂O₅.', term:'smoke — дым'},
+  {en:'What is the difference between burning in oxygen and in air?', ru:'Чем горение в кислороде отличается от горения в воздухе?', o:[['in pure oxygen substances burn much faster and brighter','в чистом кислороде вещества горят намного быстрее и ярче'],['in oxygen they don\'t burn','в кислороде не горят'],['no difference','разницы нет'],['in air they burn faster','в воздухе быстрее']], a:0, ex:'Практическая работа №2: железная спираль на воздухе только краснеет, а в кислороде горит искрами.', term:'oxygen — кислород'},
+  {en:'Which gas is flammable?', ru:'Какой газ горючий (flammable)?', o:[['butane','бутан'],['carbon dioxide','углекислый газ'],['chlorine','хлор'],['helium','гелий']], a:0, ex:'Бутан — газ из зажигалок. CO₂ и гелий не горят, хлор ядовит.', term:'flammable — горючий'},
+  {en:'Why is water bad for putting out electrical or oil fires?', ru:'Почему водой нельзя тушить проводку и масло?', o:[['water conducts electricity and spreads oil; use CO₂ instead','вода проводит ток и разносит масло; нужен CO₂'],['water is too cold','вода слишком холодная'],['water burns','вода горит'],['it is expensive','это дорого']], a:0, ex:'CO₂ тяжелее кислорода, накрывает огонь как одеяло и отрезает кислород.', term:'extinguisher — огнетушитель'},
+  {en:'Why is smoking not allowed at petrol stations?', ru:'Почему на заправке нельзя курить?', o:[['petrol is inflammable — it catches fire very easily','бензин легковоспламеняющийся — сразу загорается'],['smoke is heavy','дым тяжёлый'],['petrol smells','бензин пахнет'],['it is a rule only','просто правило']], a:0, ex:'У бензина и газа LPG низкая температура воспламенения (inflammable).', term:'inflammable — легковоспламеняющийся'}]},
+
+ {id:'Fuel', en:'Fuels and history', ru:'Топливо и история открытий', qs:[
+  {t:'sort', en:'Which fuel is used where? (Summative, ex. 9)', ru:'Какое топливо где используют? (суммативная, №9)', cats:[['Candle','свеча'],['Car','машина'],['Barbeque','мангал'],['Cooker','плита'],['Central heating','отопление']], items:[['wax','воск',0],['petrol (diesel)','бензин',1],['charcoal','древесный уголь',2],['gas','газ',3],['coal','уголь',4]], ex:'Свеча — воск, машина — бензин, мангал — древесный уголь, плита — газ, отопление — уголь (или газ). Камин (fire) — дрова (wood).'},
+  {en:'Name a solid fossil fuel.', ru:'Назови твёрдое ископаемое топливо.', o:[['coal','уголь'],['natural gas','природный газ'],['petrol','бензин'],['oxygen','кислород']], a:0, ex:'Твёрдое — уголь. Газообразное — природный газ. Жидкое — нефть, бензин.', term:'fossil fuel — ископаемое топливо'},
+  {en:'What properties make hydrocarbons good fuels?', ru:'Какие свойства делают углеводороды хорошим топливом?', o:[['they are flammable','они горючие'],['they are colourless','они бесцветные'],['they are usually liquids','они обычно жидкие'],['they are heavy','они тяжёлые']], a:0, ex:'Задание 7: обведи «flammable» — хорошо горят и дают много тепла.', term:'flammable — горючий'},
+  {en:'Which fuel is used in rockets (supercold liquid)?', ru:'Какое топливо (сверхохлаждённая жидкость) используют в ракетах?', o:[['liquid hydrogen','жидкий водород'],['coal','уголь'],['wax','воск'],['wood','дрова']], a:0, ex:'Chemistry in life: жидкий водород — ракетное топливо. Гидразин — топливо марсохода Phoenix.', term:'rocket fuel — ракетное топливо'},
+  {en:'Which metal burns with a bright red colour (in flares)?', ru:'Какой металл горит ярко-красным (в фальшфейерах)?', o:[['strontium','стронций'],['iron','железо'],['copper','медь'],['gold','золото']], a:0, ex:'Стронций Sr — красный цвет.', term:'strontium — стронций'},
+  {en:'Who discovered oxygen (1773–1774)?', ru:'Кто открыл кислород (1773–1774)?', o:[['Scheele and Priestley','Шееле и Пристли'],['Lavoisier','Лавуазье'],['Leonardo da Vinci','Леонардо да Винчи'],['Keeling','Килинг']], a:0, ex:'Карл Шееле и Джозеф Пристли открыли кислород независимо друг от друга.', term:'discover — открыть'},
+  {en:'Who recognised oxygen as an element and created the theory of combustion?', ru:'Кто признал кислород элементом и создал теорию горения?', o:[['Antoine Lavoisier','Антуан Лавуазье'],['Priestley','Пристли'],['Scheele','Шееле'],['Charles Keeling','Чарльз Килинг']], a:0, ex:'Лавуазье, 1775–1777, опыт со ртутью.', term:'theory — теория'},
+  {en:'Priestley\'s experiment: in which jar did the mouse survive?', ru:'Опыт Пристли: в какой банке мышь выжила?', o:[['in the jar with a plant','в банке с растением'],['alone in the jar','одна в банке'],['in an empty jar','в пустой банке'],['in a jar with water','в банке с водой']], a:0, ex:'Растение даёт O₂ (фотосинтез), мышь — CO₂ (дыхание). Вместе обе живут.', term:'photosynthesis — фотосинтез'},
+  {en:'Who noted in the 15th century that air has a part that supports combustion?', ru:'Кто в 15 веке заметил, что в воздухе есть часть, поддерживающая горение?', o:[['Leonardo da Vinci','Леонардо да Винчи'],['Lavoisier','Лавуазье'],['Newton','Ньютон'],['Priestley','Пристли']], a:0, ex:'Science history: Леонардо да Винчи.', term:'support — поддерживать'},
+  {en:'Charles Keeling (1950s) showed that…', ru:'Чарльз Килинг (1950-е) показал, что…', o:[['CO₂ in the air keeps rising','CO₂ в воздухе постоянно растёт'],['oxygen is an element','кислород — элемент'],['air has weight','воздух имеет вес'],['fire needs fuel','огню нужно топливо']], a:0, ex:'Кривая Килинга: CO₂ растёт с каждым годом.', term:'rise — расти'}]}
+];
+const CHEAT = [
+ ['4.1','Воздух',[
+  '<b>Air</b> — смесь газов. Азот <b>78%</b>, кислород <b>21%</b>, аргон <b>0,9%</b>, CO₂ <b>0,04%</b>.',
+  'Свойства: имеет вес (мяч), занимает место (лёгкие), расширяется при нагреве (тёплый воздух вверх).',
+  'Свеча под банкой гаснет — кончился кислород, вода поднимается на его место.',
+  'Задачи: V = a·b·h; кислорода = V · 0,21; азота = V · 0,78. 1 м³ = 1000 л.']],
+ ['Air','Загрязнение',[
+  '<b>Air pollution</b> — смесь твёрдых частиц и газов в воздухе.',
+  'Природные источники: вулканы, лесные пожары, пыльные бури, гниение. Искусственные: промышленность, транспорт, сельское хозяйство, электростанции, отопление.',
+  'SO₂ — уголь (кислотный дождь) · CO, CO₂ — уголь, нефть, топливо · NO, NO₂ — машины, электростанции · летучие вещества — краски.',
+  'CO₂ растёт → парниковый эффект, потепление. AQI: 0–50 хорошо … 301–500 опасно.']],
+ ['4.2','Горение',[
+  '<b>Combustion</b> — реакция с кислородом, выделяются тепло и свет.',
+  'Нужно три вещи: <b>heat + oxygen + fuel</b>.',
+  'C + O₂ → CO₂ · S + O₂ → SO₂ · P → P₂O₅ (белый дым) · Fe + O₂ → оксид железа. Углеводороды → CO₂ + H₂O.',
+  'В чистом кислороде всё горит намного быстрее и ярче, чем в воздухе.',
+  'Горючие: бумага, уголь, бензин, газ. Негорючие: стекло, цемент, кирпич. Электричество и масло тушат CO₂, а не водой.']],
+ ['Fuel','Топливо и история',[
+  'Свеча — воск · машина — бензин · мангал — древесный уголь · плита — газ · отопление — уголь · камин — дрова.',
+  'Ракеты — жидкий водород, гидразин. Стронций горит красным.',
+  'Леонардо да Винчи (15 в.) · Шееле и Пристли открыли кислород (1773–74) · Лавуазье — теория горения · Килинг — рост CO₂.']]
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let showRu = store.get('arsenChem4_ru', true);
+let run = null;
+const praise = ['Отлично, Арсен!','В точку!','Так держать!','Химик растёт!','Верно!','Чётко!'];
+const oops   = ['Почти! Запомни:','Не беда, разберём:','Тут ловушка:','Смотри, как правильно:'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){ ['home','quiz','results','cheat'].forEach(s=> $('#'+s).hidden = s!==id); window.scrollTo({top:0}); }
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const best = store.get('arsenChem4_best', {});
+  const total = LEVELS.reduce((n,l)=>n+l.qs.length,0);
+  $('#totalQ').textContent = total + ' заданий';
+  const el = $('#levels'); el.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b = document.createElement('button'); b.className='lvl'; b.type='button';
+    const bs = best[l.id];
+    b.innerHTML = `<span class="code">${esc(l.id)}</span><span class="t">${esc(l.en)}</span><span class="r">${esc(l.ru)}</span>
+      <span class="meta"><span>${l.qs.length} заданий</span>${bs!=null?`<span class="best">рекорд ${bs}%</span>`:'<span>не пройдено</span>'}</span>`;
+    b.onclick = ()=> startRun({name:l.id+' · '+l.en, key:l.id, qs:l.qs.map(q=>({...q,lvl:l.id}))});
+    el.appendChild(b);
+  });
+  const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
+  const bb = best['final'];
+  boss.innerHTML = `<span class="code">SAU</span><span class="grow"><span class="t">Пробный SAU</span><br>
+    <span class="r">20 случайных заданий из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
+    <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
+  boss.onclick = ()=>{
+    const all = LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id})));
+    startRun({name:'Пробный SAU', key:'final', qs:shuffle(all).slice(0,20), noShuffle:true});
+  };
+  el.appendChild(boss);
+  $('#ruToggle').checked = showRu;
+}
+
+/* ---------- QUIZ ---------- */
+function startRun(cfg){
+  run = {...cfg, qs: cfg.noShuffle ? cfg.qs : shuffle(cfg.qs), i:0, score:0, streak:0, bestStreak:0, xp:0, wrong:[]};
+  $('#qLevelName').textContent = run.name;
+  show('quiz'); renderQ();
+}
+function ruLine(t){ return showRu && t ? `<p class="qru">${esc(t)}</p>` : ''; }
+function renderQ(){
+  const q = run.qs[run.i], n = run.qs.length;
+  $('#qCount').textContent = (run.i+1)+'/'+n;
+  $('#qBar').style.width = (run.i/n*100)+'%';
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  const card = $('#qCard'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const tag = `<div class="qtag"><span class="label">Часть ${esc(q.lvl)}</span><span class="label">${q.t==='sort'?'распредели':'выбери ответ'}</span></div>`;
+  if(q.t==='sort') return renderSort(q, card, tag);
+  let opts = q.o.map((o,idx)=>({o,idx}));
+  if(!q.fixed) opts = shuffle(opts);
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="opts">${opts.map((x,k)=>`<button type="button" class="opt" data-idx="${x.idx}"><span class="k">${'ABCDE'[k]}</span><span class="ot">${esc(x.o[0])}${showRu?`<small>${esc(x.o[1])}</small>`:''}</span></button>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint">Клавиши 1–${opts.length} для ответа, Enter — дальше</span><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> answerMC(q, +b.dataset.idx));
+  $('#nextBtn').onclick = next;
+}
+function answerMC(q, idx){
+  const ok = idx===q.a;
+  $('#qCard').querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true; const i=+b.dataset.idx;
+    if(i===q.a) b.classList.add('correct'); else if(i===idx) b.classList.add('wrong');
+  });
+  grade(q, ok, q.o[q.a][0] + (q.o[q.a][1]!==q.o[q.a][0] ? ' — '+q.o[q.a][1] : ''));
+}
+function renderSort(q, card, tag){
+  const items = shuffle(q.items.map((it,k)=>({it,k})));
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="sort">${items.map(x=>`<div class="srow" data-k="${x.k}"><span class="it">${esc(x.it[0])}${showRu?`<small>${esc(x.it[1])}</small>`:''}</span>
+      <span class="seg" role="group">${q.cats.map((c,ci)=>`<button type="button" data-c="${ci}" title="${esc(c[1])}">${esc(c[0])}</button>`).join('')}</span></div>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint" id="sortHint">Выбери вариант для каждой строки</span>
+      <span style="display:flex;gap:10px"><button class="btn primary" id="checkBtn" type="button" disabled>Проверить</button><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></span></div>`;
+  const choice = {};
+  card.querySelectorAll('.srow').forEach(row=>{
+    row.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=>{
+      if(row.dataset.done) return;
+      row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      choice[row.dataset.k] = +b.dataset.c;
+      $('#checkBtn').disabled = Object.keys(choice).length < q.items.length;
+    });
+  });
+  $('#checkBtn').onclick = ()=>{
+    let right=0;
+    card.querySelectorAll('.srow').forEach(row=>{
+      row.dataset.done='1'; const it=q.items[+row.dataset.k]; const good = choice[row.dataset.k]===it[2];
+      row.classList.add(good?'ok':'no'); if(good) right++;
+      else row.insertAdjacentHTML('beforeend', `<span class="fix">Правильно: ${esc(q.cats[it[2]][0])} (${esc(q.cats[it[2]][1])})</span>`);
+      row.querySelectorAll('.seg button').forEach(x=>x.disabled=true);
+    });
+    $('#checkBtn').hidden = true;
+    const ok = right===q.items.length;
+    grade(q, ok, q.items.map(it=>it[0]+' → '+q.cats[it[2]][0]).join('; '), `${right} из ${q.items.length} верно. `);
+  };
+  $('#nextBtn').onclick = next;
+}
+function grade(q, ok, correctText, prefix=''){
+  if(ok){ run.score++; run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak); run.xp += 10 + Math.min(run.streak,5)*2; }
+  else { run.streak=0; run.wrong.push({q, correctText}); }
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  $('#fbBox').innerHTML = `<div class="fb ${ok?'good':'bad'}"><span class="v">${ok?pick(praise):pick(oops)}</span>
+    <p>${esc(prefix)}${esc(q.ex)}</p>${q.term?`<span class="term">${esc(q.term)}</span>`:''}</div>`;
+  const nb = $('#nextBtn'); nb.hidden=false; nb.textContent = run.i===run.qs.length-1 ? 'Результат →' : 'Дальше →'; nb.focus({preventScroll:true});
+}
+function next(){ run.i++; if(run.i>=run.qs.length) return finish(); renderQ(); }
+
+document.addEventListener('keydown', e=>{
+  if($('#quiz').hidden) return;
+  const nb = $('#nextBtn');
+  if(e.key==='Enter' && nb && !nb.hidden){ e.preventDefault(); next(); return; }
+  const n = parseInt(e.key,10);
+  if(n>=1){ const b = $('#qCard').querySelectorAll('.opt')[n-1]; if(b && !b.disabled) b.click(); }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  const n = run.qs.length, pct = Math.round(run.score/n*100);
+  const mark = pct>=85?5:pct>=65?4:pct>=40?3:2;
+  $('#qBar').style.width='100%';
+  const best = store.get('arsenChem4_best', {});
+  const isRecord = best[run.key]==null || pct>best[run.key];
+  if(!run.isRetry && isRecord){ best[run.key]=pct; store.set('arsenChem4_best', best); }
+  $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
+  $('#rLevel').textContent = run.name;
+  $('#rTitle').textContent = mark===5?'Арсен, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
+  $('#rMsg').textContent = run.wrong.length ? 'Ниже все ошибки с правильными ответами. Прочитай их и нажми «Повторить ошибки» — пройди, пока не будет 100%.' : 'Ни одной ошибки. Переходи к следующей части или к Мини-SAU.';
+  $('#rNums').innerHTML = `<span class="pill">${run.score} из ${n} верно</span><span class="pill">+${run.xp} XP</span><span class="pill streak">лучшая серия ×${run.bestStreak}</span>${(!run.isRetry && isRecord)?'<span class="pill" style="border-color:var(--good);color:var(--good)">новый рекорд</span>':''}`;
+  $('#mistWrap').hidden = !run.wrong.length; $('#retryMist').hidden = !run.wrong.length;
+  $('#mistList').innerHTML = run.wrong.map(w=>`<div class="mi"><div class="label">Часть ${esc(w.q.lvl)}</div><div class="q">${esc(w.q.en)}</div>
+    ${showRu&&w.q.ru?`<div class="e">${esc(w.q.ru)}</div>`:''}<div class="a">✓ ${esc(w.correctText)}</div><div class="e">${esc(w.q.ex)}</div></div>`).join('');
+  show('results');
+}
+$('#retryMist').onclick = ()=>{ const qs = run.wrong.map(w=>w.q); const name=run.name; const key=run.key; startRun({name:'Работа над ошибками · '+name, key, qs}); run.isRetry=true; };
+$('#retryAll').onclick = ()=>{ const base = run.key==='final' ? null : LEVELS.find(l=>l.id===run.key);
+  if(base) startRun({name:base.id+' · '+base.en, key:base.id, qs:base.qs.map(q=>({...q,lvl:base.id}))});
+  else { const all = LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id}))); startRun({name:'Пробный SAU', key:'final', qs:shuffle(all).slice(0,20), noShuffle:true}); } };
+$('#toHome').onclick = ()=>{ renderHome(); show('home'); };
+$('#quitBtn').onclick = ()=>{ renderHome(); show('home'); };
+
+/* ---------- CHEAT SHEET ---------- */
+$('#cheatBody').innerHTML = CHEAT.map(([code,title,pts])=>`<div class="cs"><h3><span class="code">${code}</span>${esc(title)}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+$('#openCheat').onclick = ()=> show('cheat');
+$('#cheatBack').onclick = ()=> show('home');
+$('#ruToggle').onchange = e=>{ showRu = e.target.checked; store.set('arsenChem4_ru', showRu); };
+
+renderHome();
+</script>
