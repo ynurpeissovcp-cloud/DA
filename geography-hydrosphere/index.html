@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<title>Арсен: география, СОР «Гидросфера»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column "lab notebook" on faint graph paper; periodic-table tiles carry levels and scores. */
+:root{
+  --bg:#F2F5F7; --grid:rgba(30,91,216,.06); --card:#FFFFFF; --ink:#0F1E2A; --muted:#566876; --line:#D6DEE5;
+  --accent:#1E5BD8; --accent-soft:#E4ECFC; --flame:#D9660A; --flame-soft:#FCEBDD;
+  --good:#12805A; --good-soft:#E1F3EA; --bad:#C2303B; --bad-soft:#FBE5E7;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:780px; margin:0 auto; padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:26px}
+.tile{width:118px; height:132px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card);
+  display:grid; grid-template-rows:auto 1fr auto; padding:8px 10px; flex:none; box-shadow:6px 6px 0 var(--accent)}
+.tile .num{font-family:var(--f-mono); font-weight:700; font-size:15px}
+.tile .sym{font-family:var(--f-display); font-weight:800; font-size:50px; line-height:1; align-self:center}
+.tile .nm{font-size:12px; font-weight:700}
+.tile .ms{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.hero-text{flex:1; min-width:240px}
+.hero h1{font-size:clamp(26px,5vw,38px); line-height:1.1; margin-block:6px 10px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+.btn{border:2px solid var(--ink); background:var(--card); padding:10px 16px; border-radius:8px; font-weight:700;
+  display:inline-flex; gap:8px; align-items:center; transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.switch{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--muted);
+  border:1.5px dashed var(--line); padding:8px 12px; border-radius:8px; background:var(--card)}
+.switch input{accent-color:var(--accent); width:18px; height:18px}
+
+/* Levels grid */
+.levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.lvl{text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px 12px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; transition:border-color .12s, transform .12s}
+.lvl:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lvl .code{grid-row:span 3; width:52px; height:58px; border:2px solid var(--ink); border-radius:5px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:700; font-size:17px; background:var(--accent-soft)}
+.lvl .t{font-weight:800; line-height:1.25}
+.lvl .r{font-size:13px; color:var(--muted); line-height:1.3}
+.lvl .meta{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; display:flex; gap:10px; flex-wrap:wrap}
+.best{color:var(--good); font-weight:700}
+.boss{grid-column:1/-1; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+  border:none; border-radius:12px; padding:18px 20px; text-align:left}
+.boss .code{width:60px; height:66px; border:2px solid var(--bg); border-radius:6px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:800; font-size:18px; background:var(--flame); color:#fff; flex:none}
+.boss .t{font-family:var(--f-display); font-size:20px}
+.boss .r{opacity:.8; font-size:14px}
+.boss .grow{flex:1; min-width:200px}
+.boss:hover{transform:translateY(-2px)}
+.section-h{display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; gap:12px; flex-wrap:wrap}
+.section-h h2{font-size:18px}
+
+/* Quiz */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.qtop .grow{flex:1; min-width:140px}
+.bar{height:10px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.stats{display:flex; gap:8px; font-family:var(--f-mono); font-size:13px}
+.pill{padding:4px 10px; border-radius:99px; background:var(--card); border:1.5px solid var(--line); white-space:nowrap}
+.pill.streak{background:var(--flame-soft); border-color:var(--flame); color:var(--flame); font-weight:700}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:22px; box-shadow:6px 6px 0 var(--line)}
+.qtag{display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.qen{font-size:clamp(19px,3.2vw,23px); font-weight:800; line-height:1.3; margin:0}
+.qru{margin:8px 0 0; color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; background:var(--bg); border:2px solid var(--line);
+  border-radius:10px; padding:12px 14px; transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono); font-weight:700; width:26px; height:26px; border-radius:6px; border:1.5px solid currentColor;
+  display:grid; place-items:center; flex:none; font-size:13px; opacity:.7}
+.opt .ot{min-width:0}
+.opt .ot small{display:block; color:var(--muted); font-size:13px}
+.opt.correct{border-color:var(--good); background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+
+.sort{display:grid; gap:8px; margin-top:18px}
+.srow{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px;
+  border:2px solid var(--line); border-radius:10px; background:var(--bg)}
+.srow .it{font-weight:700; min-width:0; flex:1 1 160px}
+.srow .it small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+.seg{display:inline-flex; border:1.5px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{border:none; background:var(--card); padding:7px 11px; font-size:13px; font-weight:700; border-right:1.5px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent); color:#fff}
+.srow.ok{border-color:var(--good); background:var(--good-soft)}
+.srow.no{border-color:var(--bad); background:var(--bad-soft)}
+.srow .fix{font-size:13px; font-weight:700; color:var(--good); width:100%}
+
+.fb{margin-top:18px; border-radius:10px; padding:14px 16px; border:2px solid; display:grid; gap:6px}
+.fb.good{border-color:var(--good); background:var(--good-soft)}
+.fb.bad{border-color:var(--bad); background:var(--bad-soft)}
+.fb .v{font-weight:800}
+.fb p{margin:0}
+.term{font-family:var(--f-mono); font-size:13px; display:inline-block; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--line); justify-self:start}
+.qactions{display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center}
+.hint{font-size:13px; color:var(--muted)}
+
+/* Results */
+.res-head{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.mark{width:120px; height:134px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card); display:grid;
+  grid-template-rows:auto 1fr auto; padding:8px 10px; box-shadow:6px 6px 0 var(--flame); flex:none}
+.mark .sym{font-family:var(--f-display); font-weight:800; font-size:56px; line-height:1; align-self:center}
+.res-head h2{font-size:clamp(22px,4vw,30px)}
+.res-nums{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.mist{display:grid; gap:12px; margin-top:12px}
+.mi{background:var(--card); border:1.5px solid var(--line); border-left:5px solid var(--bad); border-radius:8px; padding:12px 14px}
+.mi .q{font-weight:800}
+.mi .a{color:var(--good); font-weight:700; margin-top:4px}
+.mi .e{color:var(--muted); font-size:14px; margin-top:4px}
+
+/* Cheat sheet */
+.cheat{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}.tbl{overflow-x:auto}
+.cs{background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:16px 18px}
+.cs h3{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.cs h3 .code{font-family:var(--f-mono); font-size:12px; border:1.5px solid var(--ink); border-radius:4px; padding:2px 6px; background:var(--accent-soft)}
+.cs ul{margin:0; padding-left:20px; display:grid; gap:4px; grid-template-columns:minmax(0,1fr)}
+.cs li{max-width:68ch}
+.cs b{font-weight:800}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse; font-size:14px; min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:left}
+.tbl th{font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+
+@media (max-width:520px){ .card{padding:16px} .tile{width:96px; height:110px} .tile .sym{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="tile" aria-hidden="true">
+      <span class="num">7</span><span class="sym" style="font-size:34px">H₂O</span>
+      <span><span class="nm">Arsen</span></span>
+    </div>
+    <div class="hero-text">
+      <div class="label">География · 7 класс · СОР</div>
+      <h1>Арсен, готовимся к СОР «Гидросфера»</h1>
+      <p>Всё из памятки учителя: гидросфера, океаны, моря, заливы и проливы, солёность, волны, течения и проблемы океана. Все задания из листа подготовки тоже здесь. После каждого ответа — короткий разбор. Пройди 4 части, в конце — пробный СОР.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openCheat" type="button">Шпаргалка</button>
+    
+  </div>
+
+  <div class="section-h"><h2>Части повторения</h2><span class="label" id="totalQ"></span></div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <button class="btn" id="quitBtn" type="button" aria-label="Выйти к темам">← Назад</button>
+    <div class="grow">
+      <div class="label" id="qLevelName" style="margin-bottom:6px"></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="stats"><span class="pill" id="qCount">1/10</span><span class="pill streak" id="qStreak" hidden></span></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-head">
+    <div class="mark" aria-hidden="true"><span class="label" id="rMarkLbl">оценка</span><span class="sym" id="rMark">5</span><span class="label" id="rPct">100%</span></div>
+    <div style="flex:1; min-width:220px">
+      <div class="label" id="rLevel"></div>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+      <div class="res-nums" id="rNums"></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:22px">
+    <button class="btn primary" id="retryMist" type="button">Повторить ошибки</button>
+    <button class="btn" id="retryAll" type="button">Пройти заново</button>
+    <button class="btn" id="toHome" type="button">В начало</button>
+  </div>
+  <div id="mistWrap">
+    <div class="section-h"><h2>Работа над ошибками</h2></div>
+    <div class="mist" id="mistList"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" hidden>
+  <div class="qtop"><button class="btn" id="cheatBack" type="button">← Назад</button><div class="grow"><div class="label">Шпаргалка · глава 4</div></div></div>
+  <div class="cheat" id="cheatBody"></div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const Q=(q,o,a,ex)=>({en:q,ru:'',o:o.map(x=>[x,x]),a,ex});
+const LEVELS = [
+ {id:'1', en:'Гидросфера и океаны', ru:'Из чего состоит, четыре океана', qs:[
+  Q('Гидросфера — это…',['водная оболочка Земли','воздушная оболочка Земли','каменная оболочка Земли','всё живое на Земле'],0,'Гидро — вода. Гидросфера — водная оболочка. Воздушная — атмосфера, каменная — литосфера, живая — биосфера.'),
+  Q('Что НЕ входит в состав гидросферы?',['горные породы','ледники','подземные воды','водяной пар в атмосфере'],0,'Гидросфера — это вся вода: океан, реки, озёра, ледники, подземные воды и даже водяной пар. Горные породы — это литосфера.'),
+  Q('Самая большая часть гидросферы — это…',['Мировой океан','ледники','реки и озёра','подземные воды'],0,'В Мировом океане около 96% всей воды Земли.'),
+  Q('Где на Земле больше всего пресной воды?',['в ледниках','в реках','в озёрах','в болотах'],0,'Большая часть пресной воды заморожена в ледниках — прежде всего в Антарктиде и Гренландии.'),
+  Q('Самый большой и самый глубокий океан:',['Тихий','Атлантический','Индийский','Северный Ледовитый'],0,'Тихий океан — самый большой и самый глубокий. Его площадь больше, чем у всей суши Земли.'),
+  Q('Марианский жёлоб — самое глубокое место Земли — находится в океане:',['Тихом','Атлантическом','Индийском','Северном Ледовитом'],0,'Марианский жёлоб — в Тихом океане, глубина почти 11 км.'),
+  Q('Самый солёный океан:',['Атлантический','Тихий','Индийский','Северный Ледовитый'],0,'Запомни: Атлантический — самый солёный.'),
+  Q('Самый маленький и самый холодный океан:',['Северный Ледовитый','Индийский','Атлантический','Тихий'],0,'Северный Ледовитый — самый маленький, самый мелкий и самый холодный. Большая его часть покрыта льдом.'),
+  Q('Глубина Марианского жёлоба — примерно…',['11 км','1 км','5 км','25 км'],0,'Около 11 000 м — почти 11 км. Это глубже, чем высота Эвереста (8,8 км).'),
+  Q('Самый тёплый океан:',['Индийский','Северный Ледовитый','Атлантический','Тихий'],0,'Индийский океан почти весь лежит в тёплых широтах, поэтому он самый тёплый.')]},
+ {id:'2', en:'Части океана', ru:'Море, залив, пролив', qs:[
+  Q('Море — это…',['часть океана, отделённая сушей или островами','узкая полоса воды между участками суши','часть океана, которая вдаётся в сушу','большое озеро'],0,'Море — часть океана, отделённая сушей, островами или подводными возвышенностями.'),
+  Q('Залив — это…',['часть океана или моря, которая вдаётся в сушу','узкая полоса воды между участками суши','участок суши, окружённый водой','часть суши, вдающаяся в море'],0,'Залив вдаётся в сушу. Запомни: зал-ИВ — вода «заходит» в сушу.'),
+  Q('Пролив — это…',['узкая полоса воды между участками суши','часть океана, вдающаяся в сушу','участок суши, окружённый водой','глубокая впадина на дне'],0,'Пролив соединяет два водоёма и разделяет два участка суши.'),
+  Q('Гибралтар — это:',['пролив','залив','море','остров'],0,'Гибралтарский пролив соединяет Атлантический океан и Средиземное море, разделяет Европу и Африку.'),
+  Q('Бенгальский — это:',['залив','пролив','остров','полуостров'],0,'Бенгальский залив в Индийском океане — самый большой залив в мире.'),
+  Q('Берингов пролив разделяет…',['Евразию и Северную Америку','Европу и Африку','Африку и Южную Америку','Австралию и Антарктиду'],0,'Берингов пролив соединяет Тихий и Северный Ледовитый океаны.'),
+  Q('Самый широкий и глубокий пролив — пролив Дрейка. Он отделяет Южную Америку от…',['Антарктиды','Африки','Австралии','Евразии'],0,'Пролив Дрейка — между Южной Америкой и Антарктидой.'),
+  Q('Какой из этих объектов — залив?',['Мексиканский','Гибралтарский','Берингов','Магелланов'],0,'Мексиканский залив. Остальные три — проливы.'),
+  Q('Какой из этих объектов — пролив?',['Магелланов','Бенгальский','Персидский','Гвинейский'],0,'Магелланов пролив — у южного конца Южной Америки. Остальные — заливы.'),
+  Q('Саргассово море необычно тем, что у него…',['нет берегов','нет солёной воды','нет течений вокруг','нет водорослей'],0,'Саргассово море — в Атлантическом океане, его границы — течения, а не суша.')]},
+ {id:'3', en:'Свойства и движения вод', ru:'Солёность, температура, волны, течения', qs:[
+  Q('Солёность морской воды измеряется в:',['промилле (‰)','градусах','метрах','километрах'],0,'Промилле ‰ — тысячная часть. 35 ‰ = 35 граммов соли в 1 кг воды.'),
+  Q('Средняя солёность вод Мирового океана:',['35 ‰','3 ‰','100 ‰','350 ‰'],0,'Около 35 ‰, то есть 35 г соли в 1 литре (1 кг) морской воды.'),
+  Q('Сколько соли в 2 литрах воды солёностью 35 ‰?',['70 г','35 г','17,5 г','350 г'],0,'В 1 л — 35 г соли. В 2 л — 35 · 2 = 70 г.'),
+  Q('Самое солёное море Мирового океана:',['Красное','Балтийское','Чёрное','Средиземное'],0,'Красное море: жарко, сильное испарение, мало дождей и нет впадающих рек.'),
+  Q('Самое пресное море Мирового океана:',['Балтийское','Красное','Средиземное','Аравийское'],0,'В Балтийское море впадает много рек, а испарение слабое, поэтому оно почти пресное.'),
+  Q('Где поверхностная вода в океане самая тёплая?',['у экватора','у полюсов','на большой глубине','везде одинаково'],0,'Температура воды понижается от экватора к полюсам.'),
+  Q('Как меняется температура воды с глубиной?',['понижается','повышается','не меняется','сначала падает, потом растёт до +30°'],0,'Чем глубже, тем холоднее. На дне вода около +2…+4 °C.'),
+  Q('Волны на поверхности океана чаще всего образует…',['ветер','Луна','течение','землетрясение'],0,'Обычные волны — ветровые.'),
+  Q('Огромные волны, вызванные подводными землетрясениями и извержениями, называются…',['цунами','приливы','течения','бризы'],0,'Цунами — японское слово. У берега такая волна может подняться на десятки метров.'),
+  Q('Приливы и отливы вызывает притяжение…',['Луны и Солнца','ветра','Земли и Марса','течений'],0,'Луна (и меньше — Солнце) притягивает воду. Приливы и отливы бывают обычно дважды в сутки.'),
+  Q('Холодные течения направлены…',['от полюсов к экватору','от экватора к полюсам','только с запада на восток','вниз, ко дну'],0,'Холодные — от полюсов к экватору. Тёплые — от экватора к полюсам.'),
+  {t:'sort', en:'Распредели течения: тёплые и холодные.', ru:'', cats:[['Тёплое','Тёплое'],['Холодное','Холодное']], items:[['Гольфстрим','',0],['Лабрадорское','',1],['Куросио','',0],['Канарское','',1],['Бразильское','',0],['Бенгельское','',1]], ex:'Тёплые: Гольфстрим, Куросио, Бразильское. Холодные: Лабрадорское, Канарское, Бенгельское. Это задание 2 из СОР.'},
+  {t:'sort', en:'Ещё течения: тёплые и холодные.', ru:'', cats:[['Тёплое','Тёплое'],['Холодное','Холодное']], items:[['Перуанское','',1],['Северо-Атлантическое','',0],['Калифорнийское','',1],['Западных Ветров','',1]], ex:'Северо-Атлантическое — продолжение Гольфстрима, тёплое. Перуанское, Калифорнийское и Западных Ветров — холодные.'}]},
+ {id:'4', en:'Проблемы океана', ru:'Загрязнение и как его решить', qs:[
+  Q('Разливы нефти. Как решить проблему?',['контроль за танкерами, суда-нефтесборщики','квоты на вылов рыбы','строить очистные сооружения','заповедники для птиц'],0,'Нефть разливается из танкеров и с нефтяных вышек. Её собирают специальные суда.'),
+  Q('Перелов рыбы. Как решить проблему?',['квоты на вылов рыбы','очистные сооружения','суда-нефтесборщики','переработка пластика'],0,'Квота — разрешённое количество, больше которого ловить нельзя.'),
+  Q('Сброс сточных вод. Как решить проблему?',['строить очистные сооружения','квоты на вылов рыбы','суда-нефтесборщики','больше танкеров'],0,'Грязную воду с заводов и из городов сначала очищают на очистных сооружениях.'),
+  Q('Пластиковый мусор. Как решить проблему?',['перерабатывать пластик, не выбрасывать мусор в море','квоты на вылов рыбы','суда-нефтесборщики','строить порты'],0,'Пластик в воде не разлагается сотни лет. Его нужно собирать и перерабатывать.'),
+  Q('Чем опасна нефтяная плёнка на воде?',['не пропускает воздух, гибнут рыбы и птицы','делает воду пресной','нагревает воду до кипения','создаёт цунами'],0,'Плёнка мешает воде получать кислород, склеивает перья птиц.'),
+  Q('Что из этого — проблема Мирового океана?',['истребление морских животных','приливы и отливы','морские течения','солёность воды'],0,'Приливы, течения и солёность — природные свойства океана, а не проблемы.'),
+  Q('Зачем создают морские заповедники?',['чтобы охранять морских животных и растения','чтобы добывать нефть','чтобы ловить больше рыбы','чтобы строить порты'],0,'В заповеднике запрещены лов и добыча — природа восстанавливается.'),
+  Q('Что может сделать каждый школьник для охраны океана?',['не оставлять мусор на берегу и сдавать пластик в переработку','ловить больше рыбы','мыть машину у реки','выбрасывать бутылки в воду'],0,'Мусор с берега рано или поздно попадает в море.')]}
+];
+const CHEAT = [
+ ['1','Гидросфера и океаны',[
+  'Гидросфера — водная оболочка Земли: <b>Мировой океан</b> (самая большая часть, ~96%), воды суши (реки, озёра, ледники, подземные воды), водяной пар.',
+  'Больше всего пресной воды — в <b>ледниках</b>.',
+  '<b>Тихий</b> — самый большой и глубокий (Марианский жёлоб, ~11 км). <b>Атлантический</b> — самый солёный. <b>Индийский</b> — самый тёплый. <b>Северный Ледовитый</b> — самый маленький и холодный.']],
+ ['2','Части океана',[
+  '<b>Море</b> — часть океана, отделённая сушей или островами.',
+  '<b>Залив</b> — вдаётся в сушу: Бенгальский, Мексиканский, Персидский.',
+  '<b>Пролив</b> — узкая полоса воды между участками суши: Гибралтарский, Берингов, Магелланов, Дрейка.']],
+ ['3','Свойства и движения вод',[
+  'Солёность — в промилле ‰. Средняя <b>35 ‰</b> = 35 г соли в 1 л. Самое солёное море — <b>Красное</b>, самое пресное — <b>Балтийское</b>.',
+  'Температура понижается от экватора к полюсам и с глубиной.',
+  'Волны — от <b>ветра</b>; <b>цунами</b> — от подводных землетрясений. Приливы и отливы — притяжение <b>Луны</b> и Солнца.',
+  'Тёплые течения — от экватора к полюсам (Гольфстрим, Куросио, Бразильское). Холодные — от полюсов к экватору (Лабрадорское, Канарское, Бенгельское).']],
+ ['4','Проблемы океана',[
+  'Нефть → контроль за танкерами, суда-нефтесборщики.',
+  'Перелов рыбы → квоты. Сточные воды → очистные сооружения.',
+  'Пластик → переработка, не бросать мусор. Животные → заповедники.']]
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let showRu = false;
+let run = null;
+const praise = ['Отлично, Арсен!','В точку!','Так держать!','Географ растёт!','Верно!','Чётко!'];
+const oops   = ['Почти! Запомни:','Не беда, разберём:','Тут ловушка:','Смотри, как правильно:'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){ ['home','quiz','results','cheat'].forEach(s=> $('#'+s).hidden = s!==id); window.scrollTo({top:0}); }
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const best = store.get('arsenGeoHydro_best', {});
+  const total = LEVELS.reduce((n,l)=>n+l.qs.length,0);
+  $('#totalQ').textContent = total + ' заданий';
+  const el = $('#levels'); el.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b = document.createElement('button'); b.className='lvl'; b.type='button';
+    const bs = best[l.id];
+    b.innerHTML = `<span class="code">${esc(l.id)}</span><span class="t">${esc(l.en)}</span><span class="r">${esc(l.ru)}</span>
+      <span class="meta"><span>${l.qs.length} заданий</span>${bs!=null?`<span class="best">рекорд ${bs}%</span>`:'<span>не пройдено</span>'}</span>`;
+    b.onclick = ()=> startRun({name:l.id+' · '+l.en, key:l.id, qs:l.qs.map(q=>({...q,lvl:l.id}))});
+    el.appendChild(b);
+  });
+  const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
+  const bb = best['final'];
+  boss.innerHTML = `<span class="code">СОР</span><span class="grow"><span class="t">Пробный СОР</span><br>
+    <span class="r">20 случайных заданий из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
+    <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
+  boss.onclick = ()=>{
+    const all = LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id})));
+    startRun({name:'Пробный СОР', key:'final', qs:shuffle(all).slice(0,20), noShuffle:true});
+  };
+  el.appendChild(boss);
+  
+}
+
+/* ---------- QUIZ ---------- */
+function startRun(cfg){
+  run = {...cfg, qs: cfg.noShuffle ? cfg.qs : shuffle(cfg.qs), i:0, score:0, streak:0, bestStreak:0, xp:0, wrong:[]};
+  $('#qLevelName').textContent = run.name;
+  show('quiz'); renderQ();
+}
+function ruLine(t){ return showRu && t ? `<p class="qru">${esc(t)}</p>` : ''; }
+function renderQ(){
+  const q = run.qs[run.i], n = run.qs.length;
+  $('#qCount').textContent = (run.i+1)+'/'+n;
+  $('#qBar').style.width = (run.i/n*100)+'%';
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  const card = $('#qCard'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const tag = `<div class="qtag"><span class="label">Часть ${esc(q.lvl)}</span><span class="label">${q.t==='sort'?'распредели':'выбери ответ'}</span></div>`;
+  if(q.t==='sort') return renderSort(q, card, tag);
+  let opts = q.o.map((o,idx)=>({o,idx}));
+  if(!q.fixed) opts = shuffle(opts);
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="opts">${opts.map((x,k)=>`<button type="button" class="opt" data-idx="${x.idx}"><span class="k">${'ABCDE'[k]}</span><span class="ot">${esc(x.o[0])}${showRu?`<small>${esc(x.o[1])}</small>`:''}</span></button>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint">Клавиши 1–${opts.length} для ответа, Enter — дальше</span><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> answerMC(q, +b.dataset.idx));
+  $('#nextBtn').onclick = next;
+}
+function answerMC(q, idx){
+  const ok = idx===q.a;
+  $('#qCard').querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true; const i=+b.dataset.idx;
+    if(i===q.a) b.classList.add('correct'); else if(i===idx) b.classList.add('wrong');
+  });
+  grade(q, ok, q.o[q.a][0] + (q.o[q.a][1]!==q.o[q.a][0] ? ' — '+q.o[q.a][1] : ''));
+}
+function renderSort(q, card, tag){
+  const items = shuffle(q.items.map((it,k)=>({it,k})));
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="sort">${items.map(x=>`<div class="srow" data-k="${x.k}"><span class="it">${esc(x.it[0])}${showRu?`<small>${esc(x.it[1])}</small>`:''}</span>
+      <span class="seg" role="group">${q.cats.map((c,ci)=>`<button type="button" data-c="${ci}" title="${esc(c[1])}">${esc(c[0])}</button>`).join('')}</span></div>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint" id="sortHint">Выбери вариант для каждой строки</span>
+      <span style="display:flex;gap:10px"><button class="btn primary" id="checkBtn" type="button" disabled>Проверить</button><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></span></div>`;
+  const choice = {};
+  card.querySelectorAll('.srow').forEach(row=>{
+    row.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=>{
+      if(row.dataset.done) return;
+      row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      choice[row.dataset.k] = +b.dataset.c;
+      $('#checkBtn').disabled = Object.keys(choice).length < q.items.length;
+    });
+  });
+  $('#checkBtn').onclick = ()=>{
+    let right=0;
+    card.querySelectorAll('.srow').forEach(row=>{
+      row.dataset.done='1'; const it=q.items[+row.dataset.k]; const good = choice[row.dataset.k]===it[2];
+      row.classList.add(good?'ok':'no'); if(good) right++;
+      else row.insertAdjacentHTML('beforeend', `<span class="fix">Правильно: ${esc(q.cats[it[2]][0])}</span>`);
+      row.querySelectorAll('.seg button').forEach(x=>x.disabled=true);
+    });
+    $('#checkBtn').hidden = true;
+    const ok = right===q.items.length;
+    grade(q, ok, q.items.map(it=>it[0]+' → '+q.cats[it[2]][0]).join('; '), `${right} из ${q.items.length} верно. `);
+  };
+  $('#nextBtn').onclick = next;
+}
+function grade(q, ok, correctText, prefix=''){
+  if(ok){ run.score++; run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak); run.xp += 10 + Math.min(run.streak,5)*2; }
+  else { run.streak=0; run.wrong.push({q, correctText}); }
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  $('#fbBox').innerHTML = `<div class="fb ${ok?'good':'bad'}"><span class="v">${ok?pick(praise):pick(oops)}</span>
+    <p>${esc(prefix)}${esc(q.ex)}</p>${q.term?`<span class="term">${esc(q.term)}</span>`:''}</div>`;
+  const nb = $('#nextBtn'); nb.hidden=false; nb.textContent = run.i===run.qs.length-1 ? 'Результат →' : 'Дальше →'; nb.focus({preventScroll:true});
+}
+function next(){ run.i++; if(run.i>=run.qs.length) return finish(); renderQ(); }
+
+document.addEventListener('keydown', e=>{
+  if($('#quiz').hidden) return;
+  const nb = $('#nextBtn');
+  if(e.key==='Enter' && nb && !nb.hidden){ e.preventDefault(); next(); return; }
+  const n = parseInt(e.key,10);
+  if(n>=1){ const b = $('#qCard').querySelectorAll('.opt')[n-1]; if(b && !b.disabled) b.click(); }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  const n = run.qs.length, pct = Math.round(run.score/n*100);
+  const mark = pct>=85?5:pct>=65?4:pct>=40?3:2;
+  $('#qBar').style.width='100%';
+  const best = store.get('arsenGeoHydro_best', {});
+  const isRecord = best[run.key]==null || pct>best[run.key];
+  if(!run.isRetry && isRecord){ best[run.key]=pct; store.set('arsenGeoHydro_best', best); }
+  $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
+  $('#rLevel').textContent = run.name;
+  $('#rTitle').textContent = mark===5?'Арсен, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
+  $('#rMsg').textContent = run.wrong.length ? 'Ниже все ошибки с правильными ответами. Прочитай их и нажми «Повторить ошибки» — пройди, пока не будет 100%.' : 'Ни одной ошибки. Переходи к следующей части или к пробному СОР.';
+  $('#rNums').innerHTML = `<span class="pill">${run.score} из ${n} верно</span><span class="pill">+${run.xp} XP</span><span class="pill streak">лучшая серия ×${run.bestStreak}</span>${(!run.isRetry && isRecord)?'<span class="pill" style="border-color:var(--good);color:var(--good)">новый рекорд</span>':''}`;
+  $('#mistWrap').hidden = !run.wrong.length; $('#retryMist').hidden = !run.wrong.length;
+  $('#mistList').innerHTML = run.wrong.map(w=>`<div class="mi"><div class="label">Часть ${esc(w.q.lvl)}</div><div class="q">${esc(w.q.en)}</div>
+    ${showRu&&w.q.ru?`<div class="e">${esc(w.q.ru)}</div>`:''}<div class="a">✓ ${esc(w.correctText)}</div><div class="e">${esc(w.q.ex)}</div></div>`).join('');
+  show('results');
+}
+$('#retryMist').onclick = ()=>{ const qs = run.wrong.map(w=>w.q); const name=run.name; const key=run.key; startRun({name:'Работа над ошибками · '+name, key, qs}); run.isRetry=true; };
+$('#retryAll').onclick = ()=>{ const base = run.key==='final' ? null : LEVELS.find(l=>l.id===run.key);
+  if(base) startRun({name:base.id+' · '+base.en, key:base.id, qs:base.qs.map(q=>({...q,lvl:base.id}))});
+  else { const all = LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id}))); startRun({name:'Пробный СОР', key:'final', qs:shuffle(all).slice(0,20), noShuffle:true}); } };
+$('#toHome').onclick = ()=>{ renderHome(); show('home'); };
+$('#quitBtn').onclick = ()=>{ renderHome(); show('home'); };
+
+/* ---------- CHEAT SHEET ---------- */
+$('#cheatBody').innerHTML = CHEAT.map(([code,title,pts])=>`<div class="cs"><h3><span class="code">${code}</span>${esc(title)}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+$('#openCheat').onclick = ()=> show('cheat');
+$('#cheatBack').onclick = ()=> show('home');
+
+
+renderHome();
+</script>
