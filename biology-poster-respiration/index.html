@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Арсен: постер Animal Respiration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#F1F6F2;--card:#fff;--ink:#14231B;--muted:#5A6B61;--line:#D5E0D8;--acc:#1E7A4F;--acc-soft:#E2F2E8;--blue:#1E6FD9;--blue-soft:#E3EEFC;--red:#C9372C;--warn:#B85C00;--warn-soft:#FDF0E1;
+ --fd:"Unbounded","Arial Black",system-ui,sans-serif;--fb:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1712;--card:#15221A;--ink:#E3EEE7;--muted:#97AA9E;--line:#26392D;--acc:#4CC78A;--acc-soft:#173326;--blue:#7AA8FF;--blue-soft:#1A2B47;--red:#FF7A6E;--warn:#FFB060;--warn-soft:#3A2814;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb)}
+.wrap{max-width:760px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left)) 70px max(16px,env(safe-area-inset-right))}
+h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:25px;line-height:1.2;margin:6px 0 8px}
+h2{font-size:19px;margin:26px 0 10px}
+h3{font-size:15px;margin:0 0 6px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.lead{color:var(--muted);margin:0 0 12px}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:var(--bg);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;border:2px solid var(--ink);border-radius:999px;padding:6px 12px;background:var(--card)}
+.tabs a.on{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}
+.card.q{border-left:6px solid var(--blue)}
+.qn{display:inline-block;font-weight:800;font-size:12px;color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.en{margin:0 0 4px;font-size:16.5px}
+.ru{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+.hide-ru .ru{display:none}
+.switch{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:var(--muted);margin:4px 0 6px}
+.switch input{width:20px;height:20px;accent-color:var(--acc)}
+.tip{background:var(--warn-soft);border-radius:10px;padding:10px 12px;font-size:14.5px;margin:10px 0}
+.tip b{color:var(--warn)}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.key div{background:var(--acc-soft);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.key b{display:block}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--acc-soft)}
+svg.fig{display:block;width:100%;height:auto;max-width:560px;margin:8px auto;background:var(--card)}
+svg text{font-family:var(--fb);font-size:13px;fill:var(--ink)}
+svg .t-s{font-size:11.5px}
+ol.steps{margin:6px 0 0;padding-left:22px}
+ol.steps li{margin:3px 0}
+.speech p{margin:0 0 10px}
+.speech .en{font-size:17px}
+.timer{display:flex;gap:10px;align-items:center;margin:8px 0}
+.btn{border:2px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:800;padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.big{font-family:var(--fd);font-size:28px;min-width:90px}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:10px 12px;border-radius:10px;cursor:pointer}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.hide-ru .opt small{display:none}
+.opt.ok{border-color:var(--acc);background:var(--acc-soft)}
+.opt.no{border-color:var(--red);opacity:.75}
+.fb{font-size:14.5px;margin-top:6px}
+.score{position:sticky;bottom:10px;margin-top:16px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.done{display:none;background:var(--acc-soft);border:2px solid var(--acc);border-radius:12px;padding:14px;margin-top:12px;font-weight:700}
+.foot{color:var(--muted);font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="eyebrow">Biology 7 · Topic 4 · Scientific poster</div>
+  <h1>Арсен, постер «Animal Respiration»</h1>
+  <p class="lead">Здесь всё для постера: тексты на английском (с переводом), что и как нарисовать, речь на 2 минуты и тренировка вопросов учителя. Тексты простые — перепиши их своими словами и обязательно пойми каждое предложение: учитель будет спрашивать.</p>
+  <label class="switch"><input type="checkbox" id="ruT" checked> Показывать перевод на русский</label>
+
+  <nav class="tabs" id="tabs">
+    <a href="#plan">1. План ватмана</a><a href="#text">2. Тексты</a><a href="#draw">3. Рисунки</a><a href="#speech">4. Речь 2 мин</a><a href="#quiz">5. Вопросы учителя</a>
+  </nav>
+
+  <!-- 1. PLAN -->
+  <section id="plan">
+    <h2>1. Как разместить на ватмане А2</h2>
+    <svg class="fig" viewBox="0 0 420 300" role="img" aria-label="Схема постера">
+      <rect x="2" y="2" width="416" height="296" rx="6" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink)"/>
+      <rect x="14" y="12" width="392" height="34" rx="4" fill="var(--acc-soft)"/><text x="210" y="34" text-anchor="middle" style="font-weight:800;font-size:15px">ANIMAL RESPIRATION</text>
+      <rect x="14" y="54" width="190" height="60" rx="4" fill="var(--blue-soft)"/><text x="24" y="74" style="font-weight:800">INTRODUCTION</text><text x="24" y="92" class="t-s">что такое дыхание, диффузия,</text><text x="24" y="106" class="t-s">4 правила дыхательной поверхности</text>
+      <rect x="216" y="54" width="190" height="60" rx="4" fill="var(--blue-soft)"/><text x="226" y="74" style="font-weight:800">MAIN BODY</text><text x="226" y="92" class="t-s">таблица: кто чем дышит</text><text x="226" y="106" class="t-s">+ рисунок лёгких/жабр/кожи</text>
+      <rect x="14" y="122" width="124" height="104" rx="4" fill="var(--warn-soft)"/><text x="22" y="140" style="font-weight:800" class="t-s">Q1 FISH</text><text x="22" y="158" class="t-s">рисунок рыбы</text><text x="22" y="172" class="t-s">с жабрами</text><text x="22" y="186" class="t-s">+ ответ</text>
+      <rect x="148" y="122" width="124" height="104" rx="4" fill="var(--warn-soft)"/><text x="156" y="140" style="font-weight:800" class="t-s">Q2 INSECTS</text><text x="156" y="158" class="t-s">рисунок насекомого</text><text x="156" y="172" class="t-s">со спиракулами</text><text x="156" y="186" class="t-s">+ ответ</text>
+      <rect x="282" y="122" width="124" height="104" rx="4" fill="var(--warn-soft)"/><text x="290" y="140" style="font-weight:800" class="t-s">Q3 EARTHWORM</text><text x="290" y="158" class="t-s">рисунок червя</text><text x="290" y="172" class="t-s">и его кожи</text><text x="290" y="186" class="t-s">+ ответ</text>
+      <rect x="14" y="234" width="190" height="54" rx="4" fill="var(--acc-soft)"/><text x="24" y="254" style="font-weight:800">DID YOU KNOW?</text><text x="24" y="272" class="t-s">3 интересных факта</text>
+      <rect x="216" y="234" width="190" height="54" rx="4" fill="var(--acc-soft)"/><text x="226" y="254" style="font-weight:800">CONCLUSION</text><text x="226" y="272" class="t-s">итог + что я узнал</text>
+    </svg>
+    <div class="tip"><b>Важно для баллов:</b> все три вопроса должны быть написаны на постере крупно, как заголовки (Q1, Q2, Q3), и под каждым — ответ и твой рисунок. Рисунки — от руки, цветными карандашами. Распечатки можно только как дополнение.</div>
+    <div class="card"><h3>Список, чтобы ничего не забыть</h3>
+      <ol class="steps"><li>Заголовок ANIMAL RESPIRATION и твоё имя, класс.</li><li>Introduction.</li><li>Main body: 4 правила + таблица «кто чем дышит».</li><li>Q1, Q2, Q3 — вопрос, ответ, рисунок.</li><li>Did you know? — интересные факты не из учебника.</li><li>Conclusion — итог и что ты узнал.</li><li>Sources: Biology 7 textbook, p. 106–107; internet (britannica.com, bbc.co.uk/bitesize).</li></ol></div>
+  </section>
+
+  <!-- 2. TEXTS -->
+  <section id="text">
+    <h2>2. Тексты для постера</h2>
+
+    <div class="card"><h3>INTRODUCTION</h3>
+      <p class="en">All animals need oxygen. Their cells use oxygen to release energy from food. This is called respiration. Animals also need to remove carbon dioxide.</p>
+      <p class="ru">Всем животным нужен кислород. Клетки используют его, чтобы получить энергию из пищи. Это называется дыханием. Ещё животным нужно избавляться от углекислого газа.</p>
+      <p class="en">Gases move in and out of the body by <b>diffusion</b> — from a place with a lot of gas to a place with little gas.</p>
+      <p class="ru">Газы входят в тело и выходят из него путём <b>диффузии</b> — из места, где газа много, туда, где его мало.</p>
+    </div>
+
+    <div class="card"><h3>MAIN BODY — a good respiratory surface is…</h3>
+      <div class="key">
+        <div><b>LARGE</b>большая площадь</div><div><b>THIN</b>тонкая стенка</div>
+        <div><b>MOIST</b>влажная</div><div><b>MANY BLOOD VESSELS</b>много сосудов</div>
+      </div>
+      <p class="en">Different animals live in different places, so they have different respiratory organs.</p>
+      <p class="ru">Животные живут в разных условиях, поэтому органы дыхания у них разные.</p>
+      <table>
+        <tr><th>Organ / орган</th><th>Animals / животные</th></tr>
+        <tr><td><b>Body surface</b><br><span class="ru">вся поверхность тела</span></td><td>sponges, jellyfish, flatworms</td></tr>
+        <tr><td><b>Skin</b><br><span class="ru">кожа</span></td><td>earthworm, frog (also lungs)</td></tr>
+        <tr><td><b>Gills</b><br><span class="ru">жабры</span></td><td>fish, crayfish, tadpole, octopus</td></tr>
+        <tr><td><b>Tracheae</b><br><span class="ru">трахеи</span></td><td>insects (butterfly, bee, grasshopper)</td></tr>
+        <tr><td><b>Lungs</b><br><span class="ru">лёгкие</span></td><td>reptiles, birds, mammals (also whales and dolphins!)</td></tr>
+      </table>
+    </div>
+
+    <div class="card q"><span class="qn">Q1</span><h3>How do fish obtain oxygen from water?</h3>
+      <p class="en">A fish opens its mouth and takes in water. The water flows over the <b>gills</b> and goes out under the <b>gill cover</b>.</p>
+      <p class="ru">Рыба открывает рот и набирает воду. Вода проходит через <b>жабры</b> и выходит из-под <b>жаберной крышки</b>.</p>
+      <p class="en">Gills have many thin <b>gill filaments</b> with lots of tiny blood vessels. Oxygen dissolved in the water diffuses into the blood, and carbon dioxide goes out into the water.</p>
+      <p class="ru">В жабрах много тонких <b>жаберных лепестков</b> с крошечными сосудами. Растворённый в воде кислород проходит в кровь, а углекислый газ выходит в воду.</p>
+      <p class="en">Blood in the gills flows in the <b>opposite direction</b> to the water. Because of this, the fish takes most of the oxygen from the water.</p>
+      <p class="ru">Кровь в жабрах течёт <b>навстречу</b> воде. Благодаря этому рыба забирает из воды большую часть кислорода.</p>
+    </div>
+
+    <div class="card q"><span class="qn">Q2</span><h3>How do insects breathe?</h3>
+      <p class="en">Insects have no lungs. Air goes in through small holes on the sides of the body called <b>spiracles</b>.</p>
+      <p class="ru">У насекомых нет лёгких. Воздух входит через маленькие отверстия по бокам тела — <b>дыхальца</b> (spiracles).</p>
+      <p class="en">From the spiracles, air moves through a network of tubes called <b>tracheae</b>. They branch into very thin tubes that bring oxygen directly to every cell. Insect blood does not need to carry oxygen.</p>
+      <p class="ru">От дыхалец воздух идёт по сети трубочек — <b>трахей</b>. Они ветвятся на тончайшие трубочки, которые несут кислород прямо к каждой клетке. Кровь насекомого кислород переносить не должна.</p>
+      <p class="en">Big insects, like grasshoppers and bees, move their abdomen to pump air in and out.</p>
+      <p class="ru">Крупные насекомые, например кузнечики и пчёлы, двигают брюшком, чтобы прокачивать воздух.</p>
+    </div>
+
+    <div class="card q"><span class="qn">Q3</span><h3>How do earthworms obtain oxygen through their skin?</h3>
+      <p class="en">An earthworm has no lungs or gills. It breathes through its <b>skin</b>.</p>
+      <p class="ru">У дождевого червя нет ни лёгких, ни жабр. Он дышит <b>кожей</b>.</p>
+      <p class="en">The skin is thin and always <b>moist</b> because it is covered with <b>mucus</b>. Oxygen from the air dissolves in this moisture and diffuses through the skin into many small blood vessels just under it. Carbon dioxide goes out the same way.</p>
+      <p class="ru">Кожа тонкая и всегда <b>влажная</b>, потому что покрыта <b>слизью</b>. Кислород из воздуха растворяется в этой влаге и через кожу проходит в множество мелких сосудов прямо под ней. Углекислый газ выходит тем же путём.</p>
+      <p class="en">If the skin dries out, the worm cannot breathe. That is why earthworms live in damp soil and hide from the sun.</p>
+      <p class="ru">Если кожа высохнет, червь не сможет дышать. Поэтому черви живут во влажной почве и прячутся от солнца.</p>
+    </div>
+
+    <div class="card"><h3>DID YOU KNOW? (не из учебника)</h3>
+      <p class="en">• About 300 million years ago there was more oxygen in the air, and some dragonflies had wings about 70 cm wide!</p>
+      <p class="ru">• Около 300 миллионов лет назад кислорода в воздухе было больше, и у некоторых стрекоз размах крыльев был около 70 см!</p>
+      <p class="en">• Water has much less oxygen than air. That is why fish need such big gills.</p>
+      <p class="ru">• В воде кислорода намного меньше, чем в воздухе. Поэтому рыбам нужны такие большие жабры.</p>
+      <p class="en">• Whales and dolphins have lungs, not gills. They swim up to breathe air through a blowhole on the top of the head.</p>
+      <p class="ru">• У китов и дельфинов лёгкие, а не жабры. Они всплывают и дышат через дыхало на макушке.</p>
+    </div>
+
+    <div class="card"><h3>CONCLUSION</h3>
+      <p class="en">Fish use gills, insects use tracheae and earthworms use their skin. These organs look different, but they all work by diffusion and they are all large, thin, moist and close to the blood or cells.</p>
+      <p class="ru">Рыбы дышат жабрами, насекомые — трахеями, черви — кожей. Органы разные, но все работают через диффузию и все большие, тонкие, влажные и близко к крови или клеткам.</p>
+      <p class="en">I learned that every animal's respiratory organ fits the place where it lives.</p>
+      <p class="ru">Я узнал, что орган дыхания каждого животного подходит к тому месту, где оно живёт.</p>
+    </div>
+  </section>
+
+  <!-- 3. DRAWINGS -->
+  <section id="draw">
+    <h2>3. Что нарисовать от руки</h2>
+    <p class="lead">Это образцы-схемы. Перерисуй крупно, раскрась и подпиши по-английски. Синие стрелки — вода или кислород, красные — кровь или углекислый газ.</p>
+
+    <div class="card"><h3>Рисунок 1 — Fish and gills (Q1)</h3>
+      <svg class="fig" viewBox="0 0 420 220" role="img" aria-label="Рыба с жабрами">
+        <defs><marker id="ab" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--blue)"/></marker></defs>
+        <g transform="translate(50,0)">
+        <path d="M30 105 Q120 30 250 70 Q300 85 320 105 Q300 125 250 140 Q120 180 30 105 Z" fill="var(--blue-soft)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M320 105 L360 75 L352 105 L360 135 Z" fill="var(--blue-soft)" stroke="var(--ink)" stroke-width="2"/>
+        <circle cx="62" cy="96" r="5" fill="var(--ink)"/>
+        <path d="M100 68 Q120 105 100 142" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+        <path d="M78 75 q8 30 0 60 M86 73 q8 32 0 64 M94 72 q8 33 0 66" fill="none" stroke="var(--red)" stroke-width="2"/>
+        <path d="M40 112 Q70 112 88 108" stroke="var(--blue)" stroke-width="3" fill="none" marker-end="url(#ab)"/>
+        <path d="M104 140 Q120 168 150 174" stroke="var(--blue)" stroke-width="3" fill="none" marker-end="url(#ab)"/>
+        </g>
+        <path d="M4 112 L76 110" stroke="var(--blue)" stroke-width="3" marker-end="url(#ab)"/>
+        <text x="2" y="98" class="t-s">water in</text><text x="2" y="132" class="t-s">(mouth)</text>
+        <text x="118" y="40" class="t-s">gills</text><path d="M130 44 L138 76" stroke="var(--ink)"/>
+        <text x="168" y="40" class="t-s">gill cover</text><path d="M180 44 L160 74" stroke="var(--ink)"/>
+        <text x="130" y="200" class="t-s">water out</text>
+        <rect x="200" y="160" width="0" height="0"/>
+        <g transform="translate(218,0)"><rect x="6" y="160" width="190" height="56" rx="8" fill="var(--card)" stroke="var(--line)"/>
+        <text x="14" y="176" class="t-s" style="font-weight:800">gill filament (zoom):</text>
+        <path d="M14 190 L110 190" stroke="var(--blue)" stroke-width="3" marker-end="url(#ab)"/><text x="116" y="194" class="t-s">water →</text>
+        <path d="M110 206 L14 206" stroke="var(--red)" stroke-width="3"/><path d="M14 206 l8 -4 v8 z" fill="var(--red)"/><text x="116" y="210" class="t-s">← blood</text></g>
+      </svg>
+      <ol class="steps"><li>Нарисуй рыбу сбоку, крупно.</li><li>За головой — дугу жаберной крышки (gill cover), под ней 3–4 красных жаберных дуги (gills).</li><li>Синие стрелки: вода входит в рот → проходит через жабры → выходит из-под крышки.</li><li>Рядом в кружке «zoom»: лепесток жабры, синяя стрелка воды в одну сторону, красная стрелка крови — в другую (opposite directions).</li></ol></div>
+
+    <div class="card"><h3>Рисунок 2 — Insect: spiracles and tracheae (Q2)</h3>
+      <svg class="fig" viewBox="0 0 420 200" role="img" aria-label="Насекомое с дыхальцами и трахеями">
+        <ellipse cx="70" cy="100" rx="32" ry="28" fill="var(--warn-soft)" stroke="var(--ink)" stroke-width="2"/>
+        <ellipse cx="140" cy="100" rx="42" ry="34" fill="var(--warn-soft)" stroke="var(--ink)" stroke-width="2"/>
+        <ellipse cx="265" cy="100" rx="88" ry="40" fill="var(--warn-soft)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M195 70 v60 M225 63 v74 M255 60 v80 M285 60 v80 M315 64 v72" stroke="var(--ink)" stroke-width="1" opacity=".35"/>
+        <g fill="var(--ink)"><circle cx="128" cy="122" r="4"/><circle cx="210" cy="125" r="4"/><circle cx="240" cy="128" r="4"/><circle cx="270" cy="128" r="4"/><circle cx="300" cy="126" r="4"/></g>
+        <path d="M110 92 H330 M128 122 L128 92 M210 125 V92 M240 128 V92 M270 128 V92 M300 126 V92 M150 92 l-10 -18 M150 92 l12 -16 M210 92 l-8 -16 M240 92 l10 -18 M270 92 l-10 -18 M300 92 l10 -16 M90 92 l-14 -10 M90 92 l-14 12" stroke="var(--blue)" stroke-width="2.4" fill="none"/>
+        <text x="150" y="170" class="t-s">spiracles (holes)</text><path d="M200 160 L210 132" stroke="var(--ink)"/>
+        <text x="300" y="40" class="t-s">tracheae (air tubes)</text><path d="M320 46 L305 88" stroke="var(--ink)"/>
+        <text x="48" y="150" class="t-s">head</text><text x="120" y="150" class="t-s">thorax</text><text x="250" y="160" class="t-s">abdomen</text>
+      </svg>
+      <ol class="steps"><li>Нарисуй насекомое из трёх частей: head, thorax, abdomen (можно кузнечика).</li><li>По бокам — ряд чёрных точек: spiracles.</li><li>Внутри синими линиями — трубки tracheae: от каждой точки к главной трубке и тонкие веточки к клеткам.</li><li>Подпиши: air in → spiracles → tracheae → cells.</li></ol></div>
+
+    <div class="card"><h3>Рисунок 3 — Earthworm skin (Q3)</h3>
+      <svg class="fig" viewBox="0 0 420 210" role="img" aria-label="Дождевой червь и его кожа">
+        <path d="M20 60 Q110 20 200 55 T390 50" fill="none" stroke="#C97A6A" stroke-width="22" stroke-linecap="round"/>
+        <path d="M60 41 v28 M90 34 v28 M120 33 v28 M150 37 v28 M180 46 v28 M230 58 v26 M260 56 v26 M290 48 v26 M320 42 v26 M350 42 v26" stroke="#8B4B3E" stroke-width="1.5"/>
+        <rect x="40" y="105" width="340" height="18" fill="var(--blue-soft)"/><text x="46" y="118" class="t-s">moist layer (mucus)</text>
+        <rect x="40" y="123" width="340" height="22" fill="#E8B4A6"/><text x="46" y="138" class="t-s" style="fill:#3a1d16">thin skin</text>
+        <rect x="40" y="145" width="340" height="16" fill="#F6D2CC"/>
+        <path d="M40 153 H380" stroke="var(--red)" stroke-width="5"/><text x="46" y="178" class="t-s">blood vessels (capillaries)</text>
+        <defs><marker id="ab2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--blue)"/></marker><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--red)"/></marker></defs>
+        <path d="M230 85 V146" stroke="var(--blue)" stroke-width="3" marker-end="url(#ab2)"/><text x="238" y="96" class="t-s">O₂ in</text>
+        <path d="M310 146 V85" stroke="var(--red)" stroke-width="3" marker-end="url(#ar2)"/><text x="318" y="96" class="t-s">CO₂ out</text>
+        <text x="40" y="200" class="t-s">zoom: a small piece of the skin</text>
+      </svg>
+      <ol class="steps"><li>Нарисуй червя с кольцами (segments).</li><li>Рядом — «кусочек кожи» тремя слоями: сверху голубой влажный слой (mucus), потом тонкая кожа, внизу красный сосуд.</li><li>Синяя стрелка вниз: O₂ in. Красная стрелка вверх: CO₂ out.</li></ol></div>
+
+    <div class="tip"><b>Ещё один рисунок для Main body:</b> перерисуй из учебника (с. 107, рис. 7.3.2) органы дыхания рыбы, лягушки, рептилии, птицы и млекопитающего в один ряд — это покажет, как лёгкие становятся сложнее.</div>
+  </section>
+
+  <!-- 4. SPEECH -->
+  <section id="speech">
+    <h2>4. Речь на 2 минуты</h2>
+    <p class="lead">Около 230 слов — как раз 2 минуты спокойным темпом. Не читай с листа: выучи по абзацам и показывай рукой на рисунки.</p>
+    <div class="card"><div class="timer"><button class="btn pri" id="tgo" type="button">Старт</button><span class="big" id="tv">2:00</span><button class="btn" id="trs" type="button">Сброс</button></div>
+      <div class="speech">
+        <p class="en">Hello! My poster is about animal respiration. All animals need oxygen to release energy from food, and they must remove carbon dioxide. Gases move by diffusion. A good respiratory surface is large, thin, moist and has many blood vessels.</p>
+        <p class="ru">Здравствуйте! Мой постер о дыхании животных. Всем животным нужен кислород, чтобы получать энергию из пищи, и нужно удалять углекислый газ. Газы движутся диффузией. Хорошая дыхательная поверхность большая, тонкая, влажная и с множеством сосудов.</p>
+        <p class="en"><i>(point to the fish)</i> My first question: how do fish get oxygen from water? A fish takes water in through its mouth. The water flows over the gills and goes out under the gill cover. Gills have many thin filaments full of blood vessels, so oxygen passes from the water into the blood. Blood flows the opposite way to the water, so the fish can take most of the oxygen.</p>
+        <p class="ru">(покажи на рыбу) Первый вопрос: как рыбы получают кислород из воды? Рыба набирает воду ртом, вода проходит через жабры и выходит из-под жаберной крышки. В жабрах много тонких лепестков с сосудами, и кислород переходит из воды в кровь. Кровь течёт навстречу воде, поэтому рыба забирает большую часть кислорода.</p>
+        <p class="en"><i>(point to the insect)</i> My second question: how do insects breathe? Insects have no lungs. Air enters through small holes called spiracles on the sides of the body. Then it travels through tubes called tracheae, which bring oxygen straight to the cells.</p>
+        <p class="ru">(покажи на насекомое) Второй вопрос: как дышат насекомые? Лёгких у них нет. Воздух входит через маленькие отверстия по бокам — дыхальца, и по трубкам-трахеям идёт прямо к клеткам.</p>
+        <p class="en"><i>(point to the worm)</i> My third question: how do earthworms breathe? An earthworm breathes through its skin. The skin is thin and moist because of mucus, and many blood vessels lie just under it. Oxygen dissolves in the moisture and diffuses into the blood. If the skin dries, the worm cannot breathe.</p>
+        <p class="ru">(покажи на червя) Третий вопрос: как дышат дождевые черви? Червь дышит кожей. Кожа тонкая и влажная из-за слизи, прямо под ней много сосудов. Кислород растворяется во влаге и проходит в кровь. Если кожа высохнет, червь не сможет дышать.</p>
+        <p class="en">My interesting fact: about 300 million years ago there was more oxygen in the air, and some dragonflies had wings about 70 centimetres wide!</p>
+        <p class="ru">Интересный факт: около 300 миллионов лет назад кислорода было больше, и у некоторых стрекоз размах крыльев был около 70 сантиметров!</p>
+        <p class="en">In conclusion, animals have different respiratory organs, but all of them work by diffusion. Thank you for listening!</p>
+        <p class="ru">В заключение: органы дыхания у животных разные, но все работают через диффузию. Спасибо за внимание!</p>
+      </div></div>
+  </section>
+
+  <!-- 5. QUIZ -->
+  <section id="quiz">
+    <h2>5. Вопросы учителя — тренировка</h2>
+    <p class="lead">После речи учитель задаст 3 вопроса (это 3 балла из 10!). Здесь самые вероятные. Пройди так, чтобы все были зелёными с первого раза. Скажи ответ вслух по-английски.</p>
+    <div id="qs"></div>
+    <div class="done" id="done">Все вопросы отвечены верно! Теперь попроси кого-нибудь задать тебе их вслух вразнобой — и отвечай по-английски без подсказок.</div>
+    <div class="score"><span id="sc">0 из 0</span><button class="btn" id="qre" type="button" style="background:var(--bg);color:var(--ink);padding:6px 12px">Заново</button></div>
+  </section>
+
+  <p class="foot">Источник: Biology 7, тема 7.3 «Animal respiration», с. 106–107, и дополнительные материалы. Арсен, рисунки и текст на постере — твоими руками и словами.</p>
+</div>
+<script>
+const Q=[
+ ["What is diffusion?","Что такое диффузия?",[["movement of gas from high to low concentration","движение газа оттуда, где его много, туда, где мало"],["movement of gas from low to high concentration","от малой к большой концентрации"],["pumping of blood by the heart","перекачка крови сердцем"]],0,"Gases move from where there is a lot of them to where there is little."],
+ ["Name four features of a good respiratory surface.","Назови 4 свойства хорошей дыхательной поверхности.",[["large, thin, moist, many blood vessels","большая, тонкая, влажная, много сосудов"],["small, thick, dry, no blood","маленькая, толстая, сухая, без крови"],["hard, hairy, cold, dark","твёрдая, волосатая, холодная, тёмная"]],0,"Large · thin · moist · many blood vessels."],
+ ["Why must a respiratory surface be moist?","Почему дыхательная поверхность должна быть влажной?",[["oxygen must dissolve in water to pass through","кислород должен раствориться в воде, чтобы пройти"],["to keep the animal cool","чтобы охлаждать животное"],["to make the skin shiny","чтобы кожа блестела"]],0,"Gases dissolve in the moisture first, then diffuse through the cells."],
+ ["How does water move through a fish?","Как вода проходит через рыбу?",[["in through the mouth, over the gills, out under the gill cover","в рот → через жабры → из-под жаберной крышки"],["in through the nose and out of the mouth","в нос → изо рта"],["in through the skin","через кожу"]],0,"Mouth → gills → gill cover (operculum)."],
+ ["Why do gills have many thin filaments?","Зачем в жабрах много тонких лепестков?",[["to make a large surface area for gas exchange","чтобы была большая площадь для газообмена"],["to help the fish swim faster","чтобы быстрее плавать"],["to catch food","чтобы ловить пищу"]],0,"More filaments = bigger surface = more oxygen."],
+ ["Why does blood in the gills flow opposite to the water?","Зачем кровь в жабрах течёт навстречу воде?",[["so the fish can take most of the oxygen from the water","чтобы рыба забрала почти весь кислород из воды"],["to warm the water","чтобы греть воду"],["it does not matter","это не важно"]],0,"Opposite flow (countercurrent) keeps oxygen diffusing all along the gill."],
+ ["Why can't a fish breathe on land?","Почему рыба не может дышать на суше?",[["the gill filaments stick together and dry out","лепестки жабр слипаются и высыхают"],["there is no oxygen in air","в воздухе нет кислорода"],["fish have lungs","у рыб есть лёгкие"]],0,"Air has more oxygen, but the gills collapse and dry, so the surface becomes tiny."],
+ ["Why can't humans breathe under water?","Почему человек не может дышать под водой?",[["our lungs cannot take oxygen from water; we have no gills","лёгкие не могут брать кислород из воды, жабр у нас нет"],["there is no oxygen in water","в воде нет кислорода"],["water is too cold","вода слишком холодная"]],0,"Water has dissolved oxygen, but only gills can take it."],
+ ["What are spiracles?","Что такое дыхальца (spiracles)?",[["small holes on the sides of an insect's body","маленькие отверстия по бокам тела насекомого"],["the gills of a fish","жабры рыбы"],["the lungs of a bird","лёгкие птицы"]],0,"Air enters an insect through spiracles."],
+ ["What are tracheae in insects?","Что такое трахеи у насекомых?",[["air tubes that bring oxygen directly to cells","трубки, которые несут кислород прямо к клеткам"],["blood vessels","кровеносные сосуды"],["muscles for flying","мышцы для полёта"]],0,"Tracheae branch into tiny tubes next to every cell."],
+ ["Does insect blood carry oxygen?","Переносит ли кровь насекомых кислород?",[["mostly no — tracheae bring oxygen straight to cells","в основном нет — трахеи несут кислород прямо к клеткам"],["yes, like human blood","да, как у человека"],["insects have no blood","у насекомых нет крови"]],0,"That's why insect blood is not red."],
+ ["Why are insects small today?","Почему насекомые сегодня маленькие?",[["air in tubes moves by diffusion, which works only over short distances","воздух в трубках идёт диффузией, а она работает на коротких расстояниях"],["they eat little food","они мало едят"],["they have no bones","у них нет костей"]],0,"Long ago there was more oxygen, so giant dragonflies (≈70 cm) could live."],
+ ["How does an earthworm breathe?","Как дышит дождевой червь?",[["through its moist skin","через влажную кожу"],["with lungs","лёгкими"],["with gills","жабрами"]],0,"Oxygen diffuses through the skin into blood vessels."],
+ ["What keeps an earthworm's skin moist?","Что делает кожу червя влажной?",[["mucus","слизь"],["hair","волоски"],["scales","чешуя"]],0,"Mucus — слизь."],
+ ["What happens if an earthworm's skin dries out?","Что будет, если кожа червя высохнет?",[["it cannot breathe and dies","он не сможет дышать и погибнет"],["it breathes faster","он задышит быстрее"],["nothing","ничего"]],0,"That's why worms live in damp soil and avoid sunlight."],
+ ["How does a frog breathe?","Как дышит лягушка?",[["with lungs and through its skin","лёгкими и кожей"],["only with gills","только жабрами"],["with tracheae","трахеями"]],0,"Adult frogs: lungs + skin. Tadpoles: gills."],
+ ["Whales live in water. What do they breathe with?","Киты живут в воде. Чем они дышат?",[["lungs — they swim up for air","лёгкими — всплывают за воздухом"],["gills","жабрами"],["skin","кожей"]],0,"Whales and dolphins are mammals."],
+ ["Which animals have no special respiratory organs?","У каких животных нет особых органов дыхания?",[["sponges, jellyfish, flatworms","губки, медузы, плоские черви"],["fish","рыбы"],["birds","птицы"]],0,"They are small or thin, so gases diffuse through the whole body surface."],
+ ["Which gas do animals breathe out?","Какой газ выделяют животные?",[["carbon dioxide","углекислый газ"],["oxygen","кислород"],["nitrogen only","только азот"]],0,"O₂ in, CO₂ out."]
+];
+const KEY="arsenBioPoster";
+const S={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let st=S.get(KEY,{});
+function shuf(a,seed){a=a.map((x,i)=>[x,i]);let h=seed*9301+49297;for(let i=a.length-1;i>0;i--){h=(h*9301+49297)%233280;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function render(){const host=document.getElementById("qs");host.innerHTML="";
+ Q.forEach((q,k)=>{const c=document.createElement("div");c.className="card";const s=st[k]||{};
+  c.innerHTML=`<span class="qn">${k+1}</span><p class="en"><b>${esc(q[0])}</b></p><p class="ru">${esc(q[1])}</p>`;
+  const o=document.createElement("div");o.className="opts";const fb=document.createElement("div");fb.className="fb";
+  shuf(q[2],k+3).forEach(([op,i])=>{const b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML=`${esc(op[0])}<small>${esc(op[1])}</small>`;
+   if(s.ok&&i===q[3])b.classList.add("ok");
+   b.onclick=()=>{const t=st[k]||{};if(t.ok)return;if(i===q[3]){t.ok=1;b.classList.add("ok");fb.innerHTML=`<b style="color:var(--acc)">Right!</b> ${esc(q[4])}`}else{t.miss=1;b.classList.add("no");fb.innerHTML=`<b style="color:var(--red)">Not quite.</b> Подумай ещё.`}st[k]=t;S.set(KEY,st);score()};o.appendChild(b)});
+  if(s.ok)fb.innerHTML=`<b style="color:var(--acc)">Right!</b> ${esc(q[4])}`;
+  c.appendChild(o);c.appendChild(fb);host.appendChild(c)});score()}
+function score(){const n=Q.filter((q,k)=>st[k]&&st[k].ok).length,first=Q.filter((q,k)=>st[k]&&st[k].ok&&!st[k].miss).length;
+ document.getElementById("sc").textContent=`Верно: ${n} из ${Q.length} · с первого раза: ${first}`;
+ document.getElementById("done").style.display=first===Q.length?"block":"none"}
+document.getElementById("qre").onclick=()=>{st={};S.set(KEY,st);render()};
+render();
+const ruT=document.getElementById("ruT"),app=document.getElementById("app");
+ruT.checked=S.get(KEY+"_ru",true);app.classList.toggle("hide-ru",!ruT.checked);
+ruT.onchange=()=>{app.classList.toggle("hide-ru",!ruT.checked);S.set(KEY+"_ru",ruT.checked)};
+let left=120,tid=null;const tv=document.getElementById("tv"),tgo=document.getElementById("tgo");
+const show=()=>{tv.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;tv.style.color=left<=15?"var(--red)":""};
+tgo.onclick=()=>{if(tid){clearInterval(tid);tid=null;tgo.textContent="Старт";return}tgo.textContent="Пауза";tid=setInterval(()=>{if(left>0){left--;show()}else{clearInterval(tid);tid=null;tgo.textContent="Старт"}},1000)};
+document.getElementById("trs").onclick=()=>{clearInterval(tid);tid=null;left=120;tgo.textContent="Старт";show()};
+const tabs=[...document.querySelectorAll(".tabs a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tabs.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}})},{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
