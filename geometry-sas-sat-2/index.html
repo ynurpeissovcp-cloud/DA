@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<title>Арсен: геометрия, СОР и СОЧ — треугольники</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column "lab notebook" on faint graph paper; periodic-table tiles carry levels and scores. */
+:root{
+  --bg:#F2F5F7; --grid:rgba(30,91,216,.06); --card:#FFFFFF; --ink:#0F1E2A; --muted:#566876; --line:#D6DEE5;
+  --accent:#1E5BD8; --accent-soft:#E4ECFC; --flame:#D9660A; --flame-soft:#FCEBDD;
+  --good:#12805A; --good-soft:#E1F3EA; --bad:#C2303B; --bad-soft:#FBE5E7;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:780px; margin:0 auto; padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:26px}
+.tile{width:118px; height:132px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card);
+  display:grid; grid-template-rows:auto 1fr auto; padding:8px 10px; flex:none; box-shadow:6px 6px 0 var(--accent)}
+.tile .num{font-family:var(--f-mono); font-weight:700; font-size:15px}
+.tile .sym{font-family:var(--f-display); font-weight:800; font-size:50px; line-height:1; align-self:center}
+.tile .nm{font-size:12px; font-weight:700}
+.tile .ms{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.hero-text{flex:1; min-width:240px}
+.hero h1{font-size:clamp(26px,5vw,38px); line-height:1.1; margin-block:6px 10px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+.btn{border:2px solid var(--ink); background:var(--card); padding:10px 16px; border-radius:8px; font-weight:700;
+  display:inline-flex; gap:8px; align-items:center; transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.switch{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--muted);
+  border:1.5px dashed var(--line); padding:8px 12px; border-radius:8px; background:var(--card)}
+.switch input{accent-color:var(--accent); width:18px; height:18px}
+
+/* Levels grid */
+.levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.lvl{text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px 12px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; transition:border-color .12s, transform .12s}
+.lvl:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lvl .code{grid-row:span 3; width:52px; height:58px; border:2px solid var(--ink); border-radius:5px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:700; font-size:17px; background:var(--accent-soft)}
+.lvl .t{font-weight:800; line-height:1.25}
+.lvl .r{font-size:13px; color:var(--muted); line-height:1.3}
+.lvl .meta{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; display:flex; gap:10px; flex-wrap:wrap}
+.best{color:var(--good); font-weight:700}
+.boss{grid-column:1/-1; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+  border:none; border-radius:12px; padding:18px 20px; text-align:left}
+.boss .code{width:60px; height:66px; border:2px solid var(--bg); border-radius:6px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:800; font-size:18px; background:var(--flame); color:#fff; flex:none}
+.boss .t{font-family:var(--f-display); font-size:20px}
+.boss .r{opacity:.8; font-size:14px}
+.boss .grow{flex:1; min-width:200px}
+.boss:hover{transform:translateY(-2px)}
+.section-h{display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; gap:12px; flex-wrap:wrap}
+.section-h h2{font-size:18px}
+
+/* Quiz */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.qtop .grow{flex:1; min-width:140px}
+.bar{height:10px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.stats{display:flex; gap:8px; font-family:var(--f-mono); font-size:13px}
+.pill{padding:4px 10px; border-radius:99px; background:var(--card); border:1.5px solid var(--line); white-space:nowrap}
+.pill.streak{background:var(--flame-soft); border-color:var(--flame); color:var(--flame); font-weight:700}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:22px; box-shadow:6px 6px 0 var(--line)}
+.qtag{display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.qen{font-size:clamp(19px,3.2vw,23px); font-weight:800; line-height:1.3; margin:0}
+.qru{margin:8px 0 0; color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; background:var(--bg); border:2px solid var(--line);
+  border-radius:10px; padding:12px 14px; transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono); font-weight:700; width:26px; height:26px; border-radius:6px; border:1.5px solid currentColor;
+  display:grid; place-items:center; flex:none; font-size:13px; opacity:.7}
+.opt .ot{min-width:0}
+.opt .ot small{display:block; color:var(--muted); font-size:13px}
+.opt.correct{border-color:var(--good); background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+
+.sort{display:grid; gap:8px; margin-top:18px}
+.srow{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px;
+  border:2px solid var(--line); border-radius:10px; background:var(--bg)}
+.srow .it{font-weight:700; min-width:0; flex:1 1 160px}
+.srow .it small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+.seg{display:inline-flex; border:1.5px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{border:none; background:var(--card); padding:7px 11px; font-size:13px; font-weight:700; border-right:1.5px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent); color:#fff}
+.srow.ok{border-color:var(--good); background:var(--good-soft)}
+.srow.no{border-color:var(--bad); background:var(--bad-soft)}
+.srow .fix{font-size:13px; font-weight:700; color:var(--good); width:100%}
+
+.fb{margin-top:18px; border-radius:10px; padding:14px 16px; border:2px solid; display:grid; gap:6px}
+.fb.good{border-color:var(--good); background:var(--good-soft)}
+.fb.bad{border-color:var(--bad); background:var(--bad-soft)}
+.fb .v{font-weight:800}
+.fb p{margin:0}
+.term{font-family:var(--f-mono); font-size:13px; display:inline-block; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--line); justify-self:start}
+.qactions{display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center}
+.hint{font-size:13px; color:var(--muted)}
+
+/* Results */
+.res-head{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.mark{width:120px; height:134px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card); display:grid;
+  grid-template-rows:auto 1fr auto; padding:8px 10px; box-shadow:6px 6px 0 var(--flame); flex:none}
+.mark .sym{font-family:var(--f-display); font-weight:800; font-size:56px; line-height:1; align-self:center}
+.res-head h2{font-size:clamp(22px,4vw,30px)}
+.res-nums{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.mist{display:grid; gap:12px; margin-top:12px}
+.mi{background:var(--card); border:1.5px solid var(--line); border-left:5px solid var(--bad); border-radius:8px; padding:12px 14px}
+.mi .q{font-weight:800}
+.mi .a{color:var(--good); font-weight:700; margin-top:4px}
+.mi .e{color:var(--muted); font-size:14px; margin-top:4px}
+
+/* Cheat sheet */
+.cheat{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}.tbl{overflow-x:auto}
+.cs{background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:16px 18px}
+.cs h3{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.cs h3 .code{font-family:var(--f-mono); font-size:12px; border:1.5px solid var(--ink); border-radius:4px; padding:2px 6px; background:var(--accent-soft)}
+.cs ul{margin:0; padding-left:20px; display:grid; gap:4px; grid-template-columns:minmax(0,1fr)}
+.cs li{max-width:68ch}
+.cs b{font-weight:800}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse; font-size:14px; min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:left}
+.tbl th{font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+
+@media (max-width:520px){ .card{padding:16px} .tile{width:96px; height:110px} .tile .sym{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.path{border:2.5px solid var(--ink);border-radius:10px;padding:16px;background:var(--card);margin-top:24px}
+.path h2{font-size:18px;margin:0 0 4px}
+.path .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.path ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.path li .ck{flex:0 0 24px;height:24px;border-radius:6px;border:2px solid var(--line,#ccc);display:grid;place-items:center;font-weight:800;font-size:14px}
+.path li.ok .ck{background:var(--good);border-color:var(--good);color:#fff}
+.path li small{display:block;color:var(--muted);font-size:12.5px}
+.path .pbar{height:10px;border-radius:6px;background:var(--line,#ddd);overflow:hidden;margin:10px 0 2px}
+.path .pbar i{display:block;height:100%;background:var(--good)}
+.path.win{border-color:var(--good);background:var(--good-soft)}
+.path .win-t{font-family:var(--f-display);font-size:22px;color:var(--good);margin:4px 0}
+.boss.locked{opacity:.55;cursor:not-allowed}
+.boss.locked:hover{transform:none}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="tile" aria-hidden="true">
+      <span class="num">2</span><span class="sym" style="font-size:44px">△</span>
+      <span><span class="nm">Arsen</span></span>
+    </div>
+    <div class="hero-text">
+      <div class="label">Geometry 7 · Chapter 2 · SAS & SAT</div>
+      <h1>Арсен, треугольники: к СОР и СОЧ</h1>
+      <p>Все задачи из листа подготовки: виды треугольников, медиана, биссектриса, высота, средняя линия, признаки SSS/SAS/ASA/AAS, равнобедренный треугольник и задачи «задание 6» к СОЧ. Вопросы на английском, под ними перевод. Пройди 5 частей на 100%, потом три пробных теста.</p><label class="switch" for="ruToggle"><input type="checkbox" id="ruToggle" checked> Показывать перевод на русский</label>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openCheat" type="button">Шпаргалка</button>
+    
+  </div>
+
+  <div id="path"></div>
+  <div class="section-h"><h2>Части повторения</h2><span class="label" id="totalQ"></span></div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <button class="btn" id="quitBtn" type="button" aria-label="Выйти к темам">← Назад</button>
+    <div class="grow">
+      <div class="label" id="qLevelName" style="margin-bottom:6px"></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="stats"><span class="pill" id="qCount">1/10</span><span class="pill streak" id="qStreak" hidden></span></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-head">
+    <div class="mark" aria-hidden="true"><span class="label" id="rMarkLbl">оценка</span><span class="sym" id="rMark">5</span><span class="label" id="rPct">100%</span></div>
+    <div style="flex:1; min-width:220px">
+      <div class="label" id="rLevel"></div>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+      <div class="res-nums" id="rNums"></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:22px">
+    <button class="btn primary" id="retryMist" type="button">Повторить ошибки</button>
+    <button class="btn" id="retryAll" type="button">Пройти заново</button>
+    <button class="btn" id="toHome" type="button">В начало</button>
+  </div>
+  <div id="mistWrap">
+    <div class="section-h"><h2>Работа над ошибками</h2></div>
+    <div class="mist" id="mistList"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" hidden>
+  <div class="qtop"><button class="btn" id="cheatBack" type="button">← Назад</button><div class="grow"><div class="label">Шпаргалка · глава 4</div></div></div>
+  <div class="cheat" id="cheatBody"></div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const K=(en,ru,o,a,ex)=>({en,ru,o:o.map(x=>Array.isArray(x)?x:[x,x]),a,ex});
+const LEVELS = [
+ {id:'1', en:'2.1 Triangles and their types', ru:'Виды треугольников, периметр', qs:[
+  K('A triangle has sides 6, 6, 9 cm. What type is it by sides?','Стороны 6, 6, 9 см. Какой это треугольник по сторонам?',[['isosceles','равнобедренный'],['scalene','разносторонний'],['equilateral','равносторонний']],0,'Две стороны равны (6 и 6) — isosceles / равнобедренный.'),
+  K('Sides 5, 6, 8 cm. Type by sides?','Стороны 5, 6, 8 см. Вид по сторонам?',[['scalene','разносторонний'],['isosceles','равнобедренный'],['equilateral','равносторонний']],0,'Все стороны разные — scalene / разносторонний.'),
+  K('Angles 40°, 50°, 90°. Type by angles?','Углы 40°, 50°, 90°. Вид по углам?',[['right','прямоугольный'],['acute','остроугольный'],['obtuse','тупоугольный']],0,'Есть угол 90° — right / прямоугольный.'),
+  K('Angles 25°, 35°, 120°. Type by angles?','Углы 25°, 35°, 120°. Вид по углам?',[['obtuse','тупоугольный'],['acute','остроугольный'],['right','прямоугольный']],0,'Есть угол больше 90° — obtuse / тупоугольный.'),
+  K('Angles 80°, 70°, 30°. Type by angles?','Углы 80°, 70°, 30°. Вид по углам?',[['acute','остроугольный'],['right','прямоугольный'],['obtuse','тупоугольный']],0,'Самый большой угол 80° < 90° — acute / остроугольный.'),
+  K('∠ABC = 90°. Which side is the hypotenuse?','∠ABC = 90°. Какая сторона — гипотенуза?',['AC','AB','BC'],0,'Гипотенуза лежит напротив прямого угла B — это AC. Катеты: AB и BC.'),
+  K('What is the sum of the interior angles of a triangle?','Чему равна сумма углов треугольника?',['180°','90°','360°'],0,'Всегда 180°.'),
+  K('Two angles are 47° and 68°. Find the third angle.','Два угла 47° и 68°. Найди третий.',['65°','75°','115°'],0,'180° − 47° − 68° = 65°.'),
+  K('Can a triangle have sides 4, 7, 11 cm?','Может ли треугольник иметь стороны 4, 7, 11 см?',[['no, because 4 + 7 = 11 is not more than 11','нет: 4 + 7 = 11, это не больше 11'],['yes','да'],['yes, because 11 is the largest','да, 11 — самая большая']],0,'Самая большая сторона должна быть МЕНЬШЕ суммы двух других. 11 < 11 — неверно.'),
+  K('Can a triangle have sides 4, 7, 10 cm?','А со сторонами 4, 7, 10 см?',[['yes, 10 < 4 + 7','да: 10 < 4 + 7'],['no','нет']],0,'10 < 11 — треугольник существует.'),
+  K('Sides are x + 2, 2x − 1, 2x + 3 and P = 34 cm. Find x.','Стороны x + 2, 2x − 1, 2x + 3, периметр 34 см. Найди x.',['6','5','34'],0,'Сложим: 5x + 4 = 34 → 5x = 30 → x = 6. Стороны 8, 11, 15 — разносторонний.'),
+  K('Isosceles right triangle: the legs add up to 22 cm. Can the perimeter be 53 cm?','Равнобедренный прямоугольный, сумма катетов 22 см. Может ли периметр быть 53 см?',[['no — the third side would be 31 > 11 + 11','нет: третья сторона 31 > 11 + 11'],['yes','да']],0,'53 − 22 = 31. Но 31 больше 11 + 11 = 22 — так не бывает.'),
+  K('Sides 3x, x + 10, 6x − 15. For which x are all sides equal?','Стороны 3x, x + 10, 6x − 15. При каком x все стороны равны?',['5','10','3'],0,'3x = x + 10 → 2x = 10 → x = 5. Все стороны по 15.')]},
+ {id:'2', en:'2.2 Median, bisector, altitude, midline', ru:'Медиана, биссектриса, высота, средняя линия', qs:[
+  K('A median is a segment from a vertex to…','Медиана — это отрезок из вершины к…',[['the midpoint of the opposite side','середине противоположной стороны'],['the opposite side at 90°','противоположной стороне под 90°'],['any point','любой точке']],0,'Медиана делит противоположную сторону пополам.'),
+  K('An angle bisector…','Биссектриса…',[['divides the angle into two equal angles','делит угол пополам'],['divides the side in half','делит сторону пополам'],['is always 90° to the side','всегда под 90° к стороне']],0,'Биссектриса делит угол пополам.'),
+  K('An altitude is…','Высота — это…',[['a perpendicular from a vertex to the opposite side (line)','перпендикуляр из вершины к противоположной стороне (прямой)'],['a segment to the midpoint','отрезок к середине'],['the longest side','самая длинная сторона']],0,'Высота образует прямой угол 90°.'),
+  K('AM is a median, BC = 18 cm. Find BM.','AM — медиана, BC = 18 см. Найди BM.',['9 cm','18 cm','6 cm'],0,'Медиана делит BC пополам: 18 : 2 = 9.'),
+  K('AN bisects ∠BAC = 74°. Find ∠BAN.','AN — биссектриса ∠BAC = 74°. Найди ∠BAN.',['37°','74°','148°'],0,'74 : 2 = 37°.'),
+  K('AM is a median, BM = 2x + 3, MC = 5x − 9. Find BC.','AM — медиана, BM = 2x + 3, MC = 5x − 9. Найди BC.',['22 cm','11 cm','4 cm'],0,'2x + 3 = 5x − 9 → x = 4, BM = 11, BC = 22.'),
+  K('BD is a median, AD = 3x + 2, DC = 4x − 8. Find AC.','BD — медиана, AD = 3x + 2, DC = 4x − 8. Найди AC.',['64','32','10'],0,'3x + 2 = 4x − 8 → x = 10, AD = 32, AC = 64.'),
+  K('A midline joins the midpoints of two sides. It is…','Средняя линия соединяет середины двух сторон. Она…',[['parallel to the third side and half of it','параллельна третьей стороне и равна её половине'],['equal to the third side','равна третьей стороне'],['perpendicular to the third side','перпендикулярна третьей стороне']],0,'Средняя линия = половина параллельной стороны.'),
+  K('AB = 10, AC = 12, BC = 16. M, N are midpoints of AB and AC. Find MN.','AB = 10, AC = 12, BC = 16. M, N — середины AB и AC. Найди MN.',['8','6','5'],0,'MN параллельна BC и равна её половине: 16 : 2 = 8.'),
+  K('M, N are midpoints of AB, AC. MN = 2x + 1, BC = 6x − 8. Find BC.','M, N — середины AB, AC. MN = 2x + 1, BC = 6x − 8. Найди BC.',['22','11','5'],0,'BC = 2·MN: 6x − 8 = 4x + 2 → x = 5, BC = 22.'),
+  K('In a right triangle with ∠B = 90°, the altitudes from A and C are…','В прямоугольном треугольнике (∠B = 90°) высоты из A и C — это…',[['the legs AB and CB','катеты AB и CB'],['the hypotenuse','гипотенуза'],['the medians','медианы']],0,'Катеты перпендикулярны друг другу, поэтому они и есть высоты. Высоты пересекаются в B.'),
+  K('In an obtuse triangle, where do two altitudes fall?','Куда падают две высоты в тупоугольном треугольнике?',[['outside, on extensions of the sides','вне треугольника, на продолжения сторон'],['inside','внутрь'],['on the vertices','на вершины']],0,'Стороны приходится продолжать — основания высот за треугольником.'),
+  K('AH ⊥ BC, ∠ABC = 38°. Find ∠BAH.','AH ⊥ BC, ∠ABC = 38°. Найди ∠BAH.',['52°','38°','142°'],0,'В треугольнике ABH: 180° − 90° − 38° = 52°. AH — высота.'),
+  K('AM bisects ∠BAC; ∠BAM = 3x + 2, ∠MAC = x + 14. Find ∠BAC.','AM — биссектриса; ∠BAM = 3x + 2, ∠MAC = x + 14. Найди ∠BAC.',['40°','20°','6°'],0,'3x + 2 = x + 14 → x = 6, половина 20°, весь угол 40°.'),
+  K('Must the perpendicular bisector of BC in a scalene triangle pass through A?','Обязательно ли серединный перпендикуляр к BC в разностороннем треугольнике проходит через A?',[['no','нет'],['yes','да']],0,'Если бы проходил, было бы AB = AC, а треугольник разносторонний.')]},
+ {id:'3', en:'2.3 Congruent triangles', ru:'Равенство треугольников: SSS, SAS, ASA, AAS', qs:[
+  K('SSS means…','SSS — это…',[['three sides','три стороны'],['two sides and the angle between them','две стороны и угол между ними'],['a side and two angles next to it','сторона и два прилежащих угла']],0,'S — side (сторона). SSS — три стороны.'),
+  K('SAS means…','SAS — это…',[['two sides and the included angle','две стороны и угол между ними'],['three angles','три угла'],['three sides','три стороны']],0,'Угол должен стоять МЕЖДУ сторонами.'),
+  K('ASA means…','ASA — это…',[['a side and the two angles at its ends','сторона и два угла на её концах'],['two sides and an angle','две стороны и угол'],['three sides','три стороны']],0,'A — angle (угол).'),
+  K('AB = DE, BC = EF, AC = DF. Criterion?','AB = DE, BC = EF, AC = DF. Признак?',['SSS','SAS','ASA'],0,'Три стороны.'),
+  K('AB = DE, BC = EF, ∠B = ∠E. Criterion?','AB = DE, BC = EF, ∠B = ∠E. Признак?',['SAS','SSS','AAS'],0,'Угол B лежит между AB и BC.'),
+  K('AB = DE, ∠A = ∠D, ∠B = ∠E. Criterion?','AB = DE, ∠A = ∠D, ∠B = ∠E. Признак?',['ASA','AAS','SAS'],0,'Сторона AB соединяет вершины углов A и B.'),
+  K('AB = DE, ∠A = ∠D, ∠C = ∠F. Criterion?','AB = DE, ∠A = ∠D, ∠C = ∠F. Признак?',['AAS','ASA','SSS'],0,'Сторона AB НЕ лежит между A и C — это AAS.'),
+  K('Three pairs of equal angles only. Are the triangles congruent?','Известны только три пары равных углов. Треугольники равны?',[['not necessarily — sizes can differ','не обязательно — размеры могут быть разные'],['yes, always','да, всегда']],0,'Форма одинаковая, а размер может быть разный.'),
+  K('△ABC ≅ △QPR, QP = 7, PR = 9, QR = 11. Find BC.','△ABC ≅ △QPR, QP = 7, PR = 9, QR = 11. Найди BC.',['9','7','11'],0,'По порядку: A↔Q, B↔P, C↔R. BC ↔ PR = 9.'),
+  K('△ABC ≅ △QPR and ∠R = 64°. Find ∠C.','△ABC ≅ △QPR и ∠R = 64°. Найди ∠C.',['64°','26°','116°'],0,'C ↔ R, значит ∠C = 64°.'),
+  K('AC and BD cross at O, AO = CO, BO = DO. Why is △AOB ≅ △COD?','AC и BD пересекаются в O, AO = CO, BO = DO. Почему △AOB ≅ △COD?',[['SAS: vertical angles at O are equal','SAS: вертикальные углы при O равны'],['SSS','SSS'],['ASA','ASA']],0,'Две стороны и угол между ними (вертикальные углы равны).'),
+  K('AB = AD, BC = DC. Why △ABC ≅ △ADC?','AB = AD, BC = DC. Почему △ABC ≅ △ADC?',[['SSS: AC is common','SSS: AC — общая сторона'],['SAS','SAS'],['AAS','AAS']],0,'Общая сторона AC — третья пара.'),
+  K('XY ⊥ TZ and XT = TY. Why △ZXT ≅ △ZYT?','XY ⊥ TZ и XT = TY. Почему △ZXT ≅ △ZYT?',[['SAS: ZT common, right angles at T','SAS: ZT общая, при T прямые углы'],['SSS','SSS'],['ASA','ASA']],0,'XT = YT, угол 90° между ними и сторона ZT.'),
+  K('△ABC ≅ △XYZ, AC = 18, XZ = 4t + 2. Find t.','△ABC ≅ △XYZ, AC = 18, XZ = 4t + 2. Найди t.',['4','5','16'],0,'4t + 2 = 18 → t = 4.'),
+  K('△ABC ≅ △XYZ, ∠A = 102°, ∠X = 5t + 2. Find t.','△ABC ≅ △XYZ, ∠A = 102°, ∠X = 5t + 2. Найди t.',['20','25','100'],0,'5t + 2 = 102 → t = 20.'),
+  K('Order ABC ↔ KNP, AB = 3, KN = x. Find x.','Порядок ABC ↔ KNP, AB = 3, KN = x. Найди x.',['3','2','4'],0,'AB = KN, x = 3. Проверка: x − 1 = 2 = BC.')]},
+ {id:'4', en:'2.4 Isosceles and equilateral', ru:'Равнобедренный и равносторонний', qs:[
+  K('In an isosceles triangle the base angles are…','В равнобедренном треугольнике углы при основании…',[['equal','равны'],['90°','по 90°'],['different','разные']],0,'Углы при основании равны.'),
+  K('In an isosceles triangle, the segment from the apex to the base is…','В равнобедренном отрезок из вершины к основанию —…',[['median, bisector and altitude at once','одновременно медиана, биссектриса и высота'],['only a median','только медиана'],['only an altitude','только высота']],0,'Все три совпадают.'),
+  K('Apex angle 46°. Find a base angle.','Угол при вершине 46°. Найди угол при основании.',['67°','46°','134°'],0,'(180 − 46) : 2 = 67°.'),
+  K('Base angle 64°. Find the apex angle.','Угол при основании 64°. Найди угол при вершине.',['52°','64°','116°'],0,'180 − 2·64 = 52°.'),
+  K('Equilateral triangle, P = 39 cm. Find a side.','Равносторонний, P = 39 см. Найди сторону.',['13 cm','39 cm','19,5 cm'],0,'39 : 3 = 13. Все углы по 60°.'),
+  K('Each angle of an equilateral triangle is…','Каждый угол равностороннего треугольника…',['60°','90°','45°'],0,'180 : 3 = 60°.'),
+  K('One angle of an equilateral triangle is (4a + 8)°. Find a.','Угол равностороннего треугольника (4a + 8)°. Найди a.',['13','15','52'],0,'4a + 8 = 60 → a = 13.'),
+  K('Isosceles, P = 37 cm, each equal side is 5 cm longer than the base. Find the base.','Равнобедренный, P = 37 см, боковая на 5 см длиннее основания. Найди основание.',['9 cm','14 cm','12 cm'],0,'x + 2(x + 5) = 37 → 3x = 27 → x = 9; боковые по 14.'),
+  K('AB = AC, BC extended to D, ∠ACD = 132°. Find ∠A.','AB = AC, BC продолжили до D, ∠ACD = 132°. Найди ∠A.',['84°','48°','132°'],0,'∠C = 180 − 132 = 48°, ∠B = 48°, ∠A = 180 − 96 = 84°.'),
+  K('Base angles are 3x and x + 32. Find the base angle.','Углы при основании 3x и x + 32. Найди угол.',['48°','16°','32°'],0,'3x = x + 32 → x = 16, угол 48°.'),
+  K('∠D = ∠E, DF = 11 − 2x, EF = 4x − 13. Find DF.','∠D = ∠E, DF = 11 − 2x, EF = 4x − 13. Найди DF.',['3','4','11'],0,'Против равных углов равные стороны: 11 − 2x = 4x − 13 → x = 4, DF = 3.'),
+  K('AB = AC, bisector AD, BD = 3x − 1, DC = x + 7. Find BC.','AB = AC, AD — биссектриса, BD = 3x − 1, DC = x + 7. Найди BC.',['22','11','4'],0,'Биссектриса — и медиана: 3x − 1 = x + 7 → x = 4, BD = 11, BC = 22.'),
+  K('AB = AC, ∠BAD = 31° (AD bisector). Find ∠B.','AB = AC, ∠BAD = 31° (AD — биссектриса). Найди ∠B.',['59°','62°','31°'],0,'∠A = 62°, ∠B = (180 − 62) : 2 = 59°.'),
+  K('Equiangular triangle with sides 3t − 12 and t + 4. Find t.','Все углы равны, стороны 3t − 12 и t + 4. Найди t.',['8','4','12'],0,'Треугольник равносторонний: 3t − 12 = t + 4 → t = 8.')]},
+ {id:'5', en:'SAS & SAT problems', ru:'Задачи к СОР и СОЧ (задание 6)', qs:[
+  K('AD ⊥ BC, BD = DC. Why is AB = AC?','AD ⊥ BC, BD = DC. Почему AB = AC?',[['△ADB ≅ △ADC by SAS','△ADB ≅ △ADC по SAS'],['because AD is long','потому что AD длинная'],['by SSS','по SSS']],0,'AD общая, BD = DC, углы при D по 90°.'),
+  K('Same triangle: ∠BAD = 26°. Find ∠B.','Тот же треугольник: ∠BAD = 26°. Найди ∠B.',['64°','52°','26°'],0,'∠A = 52°, ∠B = (180 − 52) : 2 = 64°.'),
+  K('AB = AC, base angle B = 58°. Extend BC to D. Find ∠ACD.','AB = AC, угол B = 58°. Продолжили BC до D. Найди ∠ACD.',['122°','58°','32°'],0,'∠ACB = 58°, смежный ∠ACD = 180 − 58 = 122°.'),
+  K('Then CQ ⊥ AC inside ∠ACD. Find ∠QCD.','Затем CQ ⊥ AC внутри ∠ACD. Найди ∠QCD.',['32°','122°','58°'],0,'122 − 90 = 32°.'),
+  K('An interior angle and its exterior angle are in ratio 1 : 3. Find the interior angle.','Внутренний и смежный внешний угол относятся как 1 : 3. Найди внутренний.',['45°','60°','135°'],0,'u + 3u = 180 → u = 45°, внешний 135°.'),
+  K('ST = TP, SR = QP, TR = 3x − 2, TQ = x + 8. Find TR.','ST = TP, SR = QP, TR = 3x − 2, TQ = x + 8. Найди TR.',['13','5','10'],0,'△TSR ≅ △TPQ (SAS), значит TR = TQ: 3x − 2 = x + 8 → x = 5, TR = 13.'),
+  K('NO = RO, △MNO ≅ △PRO (ASA). MN = 9, PO = 7, PR = 2x + 1, MO = y + 2. Find x + y.','△MNO ≅ △PRO (ASA). MN = 9, PO = 7, PR = 2x + 1, MO = y + 2. Найди x + y.',['9','4','5'],0,'MN = PR: 2x + 1 = 9 → x = 4. MO = PO: y + 2 = 7 → y = 5. x + y = 9.'),
+  K('AB = BC, M and N are midpoints of AB and BC. MC = 3x + 1, NA = 2x + 9. Find MC.','AB = BC, M и N — середины AB и BC. MC = 3x + 1, NA = 2x + 9. Найди MC.',['25','8','17'],0,'△BMC ≅ △BNA (SAS), MC = NA: 3x + 1 = 2x + 9 → x = 8, MC = 25.'),
+  K('CA = CB, altitudes AH and BG meet at M. MB = 10, MH = 4. Find AH.','CA = CB, высоты AH и BG пересекаются в M. MB = 10, MH = 4. Найди AH.',['14','10','6'],0,'Треугольники ABH и BAG равны (AAS), значит AM = BM = 10. AH = 10 + 4 = 14.'),
+  K('Sides 2x + 8, 3x − 6, 12 + x. One value of x that makes it isosceles:','Стороны 2x + 8, 3x − 6, 12 + x. Одно из x, при котором треугольник равнобедренный:',['14','2','20'],0,'2x + 8 = 3x − 6 → x = 14 (ещё x = 4 и x = 9).')]}
+];
+const CHEAT = [
+ ['2.1','Виды треугольников',['По сторонам: <b>scalene</b> (все разные), <b>isosceles</b> (две равны), <b>equilateral</b> (все равны).','По углам: <b>acute</b> (все < 90°), <b>right</b> (90°), <b>obtuse</b> (> 90°). Гипотенуза — напротив прямого угла.','Сумма углов <b>180°</b>. Треугольник существует, если большая сторона <b>меньше</b> суммы двух других.']],
+ ['2.2','Элементы',['<b>Медиана</b> — к середине стороны. <b>Биссектриса</b> — делит угол пополам. <b>Высота</b> — под 90°.','<b>Средняя линия</b> — параллельна третьей стороне и равна её половине.','В тупоугольном треугольнике две высоты падают на продолжения сторон.']],
+ ['2.3','Признаки равенства',['<b>SSS</b> — три стороны. <b>SAS</b> — две стороны и угол между ними. <b>ASA</b> — сторона и два угла на её концах. <b>AAS</b> — два угла и сторона не между ними.','Три угла — НЕ признак. Порядок букв △ABC ≅ △DEF: A↔D, B↔E, C↔F.','Ищи общую сторону и вертикальные углы!']],
+ ['2.4','Равнобедренный',['Углы при основании равны. Против равных углов — равные стороны.','Из вершины к основанию: медиана = биссектриса = высота.','Равносторонний: все стороны равны, углы по <b>60°</b>.']]
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let showRu = store.get('arsenGeo2_ru', true);
+let run = null;
+const praise = ['Отлично, Арсен!','В точку!','Так держать!','Геометр растёт!','Верно!','Чётко!'];
+const oops   = ['Почти! Запомни:','Не беда, разберём:','Тут ловушка:','Смотри, как правильно:'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){ ['home','quiz','results','cheat'].forEach(s=> $('#'+s).hidden = s!==id); window.scrollTo({top:0}); }
+
+/* ---------- HOME ---------- */
+/* ---------- ПУТЬ ДО 100% ---------- */
+const FINALS_NEED = 3;
+const qKey = q => q.en;
+const ALLQ = () => LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id})));
+const getPath = () => { const p = store.get('arsenGeo2_path', {}); p.parts=p.parts||{}; p.finals=p.finals||[]; p.seen=p.seen||[]; return p; };
+const stamp = () => { const d=new Date(); const z=n=>String(n).padStart(2,'0'); return `${z(d.getDate())}.${z(d.getMonth()+1)} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+const partsDone = p => LEVELS.every(l=>p.parts[l.id]);
+const allDone = p => partsDone(p) && p.finals.length>=FINALS_NEED && p.seen.length>=ALLQ().length;
+function startFinal(){
+  const p = getPath(), seen = new Set(p.seen), all = ALLQ();
+  const fresh = shuffle(all.filter(q=>!seen.has(qKey(q)))), old = shuffle(all.filter(q=>seen.has(qKey(q))));
+  startRun({name:'Пробный СОР', key:'final', qs:shuffle(fresh.concat(old).slice(0,23)), noShuffle:true});
+}
+function renderPath(){
+  const p = getPath(), total = ALLQ().length, seenN = Math.min(p.seen.length,total);
+  const steps = LEVELS.map(l=>({ok:!!p.parts[l.id], t:`Часть ${l.id} «${l.en}» на 100%`, d:p.parts[l.id]}));
+  for(let i=0;i<FINALS_NEED;i++) steps.push({ok:!!p.finals[i], t:`Пробный СОР № ${i+1} на 100%`, d:p.finals[i]});
+  steps.push({ok:seenN>=total, t:`Каждый вопрос верно отвечен в пробных СОР`, d:`${seenN} из ${total}`, cnt:1});
+  const n = steps.filter(x=>x.ok).length, win = allDone(p);
+  $('#path').innerHTML = `<div class="path${win?' win':''}">
+    ${win?`<div class="win-t">Готов к СОР! ✓</div><p class="sub">Всё пройдено на 100%. Покажи этот экран маме.</p>`:
+      `<h2>Задание от мамы: всё на 100%</h2><p class="sub">Засчитывается только полное прохождение без единой ошибки. «Повторить ошибки» помогает выучить, но в зачёт не идёт — потом пройди часть заново целиком.</p>`}
+    <div class="pbar"><i style="width:${Math.round(n/steps.length*100)}%"></i></div><div class="label">${n} из ${steps.length}</div>
+    <ol style="margin-top:10px">${steps.map(x=>`<li class="${x.ok?'ok':''}"><span class="ck">${x.ok?'✓':''}</span><span>${esc(x.t)}${x.d?`<small>${x.cnt?'':'пройдено '}${esc(x.d)}</small>`:''}</span></li>`).join('')}</ol></div>`;
+}
+
+function renderHome(){
+  renderPath();
+  const best = store.get('arsenGeo2_best', {});
+  const total = LEVELS.reduce((n,l)=>n+l.qs.length,0);
+  $('#totalQ').textContent = total + ' заданий';
+  const el = $('#levels'); el.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b = document.createElement('button'); b.className='lvl'; b.type='button';
+    const bs = best[l.id];
+    b.innerHTML = `<span class="code">${esc(l.id)}</span><span class="t">${esc(l.en)}</span><span class="r">${esc(l.ru)}</span>
+      <span class="meta"><span>${l.qs.length} заданий</span>${bs!=null?`<span class="best">рекорд ${bs}%</span>`:'<span>не пройдено</span>'}</span>`;
+    b.onclick = ()=> startRun({name:l.id+' · '+l.en, key:l.id, qs:l.qs.map(q=>({...q,lvl:l.id}))});
+    el.appendChild(b);
+  });
+  const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
+  const bb = best['final'];
+  boss.innerHTML = `<span class="code">СОР</span><span class="grow"><span class="t">Пробный СОР</span><br>
+    <span class="r">23 случайных задания из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
+    <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
+  const pp = getPath(), unlocked = partsDone(pp);
+  if(!unlocked){ boss.classList.add('locked'); boss.querySelector('.r').textContent = 'Откроется, когда все 5 частей пройдены на 100%.'; }
+  else boss.querySelector('.r').textContent = `23 случайных задания, сначала те, что ещё не попадались. Нужно ${FINALS_NEED} раза на 100%: сделано ${Math.min(pp.finals.length,FINALS_NEED)}.`;
+  boss.onclick = ()=>{ if(!partsDone(getPath())){ alertBox(); return; } startFinal(); };
+  el.appendChild(boss);
+  
+}
+
+/* ---------- QUIZ ---------- */
+function startRun(cfg){
+  run = {...cfg, qs: cfg.noShuffle ? cfg.qs : shuffle(cfg.qs), i:0, score:0, streak:0, bestStreak:0, xp:0, wrong:[]};
+  $('#qLevelName').textContent = run.name;
+  show('quiz'); renderQ();
+}
+function ruLine(t){ return showRu && t ? `<p class="qru">${esc(t)}</p>` : ''; }
+function renderQ(){
+  const q = run.qs[run.i], n = run.qs.length;
+  $('#qCount').textContent = (run.i+1)+'/'+n;
+  $('#qBar').style.width = (run.i/n*100)+'%';
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  const card = $('#qCard'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const tag = `<div class="qtag"><span class="label">Часть ${esc(q.lvl)}</span><span class="label">${q.t==='sort'?'распредели':'выбери ответ'}</span></div>`;
+  if(q.t==='sort') return renderSort(q, card, tag);
+  let opts = q.o.map((o,idx)=>({o,idx}));
+  if(!q.fixed) opts = shuffle(opts);
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="opts">${opts.map((x,k)=>`<button type="button" class="opt" data-idx="${x.idx}"><span class="k">${'ABCDE'[k]}</span><span class="ot">${esc(x.o[0])}${showRu?`<small>${esc(x.o[1])}</small>`:''}</span></button>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint">Клавиши 1–${opts.length} для ответа, Enter — дальше</span><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> answerMC(q, +b.dataset.idx));
+  $('#nextBtn').onclick = next;
+}
+function answerMC(q, idx){
+  const ok = idx===q.a;
+  $('#qCard').querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true; const i=+b.dataset.idx;
+    if(i===q.a) b.classList.add('correct'); else if(i===idx) b.classList.add('wrong');
+  });
+  grade(q, ok, q.o[q.a][0] + (q.o[q.a][1]!==q.o[q.a][0] ? ' — '+q.o[q.a][1] : ''));
+}
+function renderSort(q, card, tag){
+  const items = shuffle(q.items.map((it,k)=>({it,k})));
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="sort">${items.map(x=>`<div class="srow" data-k="${x.k}"><span class="it">${esc(x.it[0])}${showRu?`<small>${esc(x.it[1])}</small>`:''}</span>
+      <span class="seg" role="group">${q.cats.map((c,ci)=>`<button type="button" data-c="${ci}" title="${esc(c[1])}">${esc(c[0])}</button>`).join('')}</span></div>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint" id="sortHint">Выбери вариант для каждой строки</span>
+      <span style="display:flex;gap:10px"><button class="btn primary" id="checkBtn" type="button" disabled>Проверить</button><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></span></div>`;
+  const choice = {};
+  card.querySelectorAll('.srow').forEach(row=>{
+    row.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=>{
+      if(row.dataset.done) return;
+      row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      choice[row.dataset.k] = +b.dataset.c;
+      $('#checkBtn').disabled = Object.keys(choice).length < q.items.length;
+    });
+  });
+  $('#checkBtn').onclick = ()=>{
+    let right=0;
+    card.querySelectorAll('.srow').forEach(row=>{
+      row.dataset.done='1'; const it=q.items[+row.dataset.k]; const good = choice[row.dataset.k]===it[2];
+      row.classList.add(good?'ok':'no'); if(good) right++;
+      else row.insertAdjacentHTML('beforeend', `<span class="fix">Правильно: ${esc(q.cats[it[2]][0])}</span>`);
+      row.querySelectorAll('.seg button').forEach(x=>x.disabled=true);
+    });
+    $('#checkBtn').hidden = true;
+    const ok = right===q.items.length;
+    grade(q, ok, q.items.map(it=>it[0]+' → '+q.cats[it[2]][0]).join('; '), `${right} из ${q.items.length} верно. `);
+  };
+  $('#nextBtn').onclick = next;
+}
+function grade(q, ok, correctText, prefix=''){
+  if(ok){ run.score++; run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak); run.xp += 10 + Math.min(run.streak,5)*2; }
+  else { run.streak=0; run.wrong.push({q, correctText}); }
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  $('#fbBox').innerHTML = `<div class="fb ${ok?'good':'bad'}"><span class="v">${ok?pick(praise):pick(oops)}</span>
+    <p>${esc(prefix)}${esc(q.ex)}</p>${q.term?`<span class="term">${esc(q.term)}</span>`:''}</div>`;
+  const nb = $('#nextBtn'); nb.hidden=false; nb.textContent = run.i===run.qs.length-1 ? 'Результат →' : 'Дальше →'; nb.focus({preventScroll:true});
+}
+function next(){ run.i++; if(run.i>=run.qs.length) return finish(); renderQ(); }
+
+document.addEventListener('keydown', e=>{
+  if($('#quiz').hidden) return;
+  const nb = $('#nextBtn');
+  if(e.key==='Enter' && nb && !nb.hidden){ e.preventDefault(); next(); return; }
+  const n = parseInt(e.key,10);
+  if(n>=1){ const b = $('#qCard').querySelectorAll('.opt')[n-1]; if(b && !b.disabled) b.click(); }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  const n = run.qs.length, pct = Math.round(run.score/n*100);
+  const mark = pct>=85?5:pct>=65?4:pct>=40?3:2;
+  $('#qBar').style.width='100%';
+  const best = store.get('arsenGeo2_best', {});
+  const isRecord = best[run.key]==null || pct>best[run.key];
+  if(!run.isRetry && isRecord){ best[run.key]=pct; store.set('arsenGeo2_best', best); }
+  let credit = '';
+  if(!run.isRetry){ const p = getPath();
+    if(run.key==='final'){ const bad=new Set(run.wrong.map(w=>qKey(w.q))); run.qs.forEach(q=>{ const k=qKey(q); if(!bad.has(k)&&!p.seen.includes(k)) p.seen.push(k); });
+      if(pct===100){ p.finals.push(stamp()); credit = `Засчитано: пробный СОР ${Math.min(p.finals.length,FINALS_NEED)} из ${FINALS_NEED}.`; } }
+    else if(pct===100 && !p.parts[run.key]){ p.parts[run.key]=stamp(); credit='Часть засчитана!'; }
+    else if(pct===100) credit='Часть уже засчитана раньше.';
+    store.set('arsenGeo2_path', p);
+    if(allDone(p)) credit = 'Всё пройдено на 100%. Ты готов к СОР! Покажи маме главный экран.'; }
+  $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
+  $('#rLevel').textContent = run.name;
+  $('#rTitle').textContent = mark===5?'Дария, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
+  $('#rMsg').textContent = run.isRetry ? (run.wrong.length ? 'Ещё есть ошибки — повтори их ещё раз.' : 'Ошибки исправлены! Теперь нажми «Пройти заново» — в зачёт идёт только полное прохождение на 100%.')
+    : run.wrong.length ? 'Для зачёта нужно 100%. Прочитай ошибки ниже, нажми «Повторить ошибки», а потом «Пройти заново».' : (credit || 'Ни одной ошибки!');
+  $('#rNums').innerHTML = `<span class="pill">${run.score} из ${n} верно</span><span class="pill">+${run.xp} XP</span><span class="pill streak">лучшая серия ×${run.bestStreak}</span>${(!run.isRetry && isRecord)?'<span class="pill" style="border-color:var(--good);color:var(--good)">новый рекорд</span>':''}`;
+  $('#mistWrap').hidden = !run.wrong.length; $('#retryMist').hidden = !run.wrong.length;
+  $('#mistList').innerHTML = run.wrong.map(w=>`<div class="mi"><div class="label">Часть ${esc(w.q.lvl)}</div><div class="q">${esc(w.q.en)}</div>
+    ${showRu&&w.q.ru?`<div class="e">${esc(w.q.ru)}</div>`:''}<div class="a">✓ ${esc(w.correctText)}</div><div class="e">${esc(w.q.ex)}</div></div>`).join('');
+  show('results');
+}
+$('#retryMist').onclick = ()=>{ const qs = run.wrong.map(w=>w.q); const name=run.name; const key=run.key; startRun({name:'Работа над ошибками · '+name, key, qs}); run.isRetry=true; };
+$('#retryAll').onclick = ()=>{ const base = run.key==='final' ? null : LEVELS.find(l=>l.id===run.key);
+  if(base) startRun({name:base.id+' · '+base.en, key:base.id, qs:base.qs.map(q=>({...q,lvl:base.id}))});
+  else startFinal(); };
+$('#toHome').onclick = ()=>{ renderHome(); show('home'); };
+$('#quitBtn').onclick = ()=>{ renderHome(); show('home'); };
+
+/* ---------- CHEAT SHEET ---------- */
+$('#cheatBody').innerHTML = CHEAT.map(([code,title,pts])=>`<div class="cs"><h3><span class="code">${code}</span>${esc(title)}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+$('#openCheat').onclick = ()=> show('cheat');
+$('#cheatBack').onclick = ()=> show('home');
+
+
+function alertBox(){ const r=document.querySelector('#levels .boss .r'); if(r){ r.textContent='Сначала пройди все 5 частей на 100% — список выше.'; r.style.fontWeight='700'; } }
+$('#ruToggle').checked = showRu;
+$('#ruToggle').onchange = e=>{ showRu = e.target.checked; store.set('arsenGeo2_ru', showRu); };
+renderHome();
+</script>
