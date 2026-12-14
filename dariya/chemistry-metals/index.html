@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<title>Дария: химия, глава 6 «Металлы»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column "lab notebook" on faint graph paper; periodic-table tiles carry levels and scores. */
+:root{
+  --bg:#F2F5F7; --grid:rgba(30,91,216,.06); --card:#FFFFFF; --ink:#0F1E2A; --muted:#566876; --line:#D6DEE5;
+  --accent:#1E5BD8; --accent-soft:#E4ECFC; --flame:#D9660A; --flame-soft:#FCEBDD;
+  --good:#12805A; --good-soft:#E1F3EA; --bad:#C2303B; --bad-soft:#FBE5E7;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:780px; margin:0 auto; padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:26px}
+.tile{width:118px; height:132px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card);
+  display:grid; grid-template-rows:auto 1fr auto; padding:8px 10px; flex:none; box-shadow:6px 6px 0 var(--accent)}
+.tile .num{font-family:var(--f-mono); font-weight:700; font-size:15px}
+.tile .sym{font-family:var(--f-display); font-weight:800; font-size:50px; line-height:1; align-self:center}
+.tile .nm{font-size:12px; font-weight:700}
+.tile .ms{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.hero-text{flex:1; min-width:240px}
+.hero h1{font-size:clamp(26px,5vw,38px); line-height:1.1; margin-block:6px 10px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+.btn{border:2px solid var(--ink); background:var(--card); padding:10px 16px; border-radius:8px; font-weight:700;
+  display:inline-flex; gap:8px; align-items:center; transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.switch{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--muted);
+  border:1.5px dashed var(--line); padding:8px 12px; border-radius:8px; background:var(--card)}
+.switch input{accent-color:var(--accent); width:18px; height:18px}
+
+/* Levels grid */
+.levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.lvl{text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px 12px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; transition:border-color .12s, transform .12s}
+.lvl:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lvl .code{grid-row:span 3; width:52px; height:58px; border:2px solid var(--ink); border-radius:5px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:700; font-size:17px; background:var(--accent-soft)}
+.lvl .t{font-weight:800; line-height:1.25}
+.lvl .r{font-size:13px; color:var(--muted); line-height:1.3}
+.lvl .meta{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; display:flex; gap:10px; flex-wrap:wrap}
+.best{color:var(--good); font-weight:700}
+.boss{grid-column:1/-1; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+  border:none; border-radius:12px; padding:18px 20px; text-align:left}
+.boss .code{width:60px; height:66px; border:2px solid var(--bg); border-radius:6px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:800; font-size:18px; background:var(--flame); color:#fff; flex:none}
+.boss .t{font-family:var(--f-display); font-size:20px}
+.boss .r{opacity:.8; font-size:14px}
+.boss .grow{flex:1; min-width:200px}
+.boss:hover{transform:translateY(-2px)}
+.section-h{display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; gap:12px; flex-wrap:wrap}
+.section-h h2{font-size:18px}
+
+/* Quiz */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.qtop .grow{flex:1; min-width:140px}
+.bar{height:10px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.stats{display:flex; gap:8px; font-family:var(--f-mono); font-size:13px}
+.pill{padding:4px 10px; border-radius:99px; background:var(--card); border:1.5px solid var(--line); white-space:nowrap}
+.pill.streak{background:var(--flame-soft); border-color:var(--flame); color:var(--flame); font-weight:700}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:22px; box-shadow:6px 6px 0 var(--line)}
+.qtag{display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.qen{font-size:clamp(19px,3.2vw,23px); font-weight:800; line-height:1.3; margin:0}
+.qru{margin:8px 0 0; color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; background:var(--bg); border:2px solid var(--line);
+  border-radius:10px; padding:12px 14px; transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono); font-weight:700; width:26px; height:26px; border-radius:6px; border:1.5px solid currentColor;
+  display:grid; place-items:center; flex:none; font-size:13px; opacity:.7}
+.opt .ot{min-width:0}
+.opt .ot small{display:block; color:var(--muted); font-size:13px}
+.opt.correct{border-color:var(--good); background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+
+.sort{display:grid; gap:8px; margin-top:18px}
+.srow{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px;
+  border:2px solid var(--line); border-radius:10px; background:var(--bg)}
+.srow .it{font-weight:700; min-width:0; flex:1 1 160px}
+.srow .it small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+.seg{display:inline-flex; border:1.5px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{border:none; background:var(--card); padding:7px 11px; font-size:13px; font-weight:700; border-right:1.5px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent); color:#fff}
+.srow.ok{border-color:var(--good); background:var(--good-soft)}
+.srow.no{border-color:var(--bad); background:var(--bad-soft)}
+.srow .fix{font-size:13px; font-weight:700; color:var(--good); width:100%}
+
+.fb{margin-top:18px; border-radius:10px; padding:14px 16px; border:2px solid; display:grid; gap:6px}
+.fb.good{border-color:var(--good); background:var(--good-soft)}
+.fb.bad{border-color:var(--bad); background:var(--bad-soft)}
+.fb .v{font-weight:800}
+.fb p{margin:0}
+.term{font-family:var(--f-mono); font-size:13px; display:inline-block; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--line); justify-self:start}
+.qactions{display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center}
+.hint{font-size:13px; color:var(--muted)}
+
+/* Results */
+.res-head{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.mark{width:120px; height:134px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card); display:grid;
+  grid-template-rows:auto 1fr auto; padding:8px 10px; box-shadow:6px 6px 0 var(--flame); flex:none}
+.mark .sym{font-family:var(--f-display); font-weight:800; font-size:56px; line-height:1; align-self:center}
+.res-head h2{font-size:clamp(22px,4vw,30px)}
+.res-nums{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.mist{display:grid; gap:12px; margin-top:12px}
+.mi{background:var(--card); border:1.5px solid var(--line); border-left:5px solid var(--bad); border-radius:8px; padding:12px 14px}
+.mi .q{font-weight:800}
+.mi .a{color:var(--good); font-weight:700; margin-top:4px}
+.mi .e{color:var(--muted); font-size:14px; margin-top:4px}
+
+/* Cheat sheet */
+.cheat{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}.tbl{overflow-x:auto}
+.cs{background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:16px 18px}
+.cs h3{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.cs h3 .code{font-family:var(--f-mono); font-size:12px; border:1.5px solid var(--ink); border-radius:4px; padding:2px 6px; background:var(--accent-soft)}
+.cs ul{margin:0; padding-left:20px; display:grid; gap:4px; grid-template-columns:minmax(0,1fr)}
+.cs li{max-width:68ch}
+.cs b{font-weight:800}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse; font-size:14px; min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:left}
+.tbl th{font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+
+@media (max-width:520px){ .card{padding:16px} .tile{width:96px; height:110px} .tile .sym{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.path{border:2.5px solid var(--ink);border-radius:10px;padding:16px;background:var(--card);margin-top:24px}
+.path h2{font-size:18px;margin:0 0 4px}
+.path .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.path ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.path li .ck{flex:0 0 24px;height:24px;border-radius:6px;border:2px solid var(--line,#ccc);display:grid;place-items:center;font-weight:800;font-size:14px}
+.path li.ok .ck{background:var(--good);border-color:var(--good);color:#fff}
+.path li small{display:block;color:var(--muted);font-size:12.5px}
+.path .pbar{height:10px;border-radius:6px;background:var(--line,#ddd);overflow:hidden;margin:10px 0 2px}
+.path .pbar i{display:block;height:100%;background:var(--good)}
+.path.win{border-color:var(--good);background:var(--good-soft)}
+.path .win-t{font-family:var(--f-display);font-size:22px;color:var(--good);margin:4px 0}
+.boss.locked{opacity:.55;cursor:not-allowed}
+.boss.locked:hover{transform:none}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="tile" aria-hidden="true">
+      <span class="num">26</span><span class="sym" style="font-size:40px">Fe</span>
+      <span><span class="nm">Arsen</span></span>
+    </div>
+    <div class="hero-text">
+      <div class="label">Chemistry 9 · Chapter 6 · Metals and metal alloys</div>
+      <h1>Дария, глава 6: металлы и сплавы</h1>
+      <p>Вся глава 6 (учебник с. 157–183): металлическая связь, кристаллические решётки bcc/fcc/hcp с картинками, химические свойства, получение металлов, сплавы и задачи с примесями. Вопросы на английском, под ними перевод. После каждого ответа — решение. Пройди 5 частей на 100%, потом три пробных теста.</p><label class="switch" for="ruToggle"><input type="checkbox" id="ruToggle" checked> Показывать перевод на русский</label>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openCheat" type="button">Шпаргалка</button>
+    
+  </div>
+
+  <div id="path"></div>
+  <div class="section-h"><h2>Части повторения</h2><span class="label" id="totalQ"></span></div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <button class="btn" id="quitBtn" type="button" aria-label="Выйти к темам">← Назад</button>
+    <div class="grow">
+      <div class="label" id="qLevelName" style="margin-bottom:6px"></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="stats"><span class="pill" id="qCount">1/10</span><span class="pill streak" id="qStreak" hidden></span></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-head">
+    <div class="mark" aria-hidden="true"><span class="label" id="rMarkLbl">оценка</span><span class="sym" id="rMark">5</span><span class="label" id="rPct">100%</span></div>
+    <div style="flex:1; min-width:220px">
+      <div class="label" id="rLevel"></div>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+      <div class="res-nums" id="rNums"></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:22px">
+    <button class="btn primary" id="retryMist" type="button">Повторить ошибки</button>
+    <button class="btn" id="retryAll" type="button">Пройти заново</button>
+    <button class="btn" id="toHome" type="button">В начало</button>
+  </div>
+  <div id="mistWrap">
+    <div class="section-h"><h2>Работа над ошибками</h2></div>
+    <div class="mist" id="mistList"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" hidden>
+  <div class="qtop"><button class="btn" id="cheatBack" type="button">← Назад</button><div class="grow"><div class="label">Шпаргалка · глава 4</div></div></div>
+  <div class="cheat" id="cheatBody"></div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+/* ---- lattice pictures ---- */
+function cubeSVG(kind){
+  const o=[40,60],s=90,d=[40,-30];const P=(x,y,z)=>[o[0]+x*s+z*d[0],o[1]+(1-y)*s+z*d[1]];
+  const E=[[0,0,0,1,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1],[1,1,1,0,1,1],[1,1,1,1,0,1],[1,1,1,1,1,0],[1,0,0,1,1,0],[1,0,0,1,0,1],[0,1,0,1,1,0],[0,1,0,0,1,1],[0,0,1,1,0,1],[0,0,1,0,1,1]];
+  let s1=E.map(e=>{const a=P(e[0],e[1],e[2]),b=P(e[3],e[4],e[5]);return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="currentColor" stroke-width="1.5" opacity=".6"/>`}).join('');
+  let pts=[];for(const x of[0,1])for(const y of[0,1])for(const z of[0,1])pts.push([x,y,z,'#5b8def']);
+  if(kind==='bcc')pts.push([.5,.5,.5,'#e0453a']);
+  if(kind==='fcc')[[.5,.5,0],[.5,.5,1],[.5,0,.5],[.5,1,.5],[0,.5,.5],[1,.5,.5]].forEach(p=>pts.push([...p,'#e0453a']));
+  pts.sort((a,b)=>b[2]-a[2]);
+  s1+=pts.map(p=>{const q=P(p[0],p[1],p[2]);return `<circle cx="${q[0]}" cy="${q[1]}" r="9" fill="${p[3]}" stroke="#fff" stroke-width="1.5"/>`}).join('');
+  return `<svg viewBox="0 0 190 170" style="width:170px;height:auto;display:block;margin:8px auto;color:var(--ink)" role="img" aria-label="${kind}">${s1}</svg>`;
+}
+function hcpSVG(){
+  const hex=(cx,cy,r)=>Array.from({length:6},(_,i)=>{const a=Math.PI/3*i;return [cx+r*Math.cos(a),cy+r*0.4*Math.sin(a)]});
+  const top=hex(95,40,60),bot=hex(95,140,60);let s='';
+  for(let i=0;i<6;i++){const j=(i+1)%6;s+=`<line x1="${top[i][0]}" y1="${top[i][1]}" x2="${top[j][0]}" y2="${top[j][1]}" stroke="currentColor" opacity=".6"/><line x1="${bot[i][0]}" y1="${bot[i][1]}" x2="${bot[j][0]}" y2="${bot[j][1]}" stroke="currentColor" opacity=".6"/><line x1="${top[i][0]}" y1="${top[i][1]}" x2="${bot[i][0]}" y2="${bot[i][1]}" stroke="currentColor" opacity=".35"/>`}
+  [...top,[95,40],...bot,[95,140]].forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#5b8def" stroke="#fff" stroke-width="1.5"/>`);
+  [[75,90],[115,90],[95,98]].forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#e0453a" stroke="#fff" stroke-width="1.5"/>`);
+  return `<svg viewBox="0 0 190 180" style="width:170px;height:auto;display:block;margin:8px auto;color:var(--ink)" role="img" aria-label="hcp">${s}</svg>`;
+}
+const K=(en,ru,o,a,ex,img)=>({en,ru,o:o.map(x=>Array.isArray(x)?x:[x,x]),a,ex,img});
+const LAT=[['body-centered cubic (bcc)','объёмноцентрированная кубическая'],['face-centered cubic (fcc)','гранецентрированная кубическая'],['hexagonal closest packing (hcp)','гексагональная плотноупакованная']];
+const LEVELS = [
+ {id:'1', en:'Metallic bond and properties', ru:'Металлическая связь, свойства металлов', qs:[
+  K('Metal atoms have … valence electrons.','У атомов металлов … валентных электронов.',[['a small number of','мало'],['a large number of','много'],['no','нет']],0,'Обычно 1–3 электрона на внешнем уровне.'),
+  K('In reactions, metals usually…','В реакциях металлы обычно…',[['lose (donate) electrons','отдают электроны'],['gain electrons','принимают электроны'],['share electrons equally','делят электроны поровну']],0,'Na → Na⁺ + e⁻. Металлы — восстановители (reducing agents).'),
+  K('What is the “electron sea”?','Что такое «электронный газ» (electron sea)?',[['valence electrons moving freely between metal ions','валентные электроны, свободно движущиеся между ионами металла'],['electrons fixed to one atom','электроны, закреплённые за одним атомом'],['a liquid metal','жидкий металл']],0,'Это и есть металлическая связь.'),
+  K('The metallic bond is…','Металлическая связь — это…',[['attraction between metal ions and the electron sea','притяжение между ионами металла и электронным газом'],['sharing a pair of electrons between two non-metals','общая пара электронов двух неметаллов'],['transfer of electrons from metal to non-metal','переход электронов от металла к неметаллу']],0,'Вариант 2 — ковалентная связь, вариант 3 — ионная.'),
+  K('Why do metals conduct electricity?','Почему металлы проводят электрический ток?',[['free electrons carry the current','свободные электроны переносят заряд'],['they are shiny','они блестят'],['they are heavy','они тяжёлые']],0,'Свободно движущиеся электроны электронного газа.'),
+  K('Which metal is liquid at room temperature?','Какой металл жидкий при комнатной температуре?',[['mercury, Hg','ртуть, Hg'],['tungsten, W','вольфрам, W'],['iron, Fe','железо, Fe']],0,'Ртуть плавится при −39 °C.'),
+  K('Which metal has the highest melting point (3422 °C)?','У какого металла самая высокая температура плавления (3422 °C)?',[['tungsten, W','вольфрам, W'],['iron, Fe','железо, Fe'],['mercury, Hg','ртуть, Hg']],0,'Поэтому вольфрам — для нитей ламп (filaments).'),
+  K('“Ductile” means…','«Ductile» значит…',[['can be drawn into wires','можно вытянуть в проволоку'],['can be hammered into sheets','можно расплющить в лист'],['shiny','блестящий']],0,'Ductile — пластичный (в проволоку). Malleable — ковкий (молотком в лист).'),
+  K('“Malleable” means…','«Malleable» значит…',[['can be hammered into shape','можно ковать, придавать форму'],['conducts heat','проводит тепло'],['very hard','очень твёрдый']],0,'Malleable — ковкий.'),
+  K('Bonding is strongest in…','Связь сильнее всего у…',[['aluminium (3 valence e⁻)','алюминия (3 валентных e⁻)'],['sodium (1 valence e⁻)','натрия (1 e⁻)'],['magnesium (2 valence e⁻)','магния (2 e⁻)']],0,'Чем больше электронов в электронном газе, тем прочнее связь. Na 98 °C, Mg 650 °C, Al 660 °C.'),
+  K('About what share of elements are metals?','Какая доля элементов — металлы?',['about 80%','about 20%','about 50%'],0,'Около 80% элементов таблицы Менделеева.'),
+  K('Ductile, excellent conductor, red-orange luster, used for wires. Which metal?','Пластичный, отличный проводник, красно-оранжевый блеск, идёт на провода. Какой металл?',[['copper, Cu','медь, Cu'],['gold, Au','золото, Au'],['iron, Fe','железо, Fe']],0,'Медь.'),
+  K('Silver conducts best, but wires are made of copper. Why?','Серебро проводит лучше, но провода из меди. Почему?',[['copper is much cheaper','медь намного дешевле'],['silver does not conduct','серебро не проводит'],['copper is liquid','медь жидкая']],0,'Почти такая же проводимость за гораздо меньшую цену.')]},
+ {id:'2', en:'Crystal lattices of metals', ru:'Кристаллические решётки («квадратики из кружочков»)', qs:[
+  K('Which lattice is shown? (one atom in the centre of the cube)','Какая решётка на рисунке? (атом в центре куба)',LAT,0,'Атомы в вершинах + один в центре куба = bcc, объёмноцентрированная.',cubeSVG('bcc')),
+  K('Which lattice is shown? (atoms in the centre of each face)','Какая решётка на рисунке? (атомы в центре каждой грани)',LAT,1,'Атомы в вершинах + в центре каждой грани = fcc, гранецентрированная.',cubeSVG('fcc')),
+  K('Which lattice is shown? (hexagonal prism)','Какая решётка на рисунке? (шестиугольная призма)',LAT,2,'Шестиугольная призма, 3 атома посередине = hcp.',hcpSVG()),
+  K('Body-centered cubic (bcc) is…','Объёмноцентрированная кубическая (bcc) — это…',[['atoms at the corners + one atom in the centre of the cube','атомы в вершинах + один в центре куба'],['atoms at the corners + one in the centre of each face','в вершинах + в центре каждой грани'],['a hexagonal prism','шестиугольная призма']],0,'Body — «тело» куба, центр внутри.'),
+  K('Face-centered cubic (fcc) is…','Гранецентрированная кубическая (fcc) — это…',[['atoms at the corners + one in the centre of each face','в вершинах + в центре каждой грани'],['atoms at the corners + one in the cube centre','в вершинах + в центре куба'],['a hexagonal prism','шестиугольная призма']],0,'Face — грань.'),
+  K('Which metals have a bcc lattice?','У каких металлов решётка bcc?',['Na, K, Li, W','Au, Ag, Cu','Mg, Zn, Be'],0,'bcc: Pb, K, Na, Li, W, V, Ba (и Fe).'),
+  K('Which metals have an fcc lattice?','У каких металлов решётка fcc?',['Au, Ag, Cu, Ni','Na, K, Li','Mg, Zn, Ca'],0,'fcc: Ni, Ag, Au, Pd, Pt, Cu.'),
+  K('Which metals have an hcp lattice?','У каких металлов решётка hcp?',['Mg, Zn, Be, Os','Au, Ag, Pt','Na, K, W'],0,'hcp (по учебнику): Mg, Cr, Os, Zn, Be, Ca.'),
+  K('Gold (Au) has which lattice?','Какая решётка у золота (Au)?',LAT,1,'Au — fcc.'),
+  K('Magnesium (Mg) has which lattice?','Какая решётка у магния (Mg)?',LAT,2,'Mg — hcp.'),
+  K('Tungsten (W) has which lattice?','Какая решётка у вольфрама (W)?',LAT,0,'W — bcc.'),
+  K('Properties such as melting point and hardness depend on…','Температура плавления и твёрдость зависят от…',[['the structure of the metallic lattice','строения кристаллической решётки'],['the colour of the metal','цвета металла'],['the size of the sample','размера образца']],0,'От типа решётки и того, как соединены атомы.')]},
+ {id:'3', en:'Chemical properties and production', ru:'Химические свойства и получение металлов', qs:[
+  K('2Mg + O₂ → ?','2Mg + O₂ → ?',['2MgO','Mg₂O','MgO₂'],0,'Магний + кислород → оксид магния.'),
+  K('2Na + 2H₂O → ?','2Na + 2H₂O → ?',['2NaOH + H₂','Na₂O + H₂','NaH + O₂'],0,'Активный металл + вода → гидроксид + водород.'),
+  K('Zn + H₂SO₄(dil.) → ?','Zn + H₂SO₄(разб.) → ?',['ZnSO₄ + H₂','ZnO + SO₂','ZnS + H₂O'],0,'Металл + кислота → соль + водород.'),
+  K('Why are Na and K never found as free metals in nature?','Почему натрий и калий не встречаются в природе в чистом виде?',[['they are too reactive','они слишком активные'],['they are too rare','они очень редкие'],['they are liquids','они жидкие']],0,'Сразу реагируют с водой и кислородом.'),
+  K('Which metals are found in nature in free (native) form?','Какие металлы встречаются в природе в самородном виде?',['gold, silver, platinum','sodium, potassium','calcium, magnesium'],0,'Малоактивные (inert) металлы.'),
+  K('Getting a metal from its compound is a … process.','Получение металла из соединения — это процесс…',[['reduction','восстановления'],['oxidation','окисления'],['dissolving','растворения']],0,'Ион металла M⁺ принимает электроны и становится атомом.'),
+  K('The more active the metal…','Чем активнее металл…',[['the harder it is to extract from ore','тем труднее получить его из руды'],['the easier it is to extract','тем легче получить'],['the cheaper it is','тем он дешевле']],0,'Keep in mind из учебника.'),
+  K('Ferrous metallurgy is the metallurgy of…','Чёрная металлургия — это металлургия…',[['iron and its alloys','железа и его сплавов'],['copper and zinc','меди и цинка'],['gold','золота']],0,'Темиртау, Актобе, Соколов-Сарбай, Лисаковск.'),
+  K('Separating ore by sinking/floating in a liquid is called…','Отделение руды по тому, тонет она или всплывает в жидкости, называется…',[['flotation','флотация'],['electrolysis','электролиз'],['distillation','перегонка']],0,'Flotation — флотация.'),
+  K('Metals attracted to magnets (Fe, Co, Ni) are…','Металлы, которые притягиваются магнитом (Fe, Co, Ni), называются…',[['ferromagnetic','ферромагнитные'],['noble','благородные'],['alkali','щелочные']],0,'Их можно отделить магнитом.'),
+  K('Thermite reaction:','Термитная реакция:',['2Al + Fe₂O₃ → Al₂O₃ + 2Fe','Fe + Al₂O₃ → FeO + Al','2Al + 3O₂ → Al₂O₃'],0,'Алюминий восстанавливает железо из оксида с выделением огромного тепла.')]},
+ {id:'4', en:'Metal alloys', ru:'Сплавы', qs:[
+  K('An alloy is…','Сплав — это…',[['a mixture of a metal with other metals (or elements)','смесь металла с другими металлами (или элементами)'],['a pure metal','чистый металл'],['a metal oxide','оксид металла']],0,'Alloy — сплав. Его делают, чтобы улучшить свойства.'),
+  K('Why are metals made into alloys?','Зачем делают сплавы?',[['to get better properties for industry','чтобы получить лучшие свойства для промышленности'],['to make them cheaper to look at','чтобы были красивее'],['to make them liquid','чтобы стали жидкими']],0,'Прочность, твёрдость, стойкость к коррозии.'),
+  K('Steel is iron with carbon…','Сталь — это железо с углеродом…',['less than 2%','2–4%','more than 10%'],0,'Сталь: C < 2%.'),
+  K('Cast iron is iron with carbon…','Чугун — это железо с углеродом…',['2–4% (and S, Mn, P)','less than 2%','about 50%'],0,'Чугун: 2–4% C + S, Mn, P.'),
+  K('Stainless steel differs from carbon steel by containing…','Нержавеющая сталь отличается от углеродистой содержанием…',[['chromium','хрома'],['gold','золота'],['sodium','натрия']],0,'Хром не даёт стали ржаветь.'),
+  K('Why is pure aluminium not used for aeroplane bodies?','Почему корпус самолёта не делают из чистого алюминия?',[['it is too soft; alloys are much stronger','он слишком мягкий, сплавы намного прочнее'],['it is too heavy','он слишком тяжёлый'],['it conducts electricity','он проводит ток']],0,'Используют сплавы алюминия (дюралюминий).'),
+  K('Gold item marked 585 contains…','Золото 585 пробы содержит…',[['585 parts of gold in 1000 parts of alloy','585 частей золота на 1000 частей сплава'],['585 g of gold','585 г золота'],['58.5 g of gold','58,5 г золота']],0,'Остальные 415 частей — медь, серебро, палладий и др.'),
+  K('Mass of pure gold in a 3 g necklace of 585 gold:','Масса чистого золота в цепочке 3 г 585 пробы:',['1.755 g','5.85 g','1.245 g','0.585 g'],0,'3 · 0,585 = 1,755 г.'),
+  K('Bronze and brass are alloys of…','Бронза и латунь — сплавы…',[['copper','меди'],['iron','железа'],['aluminium','алюминия']],0,'Латунь — медь + цинк, бронза — медь + олово.'),
+  K('Which is an example of non-ferrous metallurgy city in Kazakhstan?','Какой город — центр цветной металлургии Казахстана?',['Oskemen','Temirtau','Lisakovsk'],0,'Цветная: Оскемен, Риддер, Шымкент, Павлодар, Балхаш, Жезказган. Темиртау — чёрная.')]},
+ {id:'5', en:'Problems with impurities', ru:'Задачи с примесями', qs:[
+  K('A sample has 40% impurities. What % is the pure substance?','В образце 40% примесей. Сколько % чистого вещества?',['60%','40%','140%'],0,'100% − 40% = 60%.'),
+  K('34 kg of Al₂O₃ with 40% impurities. Mass of pure Al₂O₃?','34 кг Al₂O₃ с 40% примесей. Масса чистого Al₂O₃?',['20.4 kg','13.6 kg','34 kg'],0,'34 · 0,6 = 20,4 кг.'),
+  K('2Al₂O₃ → 4Al + 3O₂. From 20.4 kg pure Al₂O₃ (M = 102), mass of Al?','2Al₂O₃ → 4Al + 3O₂. Из 20,4 кг чистого Al₂O₃ (M = 102) — сколько Al?',['10.8 kg','5.4 kg','21.6 kg'],0,'n(Al₂O₃) = 0,2 кмоль → n(Al) = 0,4 кмоль → 0,4 · 27 = 10,8 кг.'),
+  K('Pure Al₂O₃ needed is 71.4 kg; corundum has 30% impurities. Mass of corundum?','Нужно 71,4 кг чистого Al₂O₃, корунд содержит 30% примесей. Масса корунда?',['102 kg','92.8 kg','71.4 kg'],0,'Чистого 70%: 71,4 : 0,7 = 102 кг.'),
+  K('CaCO₃ → CaO + CO₂. 119 g limestone, 16% impurities. Volume of CO₂ (STP)?','CaCO₃ → CaO + CO₂. 119 г известняка, 16% примесей. Объём CO₂ (н.у.)?',['≈ 22.4 L','≈ 26.7 L','≈ 11.2 L'],0,'Чистого 119 · 0,84 ≈ 100 г → 1 моль CaCO₃ → 1 моль CO₂ → 22,4 л.'),
+  K('10 g marble (CaCO₃), 5% impurities, + HCl. Volume of CO₂ (STP)?','10 г мрамора (CaCO₃), 5% примесей, + HCl. Объём CO₂ (н.у.)?',['≈ 2.13 L','2.24 L','≈ 1.12 L'],0,'9,5 г : 100 = 0,095 моль → 0,095 · 22,4 ≈ 2,13 л.'),
+  K('Mg + 2HCl → MgCl₂ + H₂. 44.8 L H₂ (STP). Mass of a 40% pure Mg sample?','Mg + 2HCl → MgCl₂ + H₂. 44,8 л H₂ (н.у.). Масса образца Mg чистотой 40%?',['120 g','48 g','19.2 g'],0,'n(H₂) = 2 моль → Mg 2 моль = 48 г чистого → 48 : 0,4 = 120 г.'),
+  K('2Ag₂O → 4Ag + O₂. 29 g sample, 20% impurities (M Ag₂O = 232). Volume of O₂?','2Ag₂O → 4Ag + O₂. 29 г образца, 20% примесей (M Ag₂O = 232). Объём O₂?',['1.12 L','2.24 L','0.56 L'],0,'Чистого 23,2 г = 0,1 моль → O₂ 0,05 моль → 1,12 л.'),
+  K('FeCO₃ + 2HCl → … + CO₂. 30.93 g ore gives 4.48 L CO₂. % of impurities? (M FeCO₃ = 116)','FeCO₃ + 2HCl → … + CO₂. Из 30,93 г руды 4,48 л CO₂. % примесей? (M FeCO₃ = 116)',['25%','75%','23.2%'],0,'CO₂ 0,2 моль → FeCO₃ 23,2 г. Примеси 30,93 − 23,2 = 7,73 г → 25%.'),
+  K('2NaNO₃ → 2NaNO₂ + O₂. 400 g saltpeter gave 33.6 L O₂. % of impurities? (M NaNO₃ = 85)','2NaNO₃ → 2NaNO₂ + O₂. Из 400 г селитры 33,6 л O₂. % примесей? (M NaNO₃ = 85)',['36.25%','63.75%','25%'],0,'O₂ 1,5 моль → NaNO₃ 3 моль = 255 г. Примеси 145 г : 400 = 36,25%.'),
+  K('CuO + C → Cu + CO. 230 g CuO gave 160 g Cu. Percentage yield?','CuO + C → Cu + CO. Из 230 г CuO получили 160 г Cu. Выход?',['≈ 87%','≈ 70%','100%'],0,'Теоретически 230 : 80 · 64 = 184 г. 160 : 184 ≈ 87%.'),
+  K('Fe₂O₃ + 3C → 2Fe + 3CO. 720 kg Fe₂O₃ gave 490 kg Fe. Percentage yield?','Fe₂O₃ + 3C → 2Fe + 3CO. Из 720 кг Fe₂O₃ получили 490 кг Fe. Выход?',['≈ 97.2%','≈ 68%','≈ 90%'],0,'n = 4,5 кмоль → Fe 9 кмоль = 504 кг. 490 : 504 ≈ 97,2%.'),
+  K('Fe₃O₄ + 4H₂ → 3Fe + 4H₂O. 23.2 g ore with 75% Fe₃O₄ (M = 232). Volume of H₂?','Fe₃O₄ + 4H₂ → 3Fe + 4H₂O. 23,2 г руды, 75% Fe₃O₄ (M = 232). Объём H₂?',['6.72 L','8.96 L','2.24 L'],0,'17,4 г = 0,075 моль → H₂ 0,3 моль → 6,72 л.')]}
+];
+const CHEAT = [
+ ['6.1','Металлическая связь',['Мало валентных электронов → отдают их → <b>electron sea</b> (электронный газ). Металлы — восстановители.','Свойства: проводят ток и тепло, блестят, <b>ductile</b> (в проволоку), <b>malleable</b> (ковкие). Hg — жидкий, W — 3422 °C.']],
+ ['6.1','Решётки',[`<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"><div style="text-align:center">${cubeSVG('bcc')}<b>bcc</b><br>Na, K, Li, W, V, Ba, Pb</div><div style="text-align:center">${cubeSVG('fcc')}<b>fcc</b><br>Au, Ag, Cu, Ni, Pt, Pd</div><div style="text-align:center">${hcpSVG()}<b>hcp</b><br>Mg, Zn, Be, Ca, Os, Cr</div></div>`]],
+ ['6.1','Реакции',['2Mg + O₂ → 2MgO · 2Na + 2H₂O → 2NaOH + H₂ · Zn + H₂SO₄ → ZnSO₄ + H₂']],
+ ['6.2','Сплавы',['Сталь: Fe + C <b>< 2%</b>. Чугун: Fe + C <b>2–4%</b> + S, Mn, P. Нержавейка — + <b>Cr</b>.','Проба 585: 585 частей золота на 1000.']],
+ ['6.4','Задачи с примесями',['1) Чистое = масса · (100% − примеси%). 2) n = m : M (газ: n = V : 22,4). 3) Пропорция по коэффициентам. 4) m = n · M.','Нужна масса руды: чистое : доля чистого. Выход = практическое : теоретическое · 100%.']]
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let showRu = store.get('dariyaMetals_ru', true);
+let run = null;
+const praise = ['Отлично, Дария!','В точку!','Так держать!','Химик растёт!','Верно!','Чётко!'];
+const oops   = ['Почти! Запомни:','Не беда, разберём:','Тут ловушка:','Смотри, как правильно:'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){ ['home','quiz','results','cheat'].forEach(s=> $('#'+s).hidden = s!==id); window.scrollTo({top:0}); }
+
+/* ---------- HOME ---------- */
+/* ---------- ПУТЬ ДО 100% ---------- */
+const FINALS_NEED = 3;
+const qKey = q => q.en;
+const ALLQ = () => LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id})));
+const getPath = () => { const p = store.get('dariyaMetals_path', {}); p.parts=p.parts||{}; p.finals=p.finals||[]; p.seen=p.seen||[]; return p; };
+const stamp = () => { const d=new Date(); const z=n=>String(n).padStart(2,'0'); return `${z(d.getDate())}.${z(d.getMonth()+1)} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+const partsDone = p => LEVELS.every(l=>p.parts[l.id]);
+const allDone = p => partsDone(p) && p.finals.length>=FINALS_NEED && p.seen.length>=ALLQ().length;
+function startFinal(){
+  const p = getPath(), seen = new Set(p.seen), all = ALLQ();
+  const fresh = shuffle(all.filter(q=>!seen.has(qKey(q)))), old = shuffle(all.filter(q=>seen.has(qKey(q))));
+  startRun({name:'Пробный СОР', key:'final', qs:shuffle(fresh.concat(old).slice(0,20)), noShuffle:true});
+}
+function renderPath(){
+  const p = getPath(), total = ALLQ().length, seenN = Math.min(p.seen.length,total);
+  const steps = LEVELS.map(l=>({ok:!!p.parts[l.id], t:`Часть ${l.id} «${l.en}» на 100%`, d:p.parts[l.id]}));
+  for(let i=0;i<FINALS_NEED;i++) steps.push({ok:!!p.finals[i], t:`Пробный СОР № ${i+1} на 100%`, d:p.finals[i]});
+  steps.push({ok:seenN>=total, t:`Каждый вопрос верно отвечен в пробных СОР`, d:`${seenN} из ${total}`, cnt:1});
+  const n = steps.filter(x=>x.ok).length, win = allDone(p);
+  $('#path').innerHTML = `<div class="path${win?' win':''}">
+    ${win?`<div class="win-t">Готова к СОР! ✓</div><p class="sub">Всё пройдено на 100%. Покажи этот экран маме.</p>`:
+      `<h2>Задание от мамы: всё на 100%</h2><p class="sub">Засчитывается только полное прохождение без единой ошибки. «Повторить ошибки» помогает выучить, но в зачёт не идёт — потом пройди часть заново целиком.</p>`}
+    <div class="pbar"><i style="width:${Math.round(n/steps.length*100)}%"></i></div><div class="label">${n} из ${steps.length}</div>
+    <ol style="margin-top:10px">${steps.map(x=>`<li class="${x.ok?'ok':''}"><span class="ck">${x.ok?'✓':''}</span><span>${esc(x.t)}${x.d?`<small>${x.cnt?'':'пройдено '}${esc(x.d)}</small>`:''}</span></li>`).join('')}</ol></div>`;
+}
+
+function renderHome(){
+  renderPath();
+  const best = store.get('dariyaMetals_best', {});
+  const total = LEVELS.reduce((n,l)=>n+l.qs.length,0);
+  $('#totalQ').textContent = total + ' заданий';
+  const el = $('#levels'); el.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b = document.createElement('button'); b.className='lvl'; b.type='button';
+    const bs = best[l.id];
+    b.innerHTML = `<span class="code">${esc(l.id)}</span><span class="t">${esc(l.en)}</span><span class="r">${esc(l.ru)}</span>
+      <span class="meta"><span>${l.qs.length} заданий</span>${bs!=null?`<span class="best">рекорд ${bs}%</span>`:'<span>не пройдено</span>'}</span>`;
+    b.onclick = ()=> startRun({name:l.id+' · '+l.en, key:l.id, qs:l.qs.map(q=>({...q,lvl:l.id}))});
+    el.appendChild(b);
+  });
+  const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
+  const bb = best['final'];
+  boss.innerHTML = `<span class="code">СОР</span><span class="grow"><span class="t">Пробный СОР</span><br>
+    <span class="r">20 случайных заданий из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
+    <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
+  const pp = getPath(), unlocked = partsDone(pp);
+  if(!unlocked){ boss.classList.add('locked'); boss.querySelector('.r').textContent = 'Откроется, когда все 5 частей пройдены на 100%.'; }
+  else boss.querySelector('.r').textContent = `20 случайных заданий, сначала те, что ещё не попадались. Нужно ${FINALS_NEED} раза на 100%: сделано ${Math.min(pp.finals.length,FINALS_NEED)}.`;
+  boss.onclick = ()=>{ if(!partsDone(getPath())){ alertBox(); return; } startFinal(); };
+  el.appendChild(boss);
+  
+}
+
+/* ---------- QUIZ ---------- */
+function startRun(cfg){
+  run = {...cfg, qs: cfg.noShuffle ? cfg.qs : shuffle(cfg.qs), i:0, score:0, streak:0, bestStreak:0, xp:0, wrong:[]};
+  $('#qLevelName').textContent = run.name;
+  show('quiz'); renderQ();
+}
+function ruLine(t){ return showRu && t ? `<p class="qru">${esc(t)}</p>` : ''; }
+function renderQ(){
+  const q = run.qs[run.i], n = run.qs.length;
+  $('#qCount').textContent = (run.i+1)+'/'+n;
+  $('#qBar').style.width = (run.i/n*100)+'%';
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  const card = $('#qCard'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const tag = `<div class="qtag"><span class="label">Часть ${esc(q.lvl)}</span><span class="label">${q.t==='sort'?'распредели':'выбери ответ'}</span></div>`;
+  if(q.t==='sort') return renderSort(q, card, tag);
+  let opts = q.o.map((o,idx)=>({o,idx}));
+  if(!q.fixed) opts = shuffle(opts);
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}${q.img||""}
+    <div class="opts">${opts.map((x,k)=>`<button type="button" class="opt" data-idx="${x.idx}"><span class="k">${'ABCDE'[k]}</span><span class="ot">${esc(x.o[0])}${showRu?`<small>${esc(x.o[1])}</small>`:''}</span></button>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint">Клавиши 1–${opts.length} для ответа, Enter — дальше</span><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> answerMC(q, +b.dataset.idx));
+  $('#nextBtn').onclick = next;
+}
+function answerMC(q, idx){
+  const ok = idx===q.a;
+  $('#qCard').querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true; const i=+b.dataset.idx;
+    if(i===q.a) b.classList.add('correct'); else if(i===idx) b.classList.add('wrong');
+  });
+  grade(q, ok, q.o[q.a][0] + (q.o[q.a][1]!==q.o[q.a][0] ? ' — '+q.o[q.a][1] : ''));
+}
+function renderSort(q, card, tag){
+  const items = shuffle(q.items.map((it,k)=>({it,k})));
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}${q.img||""}
+    <div class="sort">${items.map(x=>`<div class="srow" data-k="${x.k}"><span class="it">${esc(x.it[0])}${showRu?`<small>${esc(x.it[1])}</small>`:''}</span>
+      <span class="seg" role="group">${q.cats.map((c,ci)=>`<button type="button" data-c="${ci}" title="${esc(c[1])}">${esc(c[0])}</button>`).join('')}</span></div>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint" id="sortHint">Выбери вариант для каждой строки</span>
+      <span style="display:flex;gap:10px"><button class="btn primary" id="checkBtn" type="button" disabled>Проверить</button><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></span></div>`;
+  const choice = {};
+  card.querySelectorAll('.srow').forEach(row=>{
+    row.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=>{
+      if(row.dataset.done) return;
+      row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      choice[row.dataset.k] = +b.dataset.c;
+      $('#checkBtn').disabled = Object.keys(choice).length < q.items.length;
+    });
+  });
+  $('#checkBtn').onclick = ()=>{
+    let right=0;
+    card.querySelectorAll('.srow').forEach(row=>{
+      row.dataset.done='1'; const it=q.items[+row.dataset.k]; const good = choice[row.dataset.k]===it[2];
+      row.classList.add(good?'ok':'no'); if(good) right++;
+      else row.insertAdjacentHTML('beforeend', `<span class="fix">Правильно: ${esc(q.cats[it[2]][0])}</span>`);
+      row.querySelectorAll('.seg button').forEach(x=>x.disabled=true);
+    });
+    $('#checkBtn').hidden = true;
+    const ok = right===q.items.length;
+    grade(q, ok, q.items.map(it=>it[0]+' → '+q.cats[it[2]][0]).join('; '), `${right} из ${q.items.length} верно. `);
+  };
+  $('#nextBtn').onclick = next;
+}
+function grade(q, ok, correctText, prefix=''){
+  if(ok){ run.score++; run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak); run.xp += 10 + Math.min(run.streak,5)*2; }
+  else { run.streak=0; run.wrong.push({q, correctText}); }
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  $('#fbBox').innerHTML = `<div class="fb ${ok?'good':'bad'}"><span class="v">${ok?pick(praise):pick(oops)}</span>
+    <p>${esc(prefix)}${esc(q.ex)}</p>${q.term?`<span class="term">${esc(q.term)}</span>`:''}</div>`;
+  const nb = $('#nextBtn'); nb.hidden=false; nb.textContent = run.i===run.qs.length-1 ? 'Результат →' : 'Дальше →'; nb.focus({preventScroll:true});
+}
+function next(){ run.i++; if(run.i>=run.qs.length) return finish(); renderQ(); }
+
+document.addEventListener('keydown', e=>{
+  if($('#quiz').hidden) return;
+  const nb = $('#nextBtn');
+  if(e.key==='Enter' && nb && !nb.hidden){ e.preventDefault(); next(); return; }
+  const n = parseInt(e.key,10);
+  if(n>=1){ const b = $('#qCard').querySelectorAll('.opt')[n-1]; if(b && !b.disabled) b.click(); }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  const n = run.qs.length, pct = Math.round(run.score/n*100);
+  const mark = pct>=85?5:pct>=65?4:pct>=40?3:2;
+  $('#qBar').style.width='100%';
+  const best = store.get('dariyaMetals_best', {});
+  const isRecord = best[run.key]==null || pct>best[run.key];
+  if(!run.isRetry && isRecord){ best[run.key]=pct; store.set('dariyaMetals_best', best); }
+  let credit = '';
+  if(!run.isRetry){ const p = getPath();
+    if(run.key==='final'){ const bad=new Set(run.wrong.map(w=>qKey(w.q))); run.qs.forEach(q=>{ const k=qKey(q); if(!bad.has(k)&&!p.seen.includes(k)) p.seen.push(k); });
+      if(pct===100){ p.finals.push(stamp()); credit = `Засчитано: пробный СОР ${Math.min(p.finals.length,FINALS_NEED)} из ${FINALS_NEED}.`; } }
+    else if(pct===100 && !p.parts[run.key]){ p.parts[run.key]=stamp(); credit='Часть засчитана!'; }
+    else if(pct===100) credit='Часть уже засчитана раньше.';
+    store.set('dariyaMetals_path', p);
+    if(allDone(p)) credit = 'Всё пройдено на 100%. Ты готова к СОР! Покажи маме главный экран.'; }
+  $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
+  $('#rLevel').textContent = run.name;
+  $('#rTitle').textContent = mark===5?'Дария, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
+  $('#rMsg').textContent = run.isRetry ? (run.wrong.length ? 'Ещё есть ошибки — повтори их ещё раз.' : 'Ошибки исправлены! Теперь нажми «Пройти заново» — в зачёт идёт только полное прохождение на 100%.')
+    : run.wrong.length ? 'Для зачёта нужно 100%. Прочитай ошибки ниже, нажми «Повторить ошибки», а потом «Пройти заново».' : (credit || 'Ни одной ошибки!');
+  $('#rNums').innerHTML = `<span class="pill">${run.score} из ${n} верно</span><span class="pill">+${run.xp} XP</span><span class="pill streak">лучшая серия ×${run.bestStreak}</span>${(!run.isRetry && isRecord)?'<span class="pill" style="border-color:var(--good);color:var(--good)">новый рекорд</span>':''}`;
+  $('#mistWrap').hidden = !run.wrong.length; $('#retryMist').hidden = !run.wrong.length;
+  $('#mistList').innerHTML = run.wrong.map(w=>`<div class="mi"><div class="label">Часть ${esc(w.q.lvl)}</div><div class="q">${esc(w.q.en)}</div>
+    ${showRu&&w.q.ru?`<div class="e">${esc(w.q.ru)}</div>`:''}<div class="a">✓ ${esc(w.correctText)}</div><div class="e">${esc(w.q.ex)}</div></div>`).join('');
+  show('results');
+}
+$('#retryMist').onclick = ()=>{ const qs = run.wrong.map(w=>w.q); const name=run.name; const key=run.key; startRun({name:'Работа над ошибками · '+name, key, qs}); run.isRetry=true; };
+$('#retryAll').onclick = ()=>{ const base = run.key==='final' ? null : LEVELS.find(l=>l.id===run.key);
+  if(base) startRun({name:base.id+' · '+base.en, key:base.id, qs:base.qs.map(q=>({...q,lvl:base.id}))});
+  else startFinal(); };
+$('#toHome').onclick = ()=>{ renderHome(); show('home'); };
+$('#quitBtn').onclick = ()=>{ renderHome(); show('home'); };
+
+/* ---------- CHEAT SHEET ---------- */
+$('#cheatBody').innerHTML = CHEAT.map(([code,title,pts])=>`<div class="cs"><h3><span class="code">${code}</span>${esc(title)}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+$('#openCheat').onclick = ()=> show('cheat');
+$('#cheatBack').onclick = ()=> show('home');
+
+
+function alertBox(){ const r=document.querySelector('#levels .boss .r'); if(r){ r.textContent='Сначала пройди все 5 частей на 100% — список выше.'; r.style.fontWeight='700'; } }
+$('#ruToggle').checked = showRu;
+$('#ruToggle').onchange = e=>{ showRu = e.target.checked; store.set('dariyaMetals_ru', showRu); };
+renderHome();
+</script>
