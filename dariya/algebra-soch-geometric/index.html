@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<title>Дария: пробный СОЧ, алгебра, глава 3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column "lab notebook" on faint graph paper; periodic-table tiles carry levels and scores. */
+:root{
+  --bg:#F2F5F7; --grid:rgba(30,91,216,.06); --card:#FFFFFF; --ink:#0F1E2A; --muted:#566876; --line:#D6DEE5;
+  --accent:#1E5BD8; --accent-soft:#E4ECFC; --flame:#D9660A; --flame-soft:#FCEBDD;
+  --good:#12805A; --good-soft:#E1F3EA; --bad:#C2303B; --bad-soft:#FBE5E7;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:780px; margin:0 auto; padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:26px}
+.tile{width:118px; height:132px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card);
+  display:grid; grid-template-rows:auto 1fr auto; padding:8px 10px; flex:none; box-shadow:6px 6px 0 var(--accent)}
+.tile .num{font-family:var(--f-mono); font-weight:700; font-size:15px}
+.tile .sym{font-family:var(--f-display); font-weight:800; font-size:50px; line-height:1; align-self:center}
+.tile .nm{font-size:12px; font-weight:700}
+.tile .ms{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.hero-text{flex:1; min-width:240px}
+.hero h1{font-size:clamp(26px,5vw,38px); line-height:1.1; margin-block:6px 10px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+.btn{border:2px solid var(--ink); background:var(--card); padding:10px 16px; border-radius:8px; font-weight:700;
+  display:inline-flex; gap:8px; align-items:center; transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.switch{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--muted);
+  border:1.5px dashed var(--line); padding:8px 12px; border-radius:8px; background:var(--card)}
+.switch input{accent-color:var(--accent); width:18px; height:18px}
+
+/* Levels grid */
+.levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.lvl{text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px 12px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; transition:border-color .12s, transform .12s}
+.lvl:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lvl .code{grid-row:span 3; width:52px; height:58px; border:2px solid var(--ink); border-radius:5px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:700; font-size:17px; background:var(--accent-soft)}
+.lvl .t{font-weight:800; line-height:1.25}
+.lvl .r{font-size:13px; color:var(--muted); line-height:1.3}
+.lvl .meta{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; display:flex; gap:10px; flex-wrap:wrap}
+.best{color:var(--good); font-weight:700}
+.boss{grid-column:1/-1; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+  border:none; border-radius:12px; padding:18px 20px; text-align:left}
+.boss .code{width:60px; height:66px; border:2px solid var(--bg); border-radius:6px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:800; font-size:18px; background:var(--flame); color:#fff; flex:none}
+.boss .t{font-family:var(--f-display); font-size:20px}
+.boss .r{opacity:.8; font-size:14px}
+.boss .grow{flex:1; min-width:200px}
+.boss:hover{transform:translateY(-2px)}
+.section-h{display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; gap:12px; flex-wrap:wrap}
+.section-h h2{font-size:18px}
+
+/* Quiz */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.qtop .grow{flex:1; min-width:140px}
+.bar{height:10px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.stats{display:flex; gap:8px; font-family:var(--f-mono); font-size:13px}
+.pill{padding:4px 10px; border-radius:99px; background:var(--card); border:1.5px solid var(--line); white-space:nowrap}
+.pill.streak{background:var(--flame-soft); border-color:var(--flame); color:var(--flame); font-weight:700}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:22px; box-shadow:6px 6px 0 var(--line)}
+.qtag{display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.qen{font-size:clamp(19px,3.2vw,23px); font-weight:800; line-height:1.3; margin:0}
+.qru{margin:8px 0 0; color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; background:var(--bg); border:2px solid var(--line);
+  border-radius:10px; padding:12px 14px; transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono); font-weight:700; width:26px; height:26px; border-radius:6px; border:1.5px solid currentColor;
+  display:grid; place-items:center; flex:none; font-size:13px; opacity:.7}
+.opt .ot{min-width:0}
+.opt .ot small{display:block; color:var(--muted); font-size:13px}
+.opt.correct{border-color:var(--good); background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+
+.sort{display:grid; gap:8px; margin-top:18px}
+.srow{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px;
+  border:2px solid var(--line); border-radius:10px; background:var(--bg)}
+.srow .it{font-weight:700; min-width:0; flex:1 1 160px}
+.srow .it small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+.seg{display:inline-flex; border:1.5px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{border:none; background:var(--card); padding:7px 11px; font-size:13px; font-weight:700; border-right:1.5px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent); color:#fff}
+.srow.ok{border-color:var(--good); background:var(--good-soft)}
+.srow.no{border-color:var(--bad); background:var(--bad-soft)}
+.srow .fix{font-size:13px; font-weight:700; color:var(--good); width:100%}
+
+.fb{margin-top:18px; border-radius:10px; padding:14px 16px; border:2px solid; display:grid; gap:6px}
+.fb.good{border-color:var(--good); background:var(--good-soft)}
+.fb.bad{border-color:var(--bad); background:var(--bad-soft)}
+.fb .v{font-weight:800}
+.fb p{margin:0}
+.term{font-family:var(--f-mono); font-size:13px; display:inline-block; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--line); justify-self:start}
+.qactions{display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center}
+.hint{font-size:13px; color:var(--muted)}
+
+/* Results */
+.res-head{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.mark{width:120px; height:134px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card); display:grid;
+  grid-template-rows:auto 1fr auto; padding:8px 10px; box-shadow:6px 6px 0 var(--flame); flex:none}
+.mark .sym{font-family:var(--f-display); font-weight:800; font-size:56px; line-height:1; align-self:center}
+.res-head h2{font-size:clamp(22px,4vw,30px)}
+.res-nums{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.mist{display:grid; gap:12px; margin-top:12px}
+.mi{background:var(--card); border:1.5px solid var(--line); border-left:5px solid var(--bad); border-radius:8px; padding:12px 14px}
+.mi .q{font-weight:800}
+.mi .a{color:var(--good); font-weight:700; margin-top:4px}
+.mi .e{color:var(--muted); font-size:14px; margin-top:4px}
+
+/* Cheat sheet */
+.cheat{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}.tbl{overflow-x:auto}
+.cs{background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:16px 18px}
+.cs h3{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.cs h3 .code{font-family:var(--f-mono); font-size:12px; border:1.5px solid var(--ink); border-radius:4px; padding:2px 6px; background:var(--accent-soft)}
+.cs ul{margin:0; padding-left:20px; display:grid; gap:4px; grid-template-columns:minmax(0,1fr)}
+.cs li{max-width:68ch}
+.cs b{font-weight:800}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse; font-size:14px; min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:left}
+.tbl th{font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+
+@media (max-width:520px){ .card{padding:16px} .tile{width:96px; height:110px} .tile .sym{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.path{border:2.5px solid var(--ink);border-radius:10px;padding:16px;background:var(--card);margin-top:24px}
+.path h2{font-size:18px;margin:0 0 4px}
+.path .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.path ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.path li .ck{flex:0 0 24px;height:24px;border-radius:6px;border:2px solid var(--line,#ccc);display:grid;place-items:center;font-weight:800;font-size:14px}
+.path li.ok .ck{background:var(--good);border-color:var(--good);color:#fff}
+.path li small{display:block;color:var(--muted);font-size:12.5px}
+.path .pbar{height:10px;border-radius:6px;background:var(--line,#ddd);overflow:hidden;margin:10px 0 2px}
+.path .pbar i{display:block;height:100%;background:var(--good)}
+.path.win{border-color:var(--good);background:var(--good-soft)}
+.path .win-t{font-family:var(--f-display);font-size:22px;color:var(--good);margin:4px 0}
+.boss.locked{opacity:.55;cursor:not-allowed}
+.boss.locked:hover{transform:none}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="tile" aria-hidden="true">
+      <span class="num">3</span><span class="sym" style="font-size:40px">bq</span>
+      <span><span class="nm">Arsen</span></span>
+    </div>
+    <div class="hero-text">
+      <div class="label">Algebra 9 · Chapter 3 · SAT (СОЧ)</div>
+      <h1>Дария, пробный СОЧ: геометрическая прогрессия</h1>
+      <p>Глава 3: geometric sequence, general term, geometric mean, sum of the first n terms и задачи как в СОЧ. Вопросы на английском, под ними перевод (можно выключить). После каждого ответа — решение. Пройди 5 частей на 100%, потом три пробных СОЧ.</p><label class="switch" for="ruToggle"><input type="checkbox" id="ruToggle" checked> Показывать перевод на русский</label>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openCheat" type="button">Шпаргалка</button>
+    
+  </div>
+
+  <div id="path"></div>
+  <div class="section-h"><h2>Части повторения</h2><span class="label" id="totalQ"></span></div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <button class="btn" id="quitBtn" type="button" aria-label="Выйти к темам">← Назад</button>
+    <div class="grow">
+      <div class="label" id="qLevelName" style="margin-bottom:6px"></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="stats"><span class="pill" id="qCount">1/10</span><span class="pill streak" id="qStreak" hidden></span></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-head">
+    <div class="mark" aria-hidden="true"><span class="label" id="rMarkLbl">оценка</span><span class="sym" id="rMark">5</span><span class="label" id="rPct">100%</span></div>
+    <div style="flex:1; min-width:220px">
+      <div class="label" id="rLevel"></div>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+      <div class="res-nums" id="rNums"></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:22px">
+    <button class="btn primary" id="retryMist" type="button">Повторить ошибки</button>
+    <button class="btn" id="retryAll" type="button">Пройти заново</button>
+    <button class="btn" id="toHome" type="button">В начало</button>
+  </div>
+  <div id="mistWrap">
+    <div class="section-h"><h2>Работа над ошибками</h2></div>
+    <div class="mist" id="mistList"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" hidden>
+  <div class="qtop"><button class="btn" id="cheatBack" type="button">← Назад</button><div class="grow"><div class="label">Шпаргалка · глава 4</div></div></div>
+  <div class="cheat" id="cheatBody"></div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const K=(en,ru,o,a,ex)=>({en,ru,o:o.map(x=>Array.isArray(x)?x:[x,x]),a,ex});
+const LEVELS = [
+ {id:'1', en:'Geometric sequence', ru:'Геометрическая прогрессия, знаменатель q', qs:[
+  K('Which sequence is geometric?','Какая последовательность — геометрическая прогрессия?',['3, 6, 12, 24, …','2, 5, 8, 11, …','1, 4, 9, 16, …','1, 2, 4, 7, …'],0,'Каждый член умножается на одно и то же число (2). 2, 5, 8 — арифметическая (прибавляем 3).'),
+  K('Each term of a geometric sequence is obtained from the previous one by…','Каждый член геометрической прогрессии получается из предыдущего…',[['multiplying by the same number q','умножением на одно и то же число q'],['adding the same number d','прибавлением одного и того же числа d'],['squaring','возведением в квадрат']],0,'b(n+1) = b(n) · q. q — common ratio (знаменатель).'),
+  K('Find q: 5, 15, 45, …','Найди q: 5, 15, 45, …',['3','10','5','1/3'],0,'q = 15 : 5 = 3.'),
+  K('Find q: 64, 16, 4, 1, …','Найди q: 64, 16, 4, 1, …',['1/4','4','−4','−12'],0,'q = 16 : 64 = 1/4.'),
+  K('Find q: 2, −6, 18, …','Найди q: 2, −6, 18, …',['−3','3','−8','−4'],0,'q = −6 : 2 = −3. Знаки чередуются, значит q < 0.'),
+  K('Next term: 81, 27, 9, …','Следующий член: 81, 27, 9, …',['3','0','1','−9'],0,'q = 1/3, 9 · 1/3 = 3.'),
+  K('Next term: 1, −2, 4, −8, …','Следующий член: 1, −2, 4, −8, …',['16','−16','12','−12'],0,'q = −2: −8 · (−2) = 16.'),
+  K('Can q be 0 in a geometric sequence?','Может ли q быть равен 0?',[['no — terms and q are never 0','нет: ни q, ни члены не равны 0'],['yes','да']],0,'По определению b₁ ≠ 0 и q ≠ 0.'),
+  K('Is 7, 7, 7, 7, … geometric?','Является ли 7, 7, 7, 7, … геометрической?',[['yes, q = 1','да, q = 1'],['no','нет']],0,'Умножаем на 1. (Она же арифметическая с d = 0.)'),
+  K('b₁ = 4, q = 3. Find b₃.','b₁ = 4, q = 3. Найди b₃.',['36','12','10','108'],0,'b₂ = 12, b₃ = 36.'),
+  K('If q < 0, the terms…','Если q < 0, то члены…',[['alternate signs','чередуют знаки'],['are all negative','все отрицательные'],['all equal','все равны']],0,'Например 1, −2, 4, −8.'),
+  K('b₁ = 5 > 0 and q = 1/2. The sequence is…','b₁ = 5 > 0 и q = 1/2. Прогрессия…',[['decreasing','убывающая'],['increasing','возрастающая'],['constant','постоянная']],0,'Умножаем на ½ — числа уменьшаются: 5; 2,5; 1,25; …')]},
+ {id:'2', en:'General term', ru:'Формула n-го члена', qs:[
+  K('The general term of a geometric sequence:','Формула n-го члена геометрической прогрессии:',['bₙ = b₁ · qⁿ⁻¹','bₙ = b₁ + (n − 1)q','bₙ = b₁ · qⁿ','bₙ = n · q'],0,'Степень n − 1: b₁ уже есть, умножаем ещё n − 1 раз.'),
+  K('b₁ = 3, q = 2. Find b₅.','b₁ = 3, q = 2. Найди b₅.',['48','96','30','24'],0,'b₅ = 3 · 2⁴ = 3 · 16 = 48.'),
+  K('b₁ = 2, q = 3. Find b₄.','b₁ = 2, q = 3. Найди b₄.',['54','162','18','24'],0,'2 · 3³ = 2 · 27 = 54.'),
+  K('b₁ = −1, q = 2. Find b₆.','b₁ = −1, q = 2. Найди b₆.',['−32','32','−64','−12'],0,'−1 · 2⁵ = −32.'),
+  K('b₁ = 64, q = 1/2. Find b₇.','b₁ = 64, q = 1/2. Найди b₇.',['1','2','1/2','32'],0,'64 · (1/2)⁶ = 64/64 = 1.'),
+  K('b₁ = 5, q = −2. Find b₄.','b₁ = 5, q = −2. Найди b₄.',['−40','40','−80','80'],0,'5 · (−2)³ = 5 · (−8) = −40.'),
+  K('3, 6, 12, … Find b₈.','3, 6, 12, … Найди b₈.',['384','768','192','48'],0,'3 · 2⁷ = 3 · 128 = 384.'),
+  K('bₙ = 3 · 2ⁿ⁻¹. Find b₄.','bₙ = 3 · 2ⁿ⁻¹. Найди b₄.',['24','48','12','18'],0,'3 · 2³ = 24.'),
+  K('b₁ = 2, b₄ = 54. Find q.','b₁ = 2, b₄ = 54. Найди q.',['3','27','9','4'],0,'b₄ = b₁q³ → q³ = 27 → q = 3.'),
+  K('b₂ = 6, b₄ = 54, q > 0. Find b₁.','b₂ = 6, b₄ = 54, q > 0. Найди b₁.',['2','3','18','1'],0,'b₄ : b₂ = q² = 9 → q = 3, b₁ = 6 : 3 = 2.'),
+  K('b₃ = 12, b₅ = 48, q < 0. Find b₁.','b₃ = 12, b₅ = 48, q < 0. Найди b₁.',['3','−3','6','−6'],0,'q² = 4 → q = −2, b₁ = b₃ : q² = 12 : 4 = 3.'),
+  K('2, 4, 8, … Which term equals 256?','2, 4, 8, … Какой по номеру член равен 256?',['8th','7th','9th','128th'],0,'2 · 2ⁿ⁻¹ = 2ⁿ = 256 = 2⁸ → n = 8.')]},
+ {id:'3', en:'Geometric mean', ru:'Среднее геометрическое', qs:[
+  K('Property of a geometric sequence:','Свойство геометрической прогрессии:',['bₙ² = bₙ₋₁ · bₙ₊₁','2bₙ = bₙ₋₁ + bₙ₊₁','bₙ = bₙ₋₁ + bₙ₊₁','bₙ² = bₙ₋₁ + bₙ₊₁'],0,'Квадрат каждого члена (кроме первого) равен произведению соседей. 2bₙ = сумма — это для арифметической.'),
+  K('Geometric mean of 4 and 9:','Среднее геометрическое 4 и 9:',['6','6,5','13','36'],0,'√(4 · 9) = √36 = 6.'),
+  K('Geometric mean of 2 and 32:','Среднее геометрическое 2 и 32:',['8','17','16','64'],0,'√64 = 8.'),
+  K('Geometric mean of 3 and 27:','Среднее геометрическое 3 и 27:',['9','15','81','12'],0,'√81 = 9.'),
+  K('Geometric mean of 1/4 and 16:','Среднее геометрическое 1/4 и 16:',['2','4','8','1/2'],0,'√(1/4 · 16) = √4 = 2.'),
+  K('Positive sequence: b₄ = 8, b₆ = 18. Find b₅.','Все члены положительные: b₄ = 8, b₆ = 18. Найди b₅.',['12','13','144','10'],0,'b₅² = 8 · 18 = 144 → b₅ = 12.'),
+  K('5, x, 20 is geometric and x > 0. Find x.','5, x, 20 — геометрическая, x > 0. Найди x.',['10','12,5','15','100'],0,'x² = 5 · 20 = 100 → x = 10.'),
+  K('2, x, 18 is geometric. Find all x.','2, x, 18 — геометрическая. Найди все x.',['±6','6','9','±36'],0,'x² = 36 → x = 6 или x = −6 (тогда q = −3).'),
+  K('Insert one positive number between 1 and 49 to make a geometric sequence.','Вставь одно положительное число между 1 и 49, чтобы получилась геометрическая.',['7','25','24','49'],0,'√49 = 7: 1, 7, 49 (q = 7).'),
+  K('For 4 and 16: arithmetic mean 10. Geometric mean?','Для 4 и 16 среднее арифметическое 10. А среднее геометрическое?',['8','10','12','64'],0,'√(4 · 16) = √64 = 8. Среднее геометрическое не больше среднего арифметического.'),
+  K('x − 1, x + 1, 2x + 2 form a geometric sequence (x ≠ −1). Find x.','x − 1, x + 1, 2x + 2 — геометрическая (x ≠ −1). Найди x.',['3','1','2','5'],0,'(x + 1)² = (x − 1) · 2(x + 1) → x + 1 = 2x − 2 → x = 3. Получаем 2, 4, 8.')]},
+ {id:'4', en:'Sum of the first n terms', ru:'Сумма первых n членов', qs:[
+  K('Sum of the first n terms (q ≠ 1):','Сумма первых n членов (q ≠ 1):',['Sₙ = b₁(qⁿ − 1) / (q − 1)','Sₙ = (b₁ + bₙ)n / 2','Sₙ = b₁ · qⁿ','Sₙ = n · b₁ · q'],0,'(b₁ + bₙ)n/2 — это для арифметической.'),
+  K('If q = 1, then Sₙ =','Если q = 1, то Sₙ =',['n · b₁','b₁','0','b₁ / n'],0,'Все члены равны b₁, их n штук.'),
+  K('1 + 2 + 4 + 8 + 16 =','1 + 2 + 4 + 8 + 16 =',['31','32','30','16'],0,'Формула: 1 · (2⁵ − 1)/(2 − 1) = 31.'),
+  K('b₁ = 3, q = 2. Find S₄.','b₁ = 3, q = 2. Найди S₄.',['45','48','24','93'],0,'3 · (16 − 1)/1 = 45. Проверка: 3 + 6 + 12 + 24.'),
+  K('b₁ = 2, q = 3. Find S₄.','b₁ = 2, q = 3. Найди S₄.',['80','54','160','26'],0,'2 · (81 − 1)/(3 − 1) = 2 · 80 / 2 = 80.'),
+  K('b₁ = 1, q = −2. Find S₅.','b₁ = 1, q = −2. Найди S₅.',['11','−11','31','33'],0,'((−2)⁵ − 1)/(−2 − 1) = (−33)/(−3) = 11. Проверка: 1 − 2 + 4 − 8 + 16.'),
+  K('b₁ = 5, q = 1. Find S₆.','b₁ = 5, q = 1. Найди S₆.',['30','5','6','0'],0,'6 · 5 = 30.'),
+  K('b₁ = 64, q = 1/2. Find S₄.','b₁ = 64, q = 1/2. Найди S₄.',['120','128','60','124'],0,'64 + 32 + 16 + 8 = 120.'),
+  K('1 + 3 + 9 + … + 243 =','1 + 3 + 9 + … + 243 =',['364','243','729','363'],0,'243 = 3⁵, значит 6 членов. S₆ = (3⁶ − 1)/(3 − 1) = 728/2 = 364.'),
+  K('q = 3 and S₃ = 26. Find b₁.','q = 3 и S₃ = 26. Найди b₁.',['2','1','3','13'],0,'b₁ · (27 − 1)/2 = 13b₁ = 26 → b₁ = 2.'),
+  K('b₁ = 2, q = 2, Sₙ = 62. Find n.','b₁ = 2, q = 2, Sₙ = 62. Найди n.',['5','6','4','31'],0,'2(2ⁿ − 1) = 62 → 2ⁿ = 32 → n = 5.')]},
+ {id:'5', en:'Word problems', ru:'Задачи в жизни (как в СОЧ)', qs:[
+  K('100 bacteria double every hour. How many after 5 hours?','100 бактерий удваиваются каждый час. Сколько через 5 часов?',['3200','1000','1600','6400'],0,'100 · 2⁵ = 3200.'),
+  K('A car worth 10 000 000 ₸ loses 10% of its value each year. Value after 2 years?','Машина стоит 10 000 000 ₸ и дешевеет на 10% в год. Сколько через 2 года?',['8 100 000 ₸','8 000 000 ₸','9 000 000 ₸','8 190 000 ₸'],0,'q = 0,9: 10 000 000 · 0,9² = 8 100 000.'),
+  K('A deposit of 100 000 ₸ grows 10% per year. Amount after 3 years?','Вклад 100 000 ₸, +10% в год. Сколько через 3 года?',['133 100 ₸','130 000 ₸','133 000 ₸','121 000 ₸'],0,'100 000 · 1,1³ = 133 100.'),
+  K('A ball dropped from 81 m bounces to 1/3 of its height each time. Height after the 3rd bounce?','Мяч упал с 81 м, каждый раз отскакивает на 1/3 высоты. Высота после 3-го отскока?',['3 m','9 m','27 m','1 m'],0,'81 · (1/3)³ = 81/27 = 3 м.'),
+  K('Each person sends a message to 3 new people. Round 1: 3 people. How many get it in round 4?','Каждый пересылает сообщение 3 новым людям. В 1-м круге получили 3 человека. Сколько получат в 4-м круге?',['81','27','12','120'],0,'3, 9, 27, 81 → b₄ = 3⁴ = 81.'),
+  K('Same chain: how many people in total after 4 rounds?','Та же цепочка: сколько всего людей получили за 4 круга?',['120','81','40','243'],0,'3 + 9 + 27 + 81 = 120 (S₄).'),
+  K('Is 2, 6, 18, … arithmetic or geometric?','2, 6, 18, … — арифметическая или геометрическая?',[['geometric, q = 3','геометрическая, q = 3'],['arithmetic, d = 4','арифметическая, d = 4']],0,'6 : 2 = 18 : 6 = 3, а разности 4 и 12 — разные.'),
+  K('−3, 6, −12, … Find b₆.','−3, 6, −12, … Найди b₆.',['96','−96','48','192'],0,'q = −2: −3 · (−2)⁵ = −3 · (−32) = 96.'),
+  K('b₁ = 1, q = 3. Find S₅.','b₁ = 1, q = 3. Найди S₅.',['121','81','243','122'],0,'(3⁵ − 1)/(3 − 1) = 242/2 = 121.'),
+  K('The sum of the first three terms is 21, q = 2. Find b₁.','Сумма первых трёх членов 21, q = 2. Найди b₁.',['3','7','5','2'],0,'b₁ + 2b₁ + 4b₁ = 7b₁ = 21 → b₁ = 3.'),
+  K('1 + 2 + 4 + … + 2⁹ =','1 + 2 + 4 + … + 2⁹ =',['1023','1024','512','511'],0,'10 членов: (2¹⁰ − 1)/(2 − 1) = 1023.')]}
+];
+const CHEAT = [
+ ['1','Определение',['<b>Geometric sequence</b>: bₙ₊₁ = bₙ · q. q — <b>common ratio</b> (знаменатель), q = bₙ₊₁ : bₙ.','b₁ ≠ 0, q ≠ 0. q < 0 — знаки чередуются.']],
+ ['2','General term',['<b>bₙ = b₁ · qⁿ⁻¹</b>','Найти q по двум членам: b₄ : b₁ = q³, b₄ : b₂ = q².']],
+ ['3','Geometric mean',['<b>bₙ² = bₙ₋₁ · bₙ₊₁</b>','Среднее геометрическое чисел a и b: <b>√(a · b)</b>. Для a, x, b: x = ±√(ab).']],
+ ['4','Sum of first n terms',['<b>Sₙ = b₁(qⁿ − 1) / (q − 1)</b>, q ≠ 1.','Если q = 1: Sₙ = n · b₁.','Проценты: +10% → q = 1,1; −10% → q = 0,9.']]
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let showRu = store.get('dariyaGeoSeq_ru', true);
+let run = null;
+const praise = ['Отлично, Дария!','В точку!','Так держать!','Математик растёт!','Верно!','Чётко!'];
+const oops   = ['Почти! Запомни:','Не беда, разберём:','Тут ловушка:','Смотри, как правильно:'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){ ['home','quiz','results','cheat'].forEach(s=> $('#'+s).hidden = s!==id); window.scrollTo({top:0}); }
+
+/* ---------- HOME ---------- */
+/* ---------- ПУТЬ ДО 100% ---------- */
+const FINALS_NEED = 3;
+const qKey = q => q.en;
+const ALLQ = () => LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id})));
+const getPath = () => { const p = store.get('dariyaGeoSeq_path', {}); p.parts=p.parts||{}; p.finals=p.finals||[]; p.seen=p.seen||[]; return p; };
+const stamp = () => { const d=new Date(); const z=n=>String(n).padStart(2,'0'); return `${z(d.getDate())}.${z(d.getMonth()+1)} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+const partsDone = p => LEVELS.every(l=>p.parts[l.id]);
+const allDone = p => partsDone(p) && p.finals.length>=FINALS_NEED && p.seen.length>=ALLQ().length;
+function startFinal(){
+  const p = getPath(), seen = new Set(p.seen), all = ALLQ();
+  const fresh = shuffle(all.filter(q=>!seen.has(qKey(q)))), old = shuffle(all.filter(q=>seen.has(qKey(q))));
+  startRun({name:'Пробный СОЧ', key:'final', qs:shuffle(fresh.concat(old).slice(0,20)), noShuffle:true});
+}
+function renderPath(){
+  const p = getPath(), total = ALLQ().length, seenN = Math.min(p.seen.length,total);
+  const steps = LEVELS.map(l=>({ok:!!p.parts[l.id], t:`Часть ${l.id} «${l.en}» на 100%`, d:p.parts[l.id]}));
+  for(let i=0;i<FINALS_NEED;i++) steps.push({ok:!!p.finals[i], t:`Пробный СОЧ № ${i+1} на 100%`, d:p.finals[i]});
+  steps.push({ok:seenN>=total, t:`Каждый вопрос верно отвечен в пробных СОЧ`, d:`${seenN} из ${total}`, cnt:1});
+  const n = steps.filter(x=>x.ok).length, win = allDone(p);
+  $('#path').innerHTML = `<div class="path${win?' win':''}">
+    ${win?`<div class="win-t">Готова к СОЧ! ✓</div><p class="sub">Всё пройдено на 100%. Покажи этот экран маме.</p>`:
+      `<h2>Задание от мамы: всё на 100%</h2><p class="sub">Засчитывается только полное прохождение без единой ошибки. «Повторить ошибки» помогает выучить, но в зачёт не идёт — потом пройди часть заново целиком.</p>`}
+    <div class="pbar"><i style="width:${Math.round(n/steps.length*100)}%"></i></div><div class="label">${n} из ${steps.length}</div>
+    <ol style="margin-top:10px">${steps.map(x=>`<li class="${x.ok?'ok':''}"><span class="ck">${x.ok?'✓':''}</span><span>${esc(x.t)}${x.d?`<small>${x.cnt?'':'пройдено '}${esc(x.d)}</small>`:''}</span></li>`).join('')}</ol></div>`;
+}
+
+function renderHome(){
+  renderPath();
+  const best = store.get('dariyaGeoSeq_best', {});
+  const total = LEVELS.reduce((n,l)=>n+l.qs.length,0);
+  $('#totalQ').textContent = total + ' заданий';
+  const el = $('#levels'); el.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b = document.createElement('button'); b.className='lvl'; b.type='button';
+    const bs = best[l.id];
+    b.innerHTML = `<span class="code">${esc(l.id)}</span><span class="t">${esc(l.en)}</span><span class="r">${esc(l.ru)}</span>
+      <span class="meta"><span>${l.qs.length} заданий</span>${bs!=null?`<span class="best">рекорд ${bs}%</span>`:'<span>не пройдено</span>'}</span>`;
+    b.onclick = ()=> startRun({name:l.id+' · '+l.en, key:l.id, qs:l.qs.map(q=>({...q,lvl:l.id}))});
+    el.appendChild(b);
+  });
+  const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
+  const bb = best['final'];
+  boss.innerHTML = `<span class="code">СОЧ</span><span class="grow"><span class="t">Пробный СОЧ</span><br>
+    <span class="r">20 случайных заданий из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
+    <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
+  const pp = getPath(), unlocked = partsDone(pp);
+  if(!unlocked){ boss.classList.add('locked'); boss.querySelector('.r').textContent = 'Откроется, когда все 5 частей пройдены на 100%.'; }
+  else boss.querySelector('.r').textContent = `20 случайных заданий, сначала те, что ещё не попадались. Нужно ${FINALS_NEED} раза на 100%: сделано ${Math.min(pp.finals.length,FINALS_NEED)}.`;
+  boss.onclick = ()=>{ if(!partsDone(getPath())){ alertBox(); return; } startFinal(); };
+  el.appendChild(boss);
+  
+}
+
+/* ---------- QUIZ ---------- */
+function startRun(cfg){
+  run = {...cfg, qs: cfg.noShuffle ? cfg.qs : shuffle(cfg.qs), i:0, score:0, streak:0, bestStreak:0, xp:0, wrong:[]};
+  $('#qLevelName').textContent = run.name;
+  show('quiz'); renderQ();
+}
+function ruLine(t){ return showRu && t ? `<p class="qru">${esc(t)}</p>` : ''; }
+function renderQ(){
+  const q = run.qs[run.i], n = run.qs.length;
+  $('#qCount').textContent = (run.i+1)+'/'+n;
+  $('#qBar').style.width = (run.i/n*100)+'%';
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  const card = $('#qCard'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const tag = `<div class="qtag"><span class="label">Часть ${esc(q.lvl)}</span><span class="label">${q.t==='sort'?'распредели':'выбери ответ'}</span></div>`;
+  if(q.t==='sort') return renderSort(q, card, tag);
+  let opts = q.o.map((o,idx)=>({o,idx}));
+  if(!q.fixed) opts = shuffle(opts);
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="opts">${opts.map((x,k)=>`<button type="button" class="opt" data-idx="${x.idx}"><span class="k">${'ABCDE'[k]}</span><span class="ot">${esc(x.o[0])}${showRu?`<small>${esc(x.o[1])}</small>`:''}</span></button>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint">Клавиши 1–${opts.length} для ответа, Enter — дальше</span><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> answerMC(q, +b.dataset.idx));
+  $('#nextBtn').onclick = next;
+}
+function answerMC(q, idx){
+  const ok = idx===q.a;
+  $('#qCard').querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true; const i=+b.dataset.idx;
+    if(i===q.a) b.classList.add('correct'); else if(i===idx) b.classList.add('wrong');
+  });
+  grade(q, ok, q.o[q.a][0] + (q.o[q.a][1]!==q.o[q.a][0] ? ' — '+q.o[q.a][1] : ''));
+}
+function renderSort(q, card, tag){
+  const items = shuffle(q.items.map((it,k)=>({it,k})));
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="sort">${items.map(x=>`<div class="srow" data-k="${x.k}"><span class="it">${esc(x.it[0])}${showRu?`<small>${esc(x.it[1])}</small>`:''}</span>
+      <span class="seg" role="group">${q.cats.map((c,ci)=>`<button type="button" data-c="${ci}" title="${esc(c[1])}">${esc(c[0])}</button>`).join('')}</span></div>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint" id="sortHint">Выбери вариант для каждой строки</span>
+      <span style="display:flex;gap:10px"><button class="btn primary" id="checkBtn" type="button" disabled>Проверить</button><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></span></div>`;
+  const choice = {};
+  card.querySelectorAll('.srow').forEach(row=>{
+    row.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=>{
+      if(row.dataset.done) return;
+      row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      choice[row.dataset.k] = +b.dataset.c;
+      $('#checkBtn').disabled = Object.keys(choice).length < q.items.length;
+    });
+  });
+  $('#checkBtn').onclick = ()=>{
+    let right=0;
+    card.querySelectorAll('.srow').forEach(row=>{
+      row.dataset.done='1'; const it=q.items[+row.dataset.k]; const good = choice[row.dataset.k]===it[2];
+      row.classList.add(good?'ok':'no'); if(good) right++;
+      else row.insertAdjacentHTML('beforeend', `<span class="fix">Правильно: ${esc(q.cats[it[2]][0])}</span>`);
+      row.querySelectorAll('.seg button').forEach(x=>x.disabled=true);
+    });
+    $('#checkBtn').hidden = true;
+    const ok = right===q.items.length;
+    grade(q, ok, q.items.map(it=>it[0]+' → '+q.cats[it[2]][0]).join('; '), `${right} из ${q.items.length} верно. `);
+  };
+  $('#nextBtn').onclick = next;
+}
+function grade(q, ok, correctText, prefix=''){
+  if(ok){ run.score++; run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak); run.xp += 10 + Math.min(run.streak,5)*2; }
+  else { run.streak=0; run.wrong.push({q, correctText}); }
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  $('#fbBox').innerHTML = `<div class="fb ${ok?'good':'bad'}"><span class="v">${ok?pick(praise):pick(oops)}</span>
+    <p>${esc(prefix)}${esc(q.ex)}</p>${q.term?`<span class="term">${esc(q.term)}</span>`:''}</div>`;
+  const nb = $('#nextBtn'); nb.hidden=false; nb.textContent = run.i===run.qs.length-1 ? 'Результат →' : 'Дальше →'; nb.focus({preventScroll:true});
+}
+function next(){ run.i++; if(run.i>=run.qs.length) return finish(); renderQ(); }
+
+document.addEventListener('keydown', e=>{
+  if($('#quiz').hidden) return;
+  const nb = $('#nextBtn');
+  if(e.key==='Enter' && nb && !nb.hidden){ e.preventDefault(); next(); return; }
+  const n = parseInt(e.key,10);
+  if(n>=1){ const b = $('#qCard').querySelectorAll('.opt')[n-1]; if(b && !b.disabled) b.click(); }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  const n = run.qs.length, pct = Math.round(run.score/n*100);
+  const mark = pct>=85?5:pct>=65?4:pct>=40?3:2;
+  $('#qBar').style.width='100%';
+  const best = store.get('dariyaGeoSeq_best', {});
+  const isRecord = best[run.key]==null || pct>best[run.key];
+  if(!run.isRetry && isRecord){ best[run.key]=pct; store.set('dariyaGeoSeq_best', best); }
+  let credit = '';
+  if(!run.isRetry){ const p = getPath();
+    if(run.key==='final'){ const bad=new Set(run.wrong.map(w=>qKey(w.q))); run.qs.forEach(q=>{ const k=qKey(q); if(!bad.has(k)&&!p.seen.includes(k)) p.seen.push(k); });
+      if(pct===100){ p.finals.push(stamp()); credit = `Засчитано: пробный СОЧ ${Math.min(p.finals.length,FINALS_NEED)} из ${FINALS_NEED}.`; } }
+    else if(pct===100 && !p.parts[run.key]){ p.parts[run.key]=stamp(); credit='Часть засчитана!'; }
+    else if(pct===100) credit='Часть уже засчитана раньше.';
+    store.set('dariyaGeoSeq_path', p);
+    if(allDone(p)) credit = 'Всё пройдено на 100%. Ты готова к СОЧ! Покажи маме главный экран.'; }
+  $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
+  $('#rLevel').textContent = run.name;
+  $('#rTitle').textContent = mark===5?'Дария, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
+  $('#rMsg').textContent = run.isRetry ? (run.wrong.length ? 'Ещё есть ошибки — повтори их ещё раз.' : 'Ошибки исправлены! Теперь нажми «Пройти заново» — в зачёт идёт только полное прохождение на 100%.')
+    : run.wrong.length ? 'Для зачёта нужно 100%. Прочитай ошибки ниже, нажми «Повторить ошибки», а потом «Пройти заново».' : (credit || 'Ни одной ошибки!');
+  $('#rNums').innerHTML = `<span class="pill">${run.score} из ${n} верно</span><span class="pill">+${run.xp} XP</span><span class="pill streak">лучшая серия ×${run.bestStreak}</span>${(!run.isRetry && isRecord)?'<span class="pill" style="border-color:var(--good);color:var(--good)">новый рекорд</span>':''}`;
+  $('#mistWrap').hidden = !run.wrong.length; $('#retryMist').hidden = !run.wrong.length;
+  $('#mistList').innerHTML = run.wrong.map(w=>`<div class="mi"><div class="label">Часть ${esc(w.q.lvl)}</div><div class="q">${esc(w.q.en)}</div>
+    ${showRu&&w.q.ru?`<div class="e">${esc(w.q.ru)}</div>`:''}<div class="a">✓ ${esc(w.correctText)}</div><div class="e">${esc(w.q.ex)}</div></div>`).join('');
+  show('results');
+}
+$('#retryMist').onclick = ()=>{ const qs = run.wrong.map(w=>w.q); const name=run.name; const key=run.key; startRun({name:'Работа над ошибками · '+name, key, qs}); run.isRetry=true; };
+$('#retryAll').onclick = ()=>{ const base = run.key==='final' ? null : LEVELS.find(l=>l.id===run.key);
+  if(base) startRun({name:base.id+' · '+base.en, key:base.id, qs:base.qs.map(q=>({...q,lvl:base.id}))});
+  else startFinal(); };
+$('#toHome').onclick = ()=>{ renderHome(); show('home'); };
+$('#quitBtn').onclick = ()=>{ renderHome(); show('home'); };
+
+/* ---------- CHEAT SHEET ---------- */
+$('#cheatBody').innerHTML = CHEAT.map(([code,title,pts])=>`<div class="cs"><h3><span class="code">${code}</span>${esc(title)}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+$('#openCheat').onclick = ()=> show('cheat');
+$('#cheatBack').onclick = ()=> show('home');
+
+
+function alertBox(){ const r=document.querySelector('#levels .boss .r'); if(r){ r.textContent='Сначала пройди все 5 частей на 100% — список выше.'; r.style.fontWeight='700'; } }
+$('#ruToggle').checked = showRu;
+$('#ruToggle').onchange = e=>{ showRu = e.target.checked; store.set('dariyaGeoSeq_ru', showRu); };
+renderHome();
+</script>
