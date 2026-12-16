@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дария: биология, СОЧ — главы 6, 7, 8</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column "lab notebook" on faint graph paper; periodic-table tiles carry levels and scores. */
+:root{
+  --bg:#F2F5F7; --grid:rgba(30,91,216,.06); --card:#FFFFFF; --ink:#0F1E2A; --muted:#566876; --line:#D6DEE5;
+  --accent:#1E5BD8; --accent-soft:#E4ECFC; --flame:#D9660A; --flame-soft:#FCEBDD;
+  --good:#12805A; --good-soft:#E1F3EA; --bad:#C2303B; --bad-soft:#FBE5E7;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:780px; margin:0 auto; padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:26px}.hero>:last-child{flex:1 1 280px;min-width:0}
+.tile{width:118px; height:132px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card);
+  display:grid; grid-template-rows:auto 1fr auto; padding:8px 10px; flex:none; box-shadow:6px 6px 0 var(--accent)}
+.tile .num{font-family:var(--f-mono); font-weight:700; font-size:15px}
+.tile .sym{font-family:var(--f-display); font-weight:800; font-size:50px; line-height:1; align-self:center}
+.tile .nm{font-size:12px; font-weight:700}
+.tile .ms{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.hero-text{flex:1; min-width:240px}
+.hero h1{font-size:clamp(26px,5vw,38px); line-height:1.1; margin-block:6px 10px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+.btn{border:2px solid var(--ink); background:var(--card); padding:10px 16px; border-radius:8px; font-weight:700;
+  display:inline-flex; gap:8px; align-items:center; transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.switch{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--muted);
+  border:1.5px dashed var(--line); padding:8px 12px; border-radius:8px; background:var(--card)}
+.switch input{accent-color:var(--accent); width:18px; height:18px}
+
+/* Levels grid */
+.levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.lvl{text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px 12px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; transition:border-color .12s, transform .12s}
+.lvl:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lvl .code{grid-row:span 3; width:52px; height:58px; border:2px solid var(--ink); border-radius:5px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:700; font-size:17px; background:var(--accent-soft)}
+.lvl .t{font-weight:800; line-height:1.25}
+.lvl .r{font-size:13px; color:var(--muted); line-height:1.3}
+.lvl .meta{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; display:flex; gap:10px; flex-wrap:wrap}
+.best{color:var(--good); font-weight:700}
+.boss{grid-column:1/-1; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+  border:none; border-radius:12px; padding:18px 20px; text-align:left}
+.boss .code{width:60px; height:66px; border:2px solid var(--bg); border-radius:6px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:800; font-size:18px; background:var(--flame); color:#fff; flex:none}
+.boss .t{font-family:var(--f-display); font-size:20px}
+.boss .r{opacity:.8; font-size:14px}
+.boss .grow{flex:1; min-width:200px}
+.boss:hover{transform:translateY(-2px)}
+.section-h{display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; gap:12px; flex-wrap:wrap}
+.section-h h2{font-size:18px}
+
+/* Quiz */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.qtop .grow{flex:1; min-width:140px}
+.bar{height:10px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.stats{display:flex; gap:8px; font-family:var(--f-mono); font-size:13px}
+.pill{padding:4px 10px; border-radius:99px; background:var(--card); border:1.5px solid var(--line); white-space:nowrap}
+.pill.streak{background:var(--flame-soft); border-color:var(--flame); color:var(--flame); font-weight:700}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:22px; box-shadow:6px 6px 0 var(--line)}
+.qtag{display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.qen{font-size:clamp(19px,3.2vw,23px); font-weight:800; line-height:1.3; margin:0}
+.qru{margin:8px 0 0; color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; background:var(--bg); border:2px solid var(--line);
+  border-radius:10px; padding:12px 14px; transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono); font-weight:700; width:26px; height:26px; border-radius:6px; border:1.5px solid currentColor;
+  display:grid; place-items:center; flex:none; font-size:13px; opacity:.7}
+.opt .ot{min-width:0}
+.opt .ot small{display:block; color:var(--muted); font-size:13px}
+.opt.correct{border-color:var(--good); background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+
+.sort{display:grid; gap:8px; margin-top:18px}
+.srow{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px;
+  border:2px solid var(--line); border-radius:10px; background:var(--bg)}
+.srow .it{font-weight:700; min-width:0; flex:1 1 160px}
+.srow .it small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+.seg{display:inline-flex; border:1.5px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{border:none; background:var(--card); padding:7px 11px; font-size:13px; font-weight:700; border-right:1.5px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent); color:#fff}
+.srow.ok{border-color:var(--good); background:var(--good-soft)}
+.srow.no{border-color:var(--bad); background:var(--bad-soft)}
+.srow .fix{font-size:13px; font-weight:700; color:var(--good); width:100%}
+
+.fb{margin-top:18px; border-radius:10px; padding:14px 16px; border:2px solid; display:grid; gap:6px}
+.fb.good{border-color:var(--good); background:var(--good-soft)}
+.fb.bad{border-color:var(--bad); background:var(--bad-soft)}
+.fb .v{font-weight:800}
+.fb p{margin:0}
+.term{font-family:var(--f-mono); font-size:13px; display:inline-block; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--line); justify-self:start}
+.qactions{display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center}
+.hint{font-size:13px; color:var(--muted)}
+
+/* Results */
+.res-head{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.mark{width:120px; height:134px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card); display:grid;
+  grid-template-rows:auto 1fr auto; padding:8px 10px; box-shadow:6px 6px 0 var(--flame); flex:none}
+.mark .sym{font-family:var(--f-display); font-weight:800; font-size:56px; line-height:1; align-self:center}
+.res-head h2{font-size:clamp(22px,4vw,30px)}
+.res-nums{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.mist{display:grid; gap:12px; margin-top:12px}
+.mi{background:var(--card); border:1.5px solid var(--line); border-left:5px solid var(--bad); border-radius:8px; padding:12px 14px}
+.mi .q{font-weight:800}
+.mi .a{color:var(--good); font-weight:700; margin-top:4px}
+.mi .e{color:var(--muted); font-size:14px; margin-top:4px}
+
+/* Cheat sheet */
+.cheat{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}.tbl{overflow-x:auto}
+.cs{background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:16px 18px}
+.cs h3{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.cs h3 .code{font-family:var(--f-mono); font-size:12px; border:1.5px solid var(--ink); border-radius:4px; padding:2px 6px; background:var(--accent-soft)}
+.cs ul{margin:0; padding-left:20px; display:grid; gap:4px; grid-template-columns:minmax(0,1fr)}
+.cs li{max-width:68ch}
+.cs b{font-weight:800}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse; font-size:14px; min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:left}
+.tbl th{font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+
+@media (max-width:520px){ .card{padding:16px} .tile{width:96px; height:110px} .tile .sym{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.path{border:2.5px solid var(--ink);border-radius:10px;padding:16px;background:var(--card);margin-top:24px}
+.path h2{font-size:18px;margin:0 0 4px}
+.path .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.path ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.path li .ck{flex:0 0 24px;height:24px;border-radius:6px;border:2px solid var(--line,#ccc);display:grid;place-items:center;font-weight:800;font-size:14px}
+.path li.ok .ck{background:var(--good);border-color:var(--good);color:#fff}
+.path li small{display:block;color:var(--muted);font-size:12.5px}
+.path .pbar{height:10px;border-radius:6px;background:var(--line,#ddd);overflow:hidden;margin:10px 0 2px}
+.path .pbar i{display:block;height:100%;background:var(--good)}
+.path.win{border-color:var(--good);background:var(--good-soft)}
+.path .win-t{font-family:var(--f-display);font-size:22px;color:var(--good);margin:4px 0}
+.boss.locked{opacity:.55;cursor:not-allowed}
+.boss.locked:hover{transform:none}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="tile" aria-hidden="true">
+      <span class="num">6–8</span><span class="sym" style="font-size:40px">Bio</span>
+      <span><span class="nm">Arsen</span></span>
+    </div>
+    <div class="hero-text">
+      <div class="label">Biology 9 · Chapters 6–8 · SAT (СОЧ)</div>
+      <h1>Дария, СОЧ по биологии: дыхание, выделение, регуляция</h1>
+      <p>Главы 6, 7 и 8 учебника Biology 9 (с. 47–78): клеточное дыхание и усталость мышц; нефрон, работа почек, болезни и азотистые отходы; нейроны, нервный импульс, регуляция, гомеостаз и ауксин. Вопросы на английском, под ними перевод. Пройди 5 частей на 100%, потом три пробных СОЧ.</p><label class="switch" for="ruToggle"><input type="checkbox" id="ruToggle" checked> Показывать перевод на русский</label>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openCheat" type="button">Шпаргалка</button>
+    
+  </div>
+
+  <div id="path"></div>
+  <div class="section-h"><h2>Части повторения</h2><span class="label" id="totalQ"></span></div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <button class="btn" id="quitBtn" type="button" aria-label="Выйти к темам">← Назад</button>
+    <div class="grow">
+      <div class="label" id="qLevelName" style="margin-bottom:6px"></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="stats"><span class="pill" id="qCount">1/10</span><span class="pill streak" id="qStreak" hidden></span></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-head">
+    <div class="mark" aria-hidden="true"><span class="label" id="rMarkLbl">оценка</span><span class="sym" id="rMark">5</span><span class="label" id="rPct">100%</span></div>
+    <div style="flex:1; min-width:220px">
+      <div class="label" id="rLevel"></div>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+      <div class="res-nums" id="rNums"></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:22px">
+    <button class="btn primary" id="retryMist" type="button">Повторить ошибки</button>
+    <button class="btn" id="retryAll" type="button">Пройти заново</button>
+    <button class="btn" id="toHome" type="button">В начало</button>
+  </div>
+  <div id="mistWrap">
+    <div class="section-h"><h2>Работа над ошибками</h2></div>
+    <div class="mist" id="mistList"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" hidden>
+  <div class="qtop"><button class="btn" id="cheatBack" type="button">← Назад</button><div class="grow"><div class="label">Шпаргалка · глава 4</div></div></div>
+  <div class="cheat" id="cheatBody"></div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const K=(en,ru,o,a,ex)=>({en,ru,o:o.map(x=>Array.isArray(x)?x:[x,x]),a,ex});
+const LEVELS = [
+ {id:'6', en:'Chapter 6. Respiration', ru:'Клеточное дыхание и усталость мышц', qs:[
+  K('Cellular respiration is…','Клеточное дыхание — это…',[['breaking down organic molecules (glucose) to produce energy','расщепление органических молекул (глюкозы) с выделением энергии'],['breathing air in and out','вдох и выдох'],['making glucose from light','образование глюкозы на свету']],0,'Энергия для клетки (ATP).'),
+  K('Aerobic respiration takes place in…','Аэробное дыхание идёт в…',[['the cytoplasm and mitochondria','цитоплазме и митохондриях'],['the nucleus','ядре'],['the cell membrane only','только в мембране']],0,'Нужен кислород.'),
+  K('Equation of aerobic respiration:','Уравнение аэробного дыхания:',['C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy','C₆H₁₂O₆ → 2C₃H₆O₃ + energy','C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + energy'],0,'Второе — молочнокислое брожение, третье — спиртовое.'),
+  K('Aerobic respiration gives … more energy than anaerobic.','Аэробное дыхание даёт больше энергии, чем анаэробное, в…',[['18–19 times','18–19 раз'],['2 times','2 раза'],['100 times','100 раз']],0,'По учебнику: 18–19 раз.'),
+  K('Anaerobic respiration takes place in…','Анаэробное дыхание идёт в…',[['the cytoplasm','цитоплазме'],['mitochondria','митохондриях'],['the nucleus','ядре']],0,'Без кислорода, только цитоплазма.'),
+  K('Product of lactic acid fermentation:','Продукт молочнокислого брожения:',[['lactic acid C₃H₆O₃','молочная кислота C₃H₆O₃'],['ethanol','этанол'],['oxygen','кислород']],0,'C₆H₁₂O₆ → 2C₃H₆O₃ + energy.'),
+  K('Products of alcoholic fermentation:','Продукты спиртового брожения:',[['ethanol and carbon dioxide','этанол и углекислый газ'],['lactic acid','молочная кислота'],['water and oxygen','вода и кислород']],0,'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + energy.'),
+  K('Which respiration do yeasts use to break down glucose?','Какое дыхание используют дрожжи?',[['alcoholic fermentation','спиртовое брожение'],['lactic acid fermentation','молочнокислое брожение'],['aerobic respiration','аэробное']],0,'Поэтому в опыте шарик наполняется CO₂.'),
+  K('Obligate anaerobes…','Облигатные анаэробы…',[['die if oxygen is present','погибают в присутствии кислорода'],['die without oxygen','погибают без кислорода'],['live with and without oxygen','живут и с кислородом, и без']],0,'С кислородом и без — это facultative anaerobes.'),
+  K('Muscle fatigue is caused by accumulation of…','Усталость мышц вызвана накоплением…',[['lactic acid','молочной кислоты'],['ethanol','этанола'],['glucose','глюкозы']],0,'При нагрузке кислорода не хватает → анаэробное дыхание.'),
+  K('After rest, lactic acid is…','После отдыха молочная кислота…',[['carried to the liver and converted, then broken down with oxygen','уносится в печень, превращается и окисляется кислородом'],['stored in muscles forever','остаётся в мышцах навсегда'],['turned into alcohol','превращается в спирт']],0,'Мышца возвращается в норму.'),
+  K('Why does the heart never get tired?','Почему сердце не устаёт?',[['it has its own blood vessels bringing much oxygen, no lactic acid','у него свои сосуды, много кислорода — молочная кислота не копится'],['it does not work','оно не работает'],['it uses alcohol','оно использует спирт']],0,'Факт из 6.2.'),
+  K('Which statements are true? Human is…','Человек — это…',[['an aerobic organism','аэробный организм'],['an anaerobic organism','анаэробный организм']],0,'Но мышцы при нагрузке могут дышать анаэробно.')]},
+ {id:'7a', en:'Chapter 7. Nephron and kidney function', ru:'Нефрон, образование мочи, работа почек', qs:[
+  K('Filtering units of a kidney are called…','Фильтрующие единицы почки называются…',[['nephrons','нефроны'],['neurons','нейроны'],['alveoli','альвеолы']],0,'Около 1 миллиона в каждой почке.'),
+  K('The ball of capillaries in a nephron is the…','Клубочек капилляров в нефроне — это…',[['glomerulus','клубочек (glomerulus)'],['loop of Henle','петля Генле'],['ureter','мочеточник']],0,'Его окружает Bowman’s capsule.'),
+  K('Bowman’s capsule is…','Капсула Боумена —…',[['the cup-shaped end of the tubule around the glomerulus','чашевидный конец канальца вокруг клубочка'],['a blood vessel','кровеносный сосуд'],['part of the bladder','часть мочевого пузыря']],0,'Сюда фильтруется жидкость.'),
+  K('Urine is formed in … stages.','Моча образуется в … стадии.',['3','2','5'],0,'Filtration → reabsorption → secretion.'),
+  K('Filtration is…','Фильтрация —…',[['water and small molecules pass from the glomerulus into Bowman’s capsule','вода и мелкие молекулы переходят из клубочка в капсулу'],['useful substances return to the blood','полезное возвращается в кровь'],['toxins pass into the collecting duct','яды уходят в собирательную трубку']],0,'Белки и клетки остаются в крови.'),
+  K('Reabsorption is…','Реабсорбция —…',[['99% of water and useful substances return to the capillaries','99% воды и полезных веществ возвращаются в кровь'],['filtering blood','фильтрация крови'],['urine leaves the body','выход мочи']],0,'Из 180 л фильтрата получается около 1,5 л мочи.'),
+  K('How much filtrate does each kidney make per day?','Сколько фильтрата делает каждая почка в сутки?',[['about 180 L','около 180 л'],['about 1.5 L','около 1,5 л'],['about 18 L','около 18 л']],0,'А мочи — около 1,5 л.'),
+  K('Which substance should NOT be found in urine?','Чего НЕ должно быть в моче?',[['protein','белка'],['urea','мочевины'],['water','воды']],0,'Белки крупные и остаются в крови.'),
+  K('Urine leaves the kidney through…','Моча выходит из почки по…',[['ureters to the urinary bladder','мочеточникам в мочевой пузырь'],['the urethra directly','сразу по уретре'],['the renal artery','почечной артерии']],0,'Kidney → ureter → bladder → urethra.'),
+  K('Excess salt (sodium) in food…','Избыток соли (натрия) в еде…',[['holds water in tissues (edema) and raises blood pressure','задерживает воду (отёки) и повышает давление'],['helps kidneys','помогает почкам'],['has no effect','не влияет']],0,'Ешь меньше солёного.'),
+  K('Why do we urinate more in cold weather?','Почему в холод чаще хочется в туалет?',[['blood goes to the body core, pressure rises, kidneys remove water','кровь уходит к центру, давление растёт, почки выводят воду'],['we drink more','мы больше пьём'],['we sweat more','мы больше потеем']],0,'Hypothermia — из 7.2.'),
+  K('Factors that harm kidney function:','Что вредит почкам?',[['excess protein, salt, painkillers, infections (tooth decay, tonsillitis)','избыток белка и соли, обезболивающие, инфекции (кариес, ангина)'],['drinking water','питьё воды'],['sport','спорт']],0,'Ещё — диабет и высокое давление.')]},
+ {id:'7b', en:'Chapter 7. Diseases and nitrogenous wastes', ru:'Болезни выделительной системы, азотистые отходы', qs:[
+  K('Pyelonephritis is…','Пиелонефрит —…',[['bacterial inflammation and painful swelling of the kidney','бактериальное воспаление почки'],['infection of the urethra and bladder','инфекция уретры и пузыря'],['bedwetting','недержание мочи']],0,'Боль в спине, температура.'),
+  K('Cystitis is…','Цистит —…',[['bacterial infection of the urethra and urinary bladder','бактериальная инфекция уретры и мочевого пузыря'],['kidney stones','камни в почках'],['bedwetting','ночное недержание']],0,'Частые позывы, жжение.'),
+  K('Enuresis is…','Энурез —…',[['bedwetting, involuntary urination during sleep','ночное недержание мочи'],['inflammation of the kidney','воспаление почки'],['buildup of minerals','отложение минералов']],0,'Из Problems: uncontrollable urination during sleep.'),
+  K('Kidney stones form from…','Камни в почках образуются из…',[['concentrated minerals and salts (often calcium)','концентрированных минералов и солей (часто кальция)'],['proteins','белков'],['bacteria','бактерий']],0,'Пить больше воды.'),
+  K('Which nitrogenous waste is the most toxic?','Какой азотистый отход самый ядовитый?',[['ammonia NH₃','аммиак NH₃'],['urea','мочевина'],['uric acid','мочевая кислота']],0,'Ammonia — high toxicity, high solubility.'),
+  K('Uric acid has…','Мочевая кислота —…',[['low toxicity, low water solubility','малоядовита, плохо растворима'],['high toxicity','очень ядовита'],['high solubility','хорошо растворима']],0,'Нужно меньше всего воды.'),
+  K('Freshwater fish excrete…','Пресноводные рыбы выделяют…',[['ammonia','аммиак'],['uric acid','мочевую кислоту'],['urea only','только мочевину']],0,'Воды много — можно сразу выводить аммиак.'),
+  K('Mammals excrete…','Млекопитающие выделяют…',[['urea','мочевину'],['ammonia','аммиак'],['uric acid','мочевую кислоту']],0,'Мочевина — средняя токсичность, экономит воду.'),
+  K('Birds, insects, reptiles, land snails excrete…','Птицы, насекомые, рептилии, улитки выделяют…',[['uric acid','мочевую кислоту'],['ammonia','аммиак'],['urea','мочевину']],0,'Сухая паста — экономит воду, безопасна в яйце.'),
+  K('How much water to excrete 1 g of ammonia?','Сколько воды нужно, чтобы вывести 1 г аммиака?',[['about 500 mL','около 500 мл'],['about 50 mL','около 50 мл'],['about 1 mL','около 1 мл']],0,'Мочевина — 50 мл, мочевая кислота — 1 мл.'),
+  K('Tadpoles excrete ammonia because…','Головастики выделяют аммиак, потому что…',[['they live in water, with plenty of water to dilute it','живут в воде — её достаточно, чтобы разбавить аммиак'],['they are mammals','они млекопитающие'],['they have no kidneys','у них нет почек']],0,'Взрослые лягушки — мочевину.')]},
+ {id:'8a', en:'Chapter 8. Neurons and nerve impulse (8.1–8.3)', ru:'Нейроны, нервный импульс, электричество в организмах', qs:[
+  K('Nervous tissue contains two types of cells:','Нервная ткань состоит из двух типов клеток:',[['neurons and glial cells','нейроны и клетки глии'],['neurons and red blood cells','нейроны и эритроциты'],['axons and dendrites','аксоны и дендриты']],0,'Глия питает и защищает нейроны.'),
+  K('A dendrite…','Дендрит…',[['is short, receives the signal and passes it to the cell body','короткий, принимает сигнал и передаёт телу клетки'],['is long, sends the signal away','длинный, передаёт сигнал дальше'],['feeds the neuron','питает нейрон']],0,'Дендритов много, аксон — один.'),
+  K('An axon…','Аксон…',[['is long and sends information away from the body','длинный, передаёт сигнал от тела нейрона'],['receives signals','принимает сигналы'],['is a glial cell','клетка глии']],0,'Обычно один.'),
+  K('Sensory neurons…','Чувствительные нейроны…',[['receive signals from sense organs','получают сигналы от органов чувств'],['send signals to muscles','шлют сигналы мышцам'],['connect neurons in the brain','соединяют нейроны в мозге']],0,'Interneurons — в мозге и спинном мозге; motor — к мышцам.'),
+  K('Motor neurons…','Двигательные нейроны…',[['send signals to effector cells (muscles)','передают сигналы к мышцам'],['receive signals from receptors','получают сигналы от рецепторов'],['feed neurons','питают нейроны']],0,'Effector cells.'),
+  K('The connection between two neurons is a…','Соединение двух нейронов —…',[['synapse','синапс'],['node of Ranvier','перехват Ранвье'],['myelin','миелин']],0,'Передача идёт через neurotransmitters.'),
+  K('Myelinated axons conduct signals…','Миелиновые аксоны проводят сигнал…',[['faster — the impulse jumps between nodes of Ranvier','быстрее — импульс прыгает между перехватами Ранвье'],['slower','медленнее'],['not at all','никак']],0,'Gaps in myelin = nodes of Ranvier.'),
+  K('Resting potential: inside of the cell is…','Потенциал покоя: внутри клетка заряжена…',[['negative, outside positive','отрицательно, снаружи положительно'],['positive, outside negative','положительно, снаружи отрицательно'],['neutral','нейтрально']],0,'Action potential — наоборот.'),
+  K('Action potential is…','Потенциал действия —…',[['change of charge: inside becomes positive when a signal passes','смена зарядов: при сигнале внутри становится плюс'],['rest state of the neuron','покой нейрона'],['a hormone','гормон']],0,'Катионы проходят через мембрану.'),
+  K('Which receptors react to electrical fields?','Какие рецепторы реагируют на электрическое поле?',[['electroreceptors','электрорецепторы'],['photoreceptors','фоторецепторы'],['thermoreceptors','терморецепторы']],0,'Рыбы, дельфины, утконос, пчёлы.'),
+  K('The heart rhythm starts in the…','Ритм сердца задаёт…',[['sinoatrial (SA) node','синоатриальный узел'],['brain','мозг'],['lungs','лёгкие']],0,'Na⁺ входит, K⁺ выходит, затем Ca²⁺ — потенциал действия.'),
+  K('Electrocytes are…','Электроциты —…',[['modified muscle or nerve cells that generate electricity','видоизменённые мышечные/нервные клетки, вырабатывающие ток'],['blood cells','клетки крови'],['plant cells','клетки растений']],0,'Электрический скат, угорь.')]},
+ {id:'8b', en:'Chapter 8. Regulation and homeostasis (8.4–8.7)', ru:'Нейрогуморальная регуляция, гомеостаз, ауксин', qs:[
+  K('Neural regulation…','Нервная регуляция…',[['works by nerve impulses, fast and short','через нервные импульсы, быстро и коротко'],['works by hormones in blood','через гормоны в крови'],['is slow and long-lasting','медленная и долгая']],0,'Humoral — гормоны, медленно, надолго, по всему телу.'),
+  K('Humoral regulation…','Гуморальная регуляция…',[['works through body fluids and hormones','через жидкости тела и гормоны'],['works through nerves','через нервы'],['acts only on one cell','действует на одну клетку']],0,'Например, CO₂ в крови усиливает дыхание.'),
+  K('Which hormone is released when you see a poisonous snake?','Какой гормон выделяется при виде змеи?',[['epinephrine (adrenaline)','адреналин'],['insulin','инсулин'],['growth hormone','гормон роста']],0,'Fight-or-flight: сердце чаще, печень даёт глюкозу.'),
+  K('During fight-or-flight, the digestive system is…','При «бей или беги» пищеварение…',[['inhibited','подавляется'],['activated','усиливается']],0,'Энергия идёт мышцам.'),
+  K('A brain-computer interface (BCI) is…','Нейрокомпьютерный интерфейс —…',[['a system exchanging information between the brain and an electronic device','система обмена сигналами между мозгом и устройством'],['an artificial heart','искусственное сердце'],['a computer virus','вирус']],0,'Unidirectional и bidirectional.'),
+  K('Order of BCI components:','Порядок работы BCI:',[['signal acquisition → feature extraction → feature translation → device output','получение сигнала → выделение признаков → перевод → действие устройства'],['device output → signal acquisition','устройство → сигнал']],0,'4 компонента.'),
+  K('Homeostasis is…','Гомеостаз —…',[['maintaining a stable internal environment','поддержание постоянства внутренней среды'],['growth of plants','рост растений'],['excretion of urine','выделение мочи']],0,'Температура, сахар в крови.'),
+  K('Normal human body temperature:','Нормальная температура человека:',['35.8–37.7 °C','30–32 °C','39–41 °C'],0,'Опасно ниже 34 °C и выше 40 °C.'),
+  K('When it is hot, blood vessels in the skin…','Когда жарко, сосуды кожи…',[['expand and we sweat','расширяются, и мы потеем'],['narrow and we shiver','сужаются, и мы дрожим']],0,'В холод — сужаются, дрожь даёт тепло.'),
+  K('Insulin…','Инсулин…',[['decreases blood sugar level','снижает сахар в крови'],['increases blood sugar level','повышает сахар'],['regulates plant growth','регулирует рост растений']],0,'Глюкоза → гликоген в печени.'),
+  K('Glucagon…','Глюкагон…',[['increases blood sugar (glycogen → glucose)','повышает сахар (гликоген → глюкоза)'],['decreases blood sugar','снижает сахар']],0,'Оба гормона — из поджелудочной железы.'),
+  K('Auxin…','Ауксин…',[['regulates growth of a plant','регулирует рост растения'],['decreases blood sugar','снижает сахар'],['is a nerve cell','нервная клетка']],0,'Вырабатывается в кончиках побегов и корней.'),
+  K('Growth of roots towards gravity is…','Рост корней в сторону силы тяжести —…',[['positive geotropism','положительный геотропизм'],['positive phototropism','положительный фототропизм'],['thigmotropism','тигмотропизм']],0,'Побеги растут к свету — positive phototropism.'),
+  K('Why does a shoot bend towards light?','Почему побег изгибается к свету?',[['auxin collects on the shaded side and makes cells there longer','ауксин собирается на теневой стороне и удлиняет клетки'],['light pushes it','свет его толкает'],['roots pull it','его тянут корни']],0,'Теневая сторона растёт быстрее.')]}
+];
+const CHEAT = [
+ ['6','Respiration',['<b>Aerobic</b>: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy (цитоплазма + митохондрии, в 18–19 раз больше энергии).','<b>Anaerobic</b> (цитоплазма): lactic acid → C₃H₆O₃; alcoholic (дрожжи) → 2C₂H₅OH + 2CO₂.','Obligate anaerobes гибнут с O₂; facultative — живут с ним и без. Усталость мышц — молочная кислота.']],
+ ['7','Excretion',['Нефрон: glomerulus + Bowman’s capsule + tubules + loop of Henle + collecting duct.','<b>Filtration → reabsorption (99%) → secretion</b>. 180 л фильтрата → 1,5 л мочи. Почка → ureter → bladder → urethra.','Болезни: pyelonephritis (почка), cystitis (пузырь, уретра), enuresis, kidney stones.','Ammonia (рыбы, головастики) — самый ядовит; urea (млекопитающие); uric acid (птицы, насекомые, рептилии).']],
+ ['8','Coordination',['Neuron: body, dendrites (принимают), axon (передаёт). Sensory → interneuron → motor. Synapse.','Resting potential: внутри −, снаружи +. Action potential — наоборот. Myelin + nodes of Ranvier — быстрее.','Neural — быстро, коротко. Humoral — гормоны, медленно, долго. Adrenaline — «бей или беги».','Гомеостаз: 35,8–37,7 °C; insulin ↓ сахар, glucagon ↑ сахар. Auxin: phototropism (к свету), geotropism (корни вниз).']]
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let showRu = store.get('dariyaBio68_ru', true);
+let run = null;
+const praise = ['Отлично, Дария!','В точку!','Так держать!','Биолог растёт!','Верно!','Чётко!'];
+const oops   = ['Почти! Запомни:','Не беда, разберём:','Тут ловушка:','Смотри, как правильно:'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){ ['home','quiz','results','cheat'].forEach(s=> $('#'+s).hidden = s!==id); window.scrollTo({top:0}); }
+
+/* ---------- HOME ---------- */
+/* ---------- ПУТЬ ДО 100% ---------- */
+const FINALS_NEED = 3;
+const qKey = q => q.en;
+const ALLQ = () => LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id})));
+const getPath = () => { const p = store.get('dariyaBio68_path', {}); p.parts=p.parts||{}; p.finals=p.finals||[]; p.seen=p.seen||[]; return p; };
+const stamp = () => { const d=new Date(); const z=n=>String(n).padStart(2,'0'); return `${z(d.getDate())}.${z(d.getMonth()+1)} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+const partsDone = p => LEVELS.every(l=>p.parts[l.id]);
+const allDone = p => partsDone(p) && p.finals.length>=FINALS_NEED && p.seen.length>=ALLQ().length;
+function startFinal(){
+  const p = getPath(), seen = new Set(p.seen), all = ALLQ();
+  const fresh = shuffle(all.filter(q=>!seen.has(qKey(q)))), old = shuffle(all.filter(q=>seen.has(qKey(q))));
+  startRun({name:'Пробный СОЧ', key:'final', qs:shuffle(fresh.concat(old).slice(0,21)), noShuffle:true});
+}
+function renderPath(){
+  const p = getPath(), total = ALLQ().length, seenN = Math.min(p.seen.length,total);
+  const steps = LEVELS.map(l=>({ok:!!p.parts[l.id], t:`Часть ${l.id} «${l.en}» на 100%`, d:p.parts[l.id]}));
+  for(let i=0;i<FINALS_NEED;i++) steps.push({ok:!!p.finals[i], t:`Пробный СОЧ № ${i+1} на 100%`, d:p.finals[i]});
+  steps.push({ok:seenN>=total, t:`Каждый вопрос верно отвечен в пробных СОЧ`, d:`${seenN} из ${total}`, cnt:1});
+  const n = steps.filter(x=>x.ok).length, win = allDone(p);
+  $('#path').innerHTML = `<div class="path${win?' win':''}">
+    ${win?`<div class="win-t">Готова к СОЧ! ✓</div><p class="sub">Всё пройдено на 100%. Покажи этот экран маме.</p>`:
+      `<h2>Задание от мамы: всё на 100%</h2><p class="sub">Засчитывается только полное прохождение без единой ошибки. «Повторить ошибки» помогает выучить, но в зачёт не идёт — потом пройди часть заново целиком.</p>`}
+    <div class="pbar"><i style="width:${Math.round(n/steps.length*100)}%"></i></div><div class="label">${n} из ${steps.length}</div>
+    <ol style="margin-top:10px">${steps.map(x=>`<li class="${x.ok?'ok':''}"><span class="ck">${x.ok?'✓':''}</span><span>${esc(x.t)}${x.d?`<small>${x.cnt?'':'пройдено '}${esc(x.d)}</small>`:''}</span></li>`).join('')}</ol></div>`;
+}
+
+function renderHome(){
+  renderPath();
+  const best = store.get('dariyaBio68_best', {});
+  const total = LEVELS.reduce((n,l)=>n+l.qs.length,0);
+  $('#totalQ').textContent = total + ' заданий';
+  const el = $('#levels'); el.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b = document.createElement('button'); b.className='lvl'; b.type='button';
+    const bs = best[l.id];
+    b.innerHTML = `<span class="code">${esc(l.id)}</span><span class="t">${esc(l.en)}</span><span class="r">${esc(l.ru)}</span>
+      <span class="meta"><span>${l.qs.length} заданий</span>${bs!=null?`<span class="best">рекорд ${bs}%</span>`:'<span>не пройдено</span>'}</span>`;
+    b.onclick = ()=> startRun({name:l.id+' · '+l.en, key:l.id, qs:l.qs.map(q=>({...q,lvl:l.id}))});
+    el.appendChild(b);
+  });
+  const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
+  const bb = best['final'];
+  boss.innerHTML = `<span class="code">СОЧ</span><span class="grow"><span class="t">Пробный СОЧ</span><br>
+    <span class="r">21 случайное задание из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
+    <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
+  const pp = getPath(), unlocked = partsDone(pp);
+  if(!unlocked){ boss.classList.add('locked'); boss.querySelector('.r').textContent = 'Откроется, когда все 5 частей пройдены на 100%.'; }
+  else boss.querySelector('.r').textContent = `21 случайное задание, сначала те, что ещё не попадались. Нужно ${FINALS_NEED} раза на 100%: сделано ${Math.min(pp.finals.length,FINALS_NEED)}.`;
+  boss.onclick = ()=>{ if(!partsDone(getPath())){ alertBox(); return; } startFinal(); };
+  el.appendChild(boss);
+  
+}
+
+/* ---------- QUIZ ---------- */
+function startRun(cfg){
+  run = {...cfg, qs: cfg.noShuffle ? cfg.qs : shuffle(cfg.qs), i:0, score:0, streak:0, bestStreak:0, xp:0, wrong:[]};
+  $('#qLevelName').textContent = run.name;
+  show('quiz'); renderQ();
+}
+function ruLine(t){ return showRu && t ? `<p class="qru">${esc(t)}</p>` : ''; }
+function renderQ(){
+  const q = run.qs[run.i], n = run.qs.length;
+  $('#qCount').textContent = (run.i+1)+'/'+n;
+  $('#qBar').style.width = (run.i/n*100)+'%';
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  const card = $('#qCard'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const tag = `<div class="qtag"><span class="label">Часть ${esc(q.lvl)}</span><span class="label">${q.t==='sort'?'распредели':'выбери ответ'}</span></div>`;
+  if(q.t==='sort') return renderSort(q, card, tag);
+  let opts = q.o.map((o,idx)=>({o,idx}));
+  if(!q.fixed) opts = shuffle(opts);
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="opts">${opts.map((x,k)=>`<button type="button" class="opt" data-idx="${x.idx}"><span class="k">${'ABCDE'[k]}</span><span class="ot">${esc(x.o[0])}${showRu?`<small>${esc(x.o[1])}</small>`:''}</span></button>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint">Клавиши 1–${opts.length} для ответа, Enter — дальше</span><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> answerMC(q, +b.dataset.idx));
+  $('#nextBtn').onclick = next;
+}
+function answerMC(q, idx){
+  const ok = idx===q.a;
+  $('#qCard').querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true; const i=+b.dataset.idx;
+    if(i===q.a) b.classList.add('correct'); else if(i===idx) b.classList.add('wrong');
+  });
+  grade(q, ok, q.o[q.a][0] + (q.o[q.a][1]!==q.o[q.a][0] ? ' — '+q.o[q.a][1] : ''));
+}
+function renderSort(q, card, tag){
+  const items = shuffle(q.items.map((it,k)=>({it,k})));
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="sort">${items.map(x=>`<div class="srow" data-k="${x.k}"><span class="it">${esc(x.it[0])}${showRu?`<small>${esc(x.it[1])}</small>`:''}</span>
+      <span class="seg" role="group">${q.cats.map((c,ci)=>`<button type="button" data-c="${ci}" title="${esc(c[1])}">${esc(c[0])}</button>`).join('')}</span></div>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint" id="sortHint">Выбери вариант для каждой строки</span>
+      <span style="display:flex;gap:10px"><button class="btn primary" id="checkBtn" type="button" disabled>Проверить</button><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></span></div>`;
+  const choice = {};
+  card.querySelectorAll('.srow').forEach(row=>{
+    row.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=>{
+      if(row.dataset.done) return;
+      row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      choice[row.dataset.k] = +b.dataset.c;
+      $('#checkBtn').disabled = Object.keys(choice).length < q.items.length;
+    });
+  });
+  $('#checkBtn').onclick = ()=>{
+    let right=0;
+    card.querySelectorAll('.srow').forEach(row=>{
+      row.dataset.done='1'; const it=q.items[+row.dataset.k]; const good = choice[row.dataset.k]===it[2];
+      row.classList.add(good?'ok':'no'); if(good) right++;
+      else row.insertAdjacentHTML('beforeend', `<span class="fix">Правильно: ${esc(q.cats[it[2]][0])}</span>`);
+      row.querySelectorAll('.seg button').forEach(x=>x.disabled=true);
+    });
+    $('#checkBtn').hidden = true;
+    const ok = right===q.items.length;
+    grade(q, ok, q.items.map(it=>it[0]+' → '+q.cats[it[2]][0]).join('; '), `${right} из ${q.items.length} верно. `);
+  };
+  $('#nextBtn').onclick = next;
+}
+function grade(q, ok, correctText, prefix=''){
+  if(ok){ run.score++; run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak); run.xp += 10 + Math.min(run.streak,5)*2; }
+  else { run.streak=0; run.wrong.push({q, correctText}); }
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  $('#fbBox').innerHTML = `<div class="fb ${ok?'good':'bad'}"><span class="v">${ok?pick(praise):pick(oops)}</span>
+    <p>${esc(prefix)}${esc(q.ex)}</p>${q.term?`<span class="term">${esc(q.term)}</span>`:''}</div>`;
+  const nb = $('#nextBtn'); nb.hidden=false; nb.textContent = run.i===run.qs.length-1 ? 'Результат →' : 'Дальше →'; nb.focus({preventScroll:true});
+}
+function next(){ run.i++; if(run.i>=run.qs.length) return finish(); renderQ(); }
+
+document.addEventListener('keydown', e=>{
+  if($('#quiz').hidden) return;
+  const nb = $('#nextBtn');
+  if(e.key==='Enter' && nb && !nb.hidden){ e.preventDefault(); next(); return; }
+  const n = parseInt(e.key,10);
+  if(n>=1){ const b = $('#qCard').querySelectorAll('.opt')[n-1]; if(b && !b.disabled) b.click(); }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  const n = run.qs.length, pct = Math.round(run.score/n*100);
+  const mark = pct>=85?5:pct>=65?4:pct>=40?3:2;
+  $('#qBar').style.width='100%';
+  const best = store.get('dariyaBio68_best', {});
+  const isRecord = best[run.key]==null || pct>best[run.key];
+  if(!run.isRetry && isRecord){ best[run.key]=pct; store.set('dariyaBio68_best', best); }
+  let credit = '';
+  if(!run.isRetry){ const p = getPath();
+    if(run.key==='final'){ const bad=new Set(run.wrong.map(w=>qKey(w.q))); run.qs.forEach(q=>{ const k=qKey(q); if(!bad.has(k)&&!p.seen.includes(k)) p.seen.push(k); });
+      if(pct===100){ p.finals.push(stamp()); credit = `Засчитано: пробный СОЧ ${Math.min(p.finals.length,FINALS_NEED)} из ${FINALS_NEED}.`; } }
+    else if(pct===100 && !p.parts[run.key]){ p.parts[run.key]=stamp(); credit='Часть засчитана!'; }
+    else if(pct===100) credit='Часть уже засчитана раньше.';
+    store.set('dariyaBio68_path', p);
+    if(allDone(p)) credit = 'Всё пройдено на 100%. Ты готова к СОЧ! Покажи маме главный экран.'; }
+  $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
+  $('#rLevel').textContent = run.name;
+  $('#rTitle').textContent = mark===5?'Дария, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
+  $('#rMsg').textContent = run.isRetry ? (run.wrong.length ? 'Ещё есть ошибки — повтори их ещё раз.' : 'Ошибки исправлены! Теперь нажми «Пройти заново» — в зачёт идёт только полное прохождение на 100%.')
+    : run.wrong.length ? 'Для зачёта нужно 100%. Прочитай ошибки ниже, нажми «Повторить ошибки», а потом «Пройти заново».' : (credit || 'Ни одной ошибки!');
+  $('#rNums').innerHTML = `<span class="pill">${run.score} из ${n} верно</span><span class="pill">+${run.xp} XP</span><span class="pill streak">лучшая серия ×${run.bestStreak}</span>${(!run.isRetry && isRecord)?'<span class="pill" style="border-color:var(--good);color:var(--good)">новый рекорд</span>':''}`;
+  $('#mistWrap').hidden = !run.wrong.length; $('#retryMist').hidden = !run.wrong.length;
+  $('#mistList').innerHTML = run.wrong.map(w=>`<div class="mi"><div class="label">Часть ${esc(w.q.lvl)}</div><div class="q">${esc(w.q.en)}</div>
+    ${showRu&&w.q.ru?`<div class="e">${esc(w.q.ru)}</div>`:''}<div class="a">✓ ${esc(w.correctText)}</div><div class="e">${esc(w.q.ex)}</div></div>`).join('');
+  show('results');
+}
+$('#retryMist').onclick = ()=>{ const qs = run.wrong.map(w=>w.q); const name=run.name; const key=run.key; startRun({name:'Работа над ошибками · '+name, key, qs}); run.isRetry=true; };
+$('#retryAll').onclick = ()=>{ const base = run.key==='final' ? null : LEVELS.find(l=>l.id===run.key);
+  if(base) startRun({name:base.id+' · '+base.en, key:base.id, qs:base.qs.map(q=>({...q,lvl:base.id}))});
+  else startFinal(); };
+$('#toHome').onclick = ()=>{ renderHome(); show('home'); };
+$('#quitBtn').onclick = ()=>{ renderHome(); show('home'); };
+
+/* ---------- CHEAT SHEET ---------- */
+$('#cheatBody').innerHTML = CHEAT.map(([code,title,pts])=>`<div class="cs"><h3><span class="code">${code}</span>${esc(title)}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+$('#openCheat').onclick = ()=> show('cheat');
+$('#cheatBack').onclick = ()=> show('home');
+
+
+function alertBox(){ const r=document.querySelector('#levels .boss .r'); if(r){ r.textContent='Сначала пройди все 5 частей на 100% — список выше.'; r.style.fontWeight='700'; } }
+$('#ruToggle').checked = showRu;
+$('#ruToggle').onchange = e=>{ showRu = e.target.checked; store.set('dariyaBio68_ru', showRu); };
+renderHome();
+</script>
