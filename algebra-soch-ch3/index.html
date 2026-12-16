@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Арсен: алгебра, СОЧ — глава 3 «Функции»</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column "lab notebook" on faint graph paper; periodic-table tiles carry levels and scores. */
+:root{
+  --bg:#F2F5F7; --grid:rgba(30,91,216,.06); --card:#FFFFFF; --ink:#0F1E2A; --muted:#566876; --line:#D6DEE5;
+  --accent:#1E5BD8; --accent-soft:#E4ECFC; --flame:#D9660A; --flame-soft:#FCEBDD;
+  --good:#12805A; --good-soft:#E1F3EA; --bad:#C2303B; --bad-soft:#FBE5E7;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:780px; margin:0 auto; padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:26px}.hero>:last-child{flex:1 1 280px;min-width:0}
+.tile{width:118px; height:132px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card);
+  display:grid; grid-template-rows:auto 1fr auto; padding:8px 10px; flex:none; box-shadow:6px 6px 0 var(--accent)}
+.tile .num{font-family:var(--f-mono); font-weight:700; font-size:15px}
+.tile .sym{font-family:var(--f-display); font-weight:800; font-size:50px; line-height:1; align-self:center}
+.tile .nm{font-size:12px; font-weight:700}
+.tile .ms{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.hero-text{flex:1; min-width:240px}
+.hero h1{font-size:clamp(26px,5vw,38px); line-height:1.1; margin-block:6px 10px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+.btn{border:2px solid var(--ink); background:var(--card); padding:10px 16px; border-radius:8px; font-weight:700;
+  display:inline-flex; gap:8px; align-items:center; transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.switch{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--muted);
+  border:1.5px dashed var(--line); padding:8px 12px; border-radius:8px; background:var(--card)}
+.switch input{accent-color:var(--accent); width:18px; height:18px}
+
+/* Levels grid */
+.levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.lvl{text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px 12px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; transition:border-color .12s, transform .12s}
+.lvl:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lvl .code{grid-row:span 3; width:52px; height:58px; border:2px solid var(--ink); border-radius:5px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:700; font-size:17px; background:var(--accent-soft)}
+.lvl .t{font-weight:800; line-height:1.25}
+.lvl .r{font-size:13px; color:var(--muted); line-height:1.3}
+.lvl .meta{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; display:flex; gap:10px; flex-wrap:wrap}
+.best{color:var(--good); font-weight:700}
+.boss{grid-column:1/-1; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+  border:none; border-radius:12px; padding:18px 20px; text-align:left}
+.boss .code{width:60px; height:66px; border:2px solid var(--bg); border-radius:6px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:800; font-size:18px; background:var(--flame); color:#fff; flex:none}
+.boss .t{font-family:var(--f-display); font-size:20px}
+.boss .r{opacity:.8; font-size:14px}
+.boss .grow{flex:1; min-width:200px}
+.boss:hover{transform:translateY(-2px)}
+.section-h{display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; gap:12px; flex-wrap:wrap}
+.section-h h2{font-size:18px}
+
+/* Quiz */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.qtop .grow{flex:1; min-width:140px}
+.bar{height:10px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.stats{display:flex; gap:8px; font-family:var(--f-mono); font-size:13px}
+.pill{padding:4px 10px; border-radius:99px; background:var(--card); border:1.5px solid var(--line); white-space:nowrap}
+.pill.streak{background:var(--flame-soft); border-color:var(--flame); color:var(--flame); font-weight:700}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:22px; box-shadow:6px 6px 0 var(--line)}
+.qtag{display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.qen{font-size:clamp(19px,3.2vw,23px); font-weight:800; line-height:1.3; margin:0}
+.qru{margin:8px 0 0; color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; background:var(--bg); border:2px solid var(--line);
+  border-radius:10px; padding:12px 14px; transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono); font-weight:700; width:26px; height:26px; border-radius:6px; border:1.5px solid currentColor;
+  display:grid; place-items:center; flex:none; font-size:13px; opacity:.7}
+.opt .ot{min-width:0}
+.opt .ot small{display:block; color:var(--muted); font-size:13px}
+.opt.correct{border-color:var(--good); background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+
+.sort{display:grid; gap:8px; margin-top:18px}
+.srow{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px;
+  border:2px solid var(--line); border-radius:10px; background:var(--bg)}
+.srow .it{font-weight:700; min-width:0; flex:1 1 160px}
+.srow .it small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+.seg{display:inline-flex; border:1.5px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{border:none; background:var(--card); padding:7px 11px; font-size:13px; font-weight:700; border-right:1.5px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent); color:#fff}
+.srow.ok{border-color:var(--good); background:var(--good-soft)}
+.srow.no{border-color:var(--bad); background:var(--bad-soft)}
+.srow .fix{font-size:13px; font-weight:700; color:var(--good); width:100%}
+
+.fb{margin-top:18px; border-radius:10px; padding:14px 16px; border:2px solid; display:grid; gap:6px}
+.fb.good{border-color:var(--good); background:var(--good-soft)}
+.fb.bad{border-color:var(--bad); background:var(--bad-soft)}
+.fb .v{font-weight:800}
+.fb p{margin:0}
+.term{font-family:var(--f-mono); font-size:13px; display:inline-block; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--line); justify-self:start}
+.qactions{display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center}
+.hint{font-size:13px; color:var(--muted)}
+
+/* Results */
+.res-head{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.mark{width:120px; height:134px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card); display:grid;
+  grid-template-rows:auto 1fr auto; padding:8px 10px; box-shadow:6px 6px 0 var(--flame); flex:none}
+.mark .sym{font-family:var(--f-display); font-weight:800; font-size:56px; line-height:1; align-self:center}
+.res-head h2{font-size:clamp(22px,4vw,30px)}
+.res-nums{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.mist{display:grid; gap:12px; margin-top:12px}
+.mi{background:var(--card); border:1.5px solid var(--line); border-left:5px solid var(--bad); border-radius:8px; padding:12px 14px}
+.mi .q{font-weight:800}
+.mi .a{color:var(--good); font-weight:700; margin-top:4px}
+.mi .e{color:var(--muted); font-size:14px; margin-top:4px}
+
+/* Cheat sheet */
+.cheat{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}.tbl{overflow-x:auto}
+.cs{background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:16px 18px}
+.cs h3{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.cs h3 .code{font-family:var(--f-mono); font-size:12px; border:1.5px solid var(--ink); border-radius:4px; padding:2px 6px; background:var(--accent-soft)}
+.cs ul{margin:0; padding-left:20px; display:grid; gap:4px; grid-template-columns:minmax(0,1fr)}
+.cs li{max-width:68ch}
+.cs b{font-weight:800}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse; font-size:14px; min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:left}
+.tbl th{font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+
+@media (max-width:520px){ .card{padding:16px} .tile{width:96px; height:110px} .tile .sym{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.path{border:2.5px solid var(--ink);border-radius:10px;padding:16px;background:var(--card);margin-top:24px}
+.path h2{font-size:18px;margin:0 0 4px}
+.path .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.path ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.path li .ck{flex:0 0 24px;height:24px;border-radius:6px;border:2px solid var(--line,#ccc);display:grid;place-items:center;font-weight:800;font-size:14px}
+.path li.ok .ck{background:var(--good);border-color:var(--good);color:#fff}
+.path li small{display:block;color:var(--muted);font-size:12.5px}
+.path .pbar{height:10px;border-radius:6px;background:var(--line,#ddd);overflow:hidden;margin:10px 0 2px}
+.path .pbar i{display:block;height:100%;background:var(--good)}
+.path.win{border-color:var(--good);background:var(--good-soft)}
+.path .win-t{font-family:var(--f-display);font-size:22px;color:var(--good);margin:4px 0}
+.boss.locked{opacity:.55;cursor:not-allowed}
+.boss.locked:hover{transform:none}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="tile" aria-hidden="true">
+      <span class="num">3</span><span class="sym" style="font-size:30px">f(x)</span>
+      <span><span class="nm">Arsen</span></span>
+    </div>
+    <div class="hero-text">
+      <div class="label">Algebra 7 · Chapter 3 · Functions · SAT</div>
+      <h1>Арсен, алгебра: СОЧ за 2 четверть</h1>
+      <p>Вся глава 3 «Функции» — то, что делали дома в этой четверти: функция, domain и range, y = mx, y = mx + n, точки пересечения с осями, две прямые, системы уравнений, парабола y = ax². Задания на английском, как в СОЧ; перевод можно включить. Пройди 6 частей на 100%, потом три пробных СОЧ.</p><label class="switch" for="ruToggle"><input type="checkbox" id="ruToggle" checked> Показывать перевод на русский</label>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openCheat" type="button">Шпаргалка</button>
+    
+  </div>
+
+  <div id="path"></div>
+  <div class="section-h"><h2>Части повторения</h2><span class="label" id="totalQ"></span></div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <button class="btn" id="quitBtn" type="button" aria-label="Выйти к темам">← Назад</button>
+    <div class="grow">
+      <div class="label" id="qLevelName" style="margin-bottom:6px"></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="stats"><span class="pill" id="qCount">1/10</span><span class="pill streak" id="qStreak" hidden></span></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-head">
+    <div class="mark" aria-hidden="true"><span class="label" id="rMarkLbl">оценка</span><span class="sym" id="rMark">5</span><span class="label" id="rPct">100%</span></div>
+    <div style="flex:1; min-width:220px">
+      <div class="label" id="rLevel"></div>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+      <div class="res-nums" id="rNums"></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:22px">
+    <button class="btn primary" id="retryMist" type="button">Повторить ошибки</button>
+    <button class="btn" id="retryAll" type="button">Пройти заново</button>
+    <button class="btn" id="toHome" type="button">В начало</button>
+  </div>
+  <div id="mistWrap">
+    <div class="section-h"><h2>Работа над ошибками</h2></div>
+    <div class="mist" id="mistList"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" hidden>
+  <div class="qtop"><button class="btn" id="cheatBack" type="button">← Назад</button><div class="grow"><div class="label">Шпаргалка · глава 4</div></div></div>
+  <div class="cheat" id="cheatBody"></div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const K=(en,ru,o,a,ex)=>({en,ru,o:o.map(x=>Array.isArray(x)?x:[x,x]),a,ex});
+const LEVELS = [
+ {id:'1', en:'Function, domain and range (3.1–3.2)', ru:'Что такое функция, domain и range', qs:[
+  K('A function is a rule that gives each input (x)…','Функция — это правило, которое каждому x даёт…',[['exactly one output (y)','ровно один y'],['two outputs','два y'],['no output','ни одного y']],0,'Каждому x — ровно один y. Разным x можно иметь одинаковый y.'),
+  K('Is the set {(1; 2), (1; 5), (3; 4)} a function?','Является ли функцией набор {(1; 2), (1; 5), (3; 4)}?',[['No','Нет'],['Yes','Да']],0,'У x = 1 два разных y (2 и 5). Значит, это не функция.'),
+  K('Is the set {(1; 4), (2; 4), (3; 4)} a function?','Является ли функцией набор {(1; 4), (2; 4), (3; 4)}?',[['Yes','Да'],['No','Нет']],0,'У каждого x ровно один y. То, что y везде 4, — не страшно.'),
+  K('f(x) = 3x − 4. Find f(−2).','f(x) = 3x − 4. Найди f(−2).',['−10','−2','10','2'],0,'Подставь −2 вместо x: 3 · (−2) − 4 = −6 − 4 = −10.'),
+  K('f(x) = x² + 1. Find f(−3).','f(x) = x² + 1. Найди f(−3).',['10','−8','7','−5'],0,'(−3)² = 9 (минус на минус — плюс). 9 + 1 = 10.'),
+  K('f(x) = 4x − 3. Find x if f(x) = 17.','f(x) = 4x − 3. Найди x, если f(x) = 17.',['5','65','3.5','4'],0,'Решаем уравнение: 4x − 3 = 17 → 4x = 20 → x = 5.'),
+  K('«Subtract 5 from a number, then multiply by 2». Which formula?','«Из числа вычти 5, потом умножь на 2». Какая формула?',['f(x) = 2(x − 5)','f(x) = 2x − 5','f(x) = 5 − 2x','f(x) = x − 10'],0,'Сначала x − 5, потом весь результат умножаем на 2 — нужны скобки.'),
+  K('Find the domain of {(2; 7), (−1; 3), (0; 7), (5; −2)}.','Найди domain набора {(2; 7), (−1; 3), (0; 7), (5; −2)}.',['{−1, 0, 2, 5}','{−2, 3, 7}','{2, 7}','{−2, 3, 7, 7}'],0,'Domain — все первые числа (x) пар.'),
+  K('Find the range of {(2; 7), (−1; 3), (0; 7), (5; −2)}.','Найди range набора {(2; 7), (−1; 3), (0; 7), (5; −2)}.',['{−2, 3, 7}','{−1, 0, 2, 5}','{3, 7}','{−2, 3, 7, 7}'],0,'Range — все вторые числа (y). Семёрку пишем один раз.'),
+  K('Find the domain of f(x) = 5 / (x − 3).','Найди domain функции f(x) = 5 / (x − 3).',['x ≠ 3','x ≠ 5','x ≠ 0','all real numbers'],0,'На ноль делить нельзя. x − 3 = 0 при x = 3, поэтому x ≠ 3.'),
+  K('Find the domain of f(x) = 2x + 1.','Найди domain функции f(x) = 2x + 1.',[['all real numbers (ℝ)','все числа (ℝ)'],['x ≠ 0','x ≠ 0'],['x > 0','x > 0']],0,'Подставлять можно любое число: деления на x нет.'),
+  K('Find the range of f(x) = x² − 4.','Найди range функции f(x) = x² − 4.',['[−4; ∞)','[4; ∞)','all real numbers','y ≠ −4'],0,'x² не бывает меньше 0. Самое маленькое: 0 − 4 = −4. Значит y ≥ −4.'),
+  K('Find the range of f(x) = 8 / x.','Найди range функции f(x) = 8 / x.',['y ≠ 0','y ≠ 8','all real numbers','[0; ∞)'],0,'8, делённое на любое число, никогда не даёт 0.')]},
+ {id:'2', en:'y = mx and y = mx + n (3.3–3.4)', ru:'Прямая пропорциональность и линейная функция', qs:[
+  K('The graph of y = mx passes through (2; −6). Find m.','График y = mx проходит через (2; −6). Найди m.',['−3','3','−12','−4'],0,'m = y : x = −6 : 2 = −3.'),
+  K('y is directly proportional to x, and y = 24 when x = 3. Find y when x = 5.','y прямо пропорционален x, y = 24 при x = 3. Найди y при x = 5.',['40','8','15','72'],0,'Шаг 1: m = 24 : 3 = 8. Шаг 2: y = 8 · 5 = 40.'),
+  K('y is directly proportional to x, and y = 24 when x = 3. Find x when y = −56.','y прямо пропорционален x, y = 24 при x = 3. Найди x при y = −56.',['−7','7','−8','−448'],0,'Шаг 1: m = 24 : 3 = 8, то есть y = 8x. Шаг 2: −56 = 8x → x = −56 : 8 = −7.'),
+  K('Which graph lies in quadrants II and IV?','Какой график лежит во II и IV четвертях?',['y = −2x','y = 2x','y = 0.5x'],0,'Если m < 0, прямая идёт вниз — через II и IV четверти.'),
+  K('The graph of y = mx always passes through…','График y = mx всегда проходит через…',['(0; 0)','(1; 0)','(0; 1)','(m; 0)'],0,'При x = 0: y = m · 0 = 0.'),
+  K('A car drives 60 km every hour. Which formula gives the distance y after x hours?','Машина проезжает 60 км за каждый час. Какая формула даёт путь y за x часов?',['y = 60x','y = x + 60','y = 60 / x','y = x / 60'],0,'Это прямая пропорциональность: y = mx, m = 60.'),
+  K('In y = mx + n, the number n shows…','В y = mx + n число n показывает…',[['where the line crosses the y-axis: (0; n)','где прямая пересекает ось y: (0; n)'],['the slope','наклон'],['where the line crosses the x-axis','где прямая пересекает ось x']],0,'При x = 0 получаем y = n.'),
+  K('How does the line y = −3x + 2 go (from left to right)?','Как идёт прямая y = −3x + 2 (слева направо)?',[['down','вниз'],['up','вверх'],['horizontal','горизонтально']],0,'m = −3 < 0 — прямая идёт вниз.'),
+  K('Which line crosses the y-axis at (0; 3) and goes up?','Какая прямая пересекает ось y в (0; 3) и идёт вверх?',['y = 2x + 3','y = −2x + 3','y = 3x − 2'],0,'n = 3 — точка (0; 3). m = 2 > 0 — вверх.'),
+  K('Write 4x + 2y = 10 in the form y = mx + n.','Запиши 4x + 2y = 10 в виде y = mx + n.',['y = −2x + 5','y = 2x + 5','y = −4x + 10','y = −2x + 10'],0,'2y = 10 − 4x. Делим всё на 2: y = 5 − 2x = −2x + 5.'),
+  K('f(x) = 3x − 2. Find y when x = −1.','f(x) = 3x − 2. Найди y при x = −1.',['−5','1','−1','5'],0,'3 · (−1) − 2 = −3 − 2 = −5.'),
+  K('Does the point (2; 5) lie on the graph of y = 3x − 1?','Лежит ли точка (2; 5) на графике y = 3x − 1?',[['Yes','Да'],['No','Нет']],0,'Подставь x = 2: 3 · 2 − 1 = 5. Получилось 5 — лежит.'),
+  K('Which function is linear?','Какая функция линейная?',['y = 2x − 7','y = 3 / x','y = x²','xy = 3'],0,'Линейная — вида y = mx + n: x в первой степени и не в знаменателе.')]},
+ {id:'3', en:'Intercept method (3.5)', ru:'Точки пересечения с осями', qs:[
+  K('At the x-intercept of a line…','В точке пересечения с осью x…',['y = 0','x = 0','x = y','y = 1'],0,'Точка лежит на оси x — её высота y равна 0.'),
+  K('To find the y-intercept, put…','Чтобы найти пересечение с осью y, подставляем…',['x = 0','y = 0','x = 1','y = x'],0,'На оси y все точки имеют x = 0.'),
+  K('y = 2x − 6. Find the x-intercept.','y = 2x − 6. Найди пересечение с осью x.',['(3; 0)','(0; −6)','(−3; 0)','(6; 0)'],0,'y = 0: 2x − 6 = 0 → 2x = 6 → x = 3. Точка (3; 0).'),
+  K('y = 2x − 6. Find the y-intercept.','y = 2x − 6. Найди пересечение с осью y.',['(0; −6)','(3; 0)','(0; 6)','(0; 2)'],0,'x = 0: y = 2 · 0 − 6 = −6. Точка (0; −6).'),
+  K('3x + 2y = 12. Find the x-intercept.','3x + 2y = 12. Найди пересечение с осью x.',['(4; 0)','(6; 0)','(0; 6)','(12; 0)'],0,'y = 0: 3x = 12 → x = 4.'),
+  K('3x + 2y = 12. Find the y-intercept.','3x + 2y = 12. Найди пересечение с осью y.',['(0; 6)','(0; 4)','(6; 0)','(0; 12)'],0,'x = 0: 2y = 12 → y = 6.'),
+  K('5x − y = 10. Find both intercepts.','5x − y = 10. Найди обе точки пересечения с осями.',['(2; 0) and (0; −10)','(2; 0) and (0; 10)','(10; 0) and (0; 2)','(−2; 0) and (0; 10)'],0,'y = 0: 5x = 10 → x = 2. x = 0: −y = 10 → y = −10.'),
+  K('A line crosses the axes at (−3; 0) and (0; 3). Its equation?','Прямая пересекает оси в (−3; 0) и (0; 3). Её уравнение?',['y = x + 3','y = −x + 3','y = x − 3','y = 3x'],0,'n = 3 (точка на оси y). Проверка точки (−3; 0): −3 + 3 = 0 ✓.'),
+  K('A line crosses the axes at (0; 2) and (4; 0). Its equation?','Прямая пересекает оси в (0; 2) и (4; 0). Её уравнение?',['y = −0.5x + 2','y = 0.5x + 2','y = −2x + 4','y = 2x + 4'],0,'n = 2. Проверка точки (4; 0): −0,5 · 4 + 2 = 0 ✓.'),
+  K('Does the point (1; 4) lie on the line 3x + 2y = 12?','Лежит ли точка (1; 4) на прямой 3x + 2y = 12?',[['No','Нет'],['Yes','Да']],0,'3 · 1 + 2 · 4 = 3 + 8 = 11, а нужно 12. Не лежит.')]},
+ {id:'4', en:'Two lines (3.6)', ru:'Как расположены две прямые', qs:[
+  K('y = 2x + 1 and y = x + 2. How are the lines placed?','y = 2x + 1 и y = x + 2. Как расположены прямые?',[['intersect','пересекаются'],['parallel','параллельны'],['coincide','совпадают']],0,'m разные (2 и 1) — пересекаются в одной точке.'),
+  K('y = 3x − 5 and y = 3x − 2. How are the lines placed?','y = 3x − 5 и y = 3x − 2. Как расположены прямые?',[['parallel','параллельны'],['intersect','пересекаются'],['coincide','совпадают']],0,'m одинаковые (3), n разные (−5 и −2) — параллельны.'),
+  K('y = x − 1 and 2y = 2x − 2. How are the lines placed?','y = x − 1 и 2y = 2x − 2. Как расположены прямые?',[['coincide','совпадают'],['parallel','параллельны'],['intersect','пересекаются']],0,'Делим второе на 2: y = x − 1. Это та же самая прямая.'),
+  K('2y = 6x − 12 and y = 3x + 1. How are the lines placed?','2y = 6x − 12 и y = 3x + 1. Как расположены прямые?',[['parallel','параллельны'],['coincide','совпадают'],['intersect','пересекаются']],0,'Делим первое на 2: y = 3x − 6. m одинаковые, n разные — параллельны.'),
+  K('y = 2x + 3 and 4x − 2y = −6. How are the lines placed?','y = 2x + 3 и 4x − 2y = −6. Как расположены прямые?',[['coincide','совпадают'],['parallel','параллельны'],['intersect','пересекаются']],0,'4x − 2y = −6 → −2y = −4x − 6 → делим на −2: y = 2x + 3. Та же прямая.'),
+  K('Two lines y = m₁x + n₁ and y = m₂x + n₂ are parallel when…','Прямые y = m₁x + n₁ и y = m₂x + n₂ параллельны, когда…',['m₁ = m₂ and n₁ ≠ n₂','m₁ ≠ m₂','m₁ = m₂ and n₁ = n₂','n₁ = n₂'],0,'Наклон одинаковый, а пересечение с осью y разное.'),
+  K('Find the intersection point of y = 2x + 1 and y = x + 2.','Найди точку пересечения y = 2x + 1 и y = x + 2.',['(1; 3)','(3; 1)','(1; 2)','(2; 5)'],0,'Приравниваем: 2x + 1 = x + 2 → x = 1. y = 2 · 1 + 1 = 3.'),
+  K('Find the intersection point of y = −x + 4 and y = x − 2.','Найди точку пересечения y = −x + 4 и y = x − 2.',['(3; 1)','(1; 3)','(2; 2)','(−3; 7)'],0,'−x + 4 = x − 2 → 6 = 2x → x = 3. y = 3 − 2 = 1.'),
+  K('Find the intersection point of y = 5x − 4 and y = x.','Найди точку пересечения y = 5x − 4 и y = x.',['(1; 1)','(0; −4)','(4; 4)','(−1; −1)'],0,'5x − 4 = x → 4x = 4 → x = 1, y = 1.'),
+  K('Which line is parallel to y = 3x − 1 and passes through (0; 1)?','Какая прямая параллельна y = 3x − 1 и проходит через (0; 1)?',['y = 3x + 1','y = x + 3','y = −3x + 1','y = 3x − 1'],0,'Параллельна → m тот же: y = 3x + n. Точка (0; 1): 1 = 0 + n → n = 1.'),
+  K('Which line is parallel to y = −2x + 5 and passes through (1; 1)?','Какая прямая параллельна y = −2x + 5 и проходит через (1; 1)?',['y = −2x + 3','y = −2x + 1','y = 2x − 1','y = −2x − 1'],0,'y = −2x + n. Точка (1; 1): 1 = −2 · 1 + n → n = 3.'),
+  K('The line y = kx + 3 is parallel to y = −5x + 1. Find k.','Прямая y = kx + 3 параллельна y = −5x + 1. Найди k.',['−5','5','3','1'],0,'У параллельных прямых m одинаковые: k = −5.')]},
+ {id:'5', en:'Systems of linear equations (3.7)', ru:'Системы уравнений', qs:[
+  K('A solution of a system of two equations is…','Решение системы двух уравнений — это…',[['a pair (x; y) that makes both equations true','пара (x; y), подходящая к обоим уравнениям'],['any x','любой x'],['a pair that fits one equation','пара, подходящая к одному уравнению']],0,'Подставляем пару в оба уравнения — оба должны быть верными.'),
+  K('Graphically, the solution of a system is…','Графически решение системы — это…',[['the point where the two lines meet','точка, где встречаются две прямые'],['the y-intercept','пересечение с осью y'],['the steepest line','самая крутая прямая']],0,'Каждое уравнение — прямая. Общая точка — решение.'),
+  K('Is (2; 3) a solution of the system 4x + 3y = 17 and 4x − y = 5?','Является ли (2; 3) решением системы 4x + 3y = 17 и 4x − y = 5?',[['Yes','Да'],['No','Нет']],0,'4 · 2 + 3 · 3 = 8 + 9 = 17 ✓. 4 · 2 − 3 = 5 ✓. Оба верны.'),
+  K('Solve: x + y = 10 and x − y = 4.','Реши систему: x + y = 10 и x − y = 4.',['(7; 3)','(3; 7)','(6; 4)','(5; 5)'],0,'Складываем: 2x = 14 → x = 7. Тогда 7 + y = 10 → y = 3.'),
+  K('Solve: y = 2x and x + y = 9.','Реши систему: y = 2x и x + y = 9.',['(3; 6)','(6; 3)','(2; 7)','(4.5; 9)'],0,'Подставляем y = 2x: x + 2x = 9 → 3x = 9 → x = 3, y = 6.'),
+  K('Solve: y = x − 3 and 2x + y = 9.','Реши систему: y = x − 3 и 2x + y = 9.',['(4; 1)','(1; 4)','(3; 0)','(6; 3)'],0,'Подставляем: 2x + (x − 3) = 9 → 3x = 12 → x = 4, y = 4 − 3 = 1.'),
+  K('Solve: 2x + y = 7 and x − y = 2.','Реши систему: 2x + y = 7 и x − y = 2.',['(3; 1)','(1; 3)','(2; 3)','(3; −1)'],0,'Складываем: 3x = 9 → x = 3. Тогда 3 − y = 2 → y = 1.'),
+  K('Solve: 4x + 3y = 17 and 4x − y = 5.','Реши систему: 4x + 3y = 17 и 4x − y = 5.',['(2; 3)','(3; 2)','(2; −3)','(5; −1)'],0,'Вычитаем второе из первого: 3y − (−y) = 4y, 17 − 5 = 12 → y = 3. Тогда 4x − 3 = 5 → x = 2.'),
+  K('Solve: y − 2x = −2 and 2x + y = 6.','Реши систему: y − 2x = −2 и 2x + y = 6.',['(2; 2)','(1; 4)','(2; −2)','(0; 6)'],0,'y = 2x − 2 и y = −2x + 6. Приравниваем: 2x − 2 = −2x + 6 → 4x = 8 → x = 2, y = 2.'),
+  K('Two numbers have sum 20 and difference 6. Find them.','Сумма двух чисел 20, разность 6. Найди их.',['13 and 7','14 and 6','12 and 8','10 and 10'],0,'x + y = 20, x − y = 6. Складываем: 2x = 26 → x = 13, y = 7.'),
+  K('How many solutions has the system y = 3x + 1 and y = 3x − 4?','Сколько решений у системы y = 3x + 1 и y = 3x − 4?',[['none','ни одного'],['one','одно'],['infinitely many','бесконечно много']],0,'m одинаковые, n разные — прямые параллельны, общей точки нет.'),
+  K('How many solutions has the system y = 2x + 1 and 2y = 4x + 2?','Сколько решений у системы y = 2x + 1 и 2y = 4x + 2?',[['infinitely many','бесконечно много'],['none','ни одного'],['one','одно']],0,'Делим второе на 2: y = 2x + 1 — та же прямая. Все её точки — решения.'),
+  K('How many solutions has the system y = x + 1 and y = −x + 5?','Сколько решений у системы y = x + 1 и y = −x + 5?',[['one','одно'],['none','ни одного'],['infinitely many','бесконечно много']],0,'m разные (1 и −1) — прямые пересекаются в одной точке.'),
+  K('System: 3x + 2y = 4 and 6x + ky = 1. For which k has it no solutions?','Система: 3x + 2y = 4 и 6x + ky = 1. При каком k нет решений?',['4','2','−4','8'],0,'Умножим верхнее уравнение на 2: 6x + 4y = 8. Если k = 4, слева у обоих 6x + 4y, а справа 8 и 1 — так не бывает. Решений нет.'),
+  K('Express y from 4x − 2y = −8.','Вырази y из 4x − 2y = −8.',['y = 2x + 4','y = −2x + 4','y = 2x − 4','y = 4x + 8'],0,'−2y = −4x − 8. Делим всё на −2: y = 2x + 4.')]},
+ {id:'6', en:'Parabola y = ax² (3.8)', ru:'Функция y = ax²', qs:[
+  K('The graph of y = ax² is called…','График y = ax² называется…',[['a parabola','парабола'],['a straight line','прямая'],['a hyperbola','гипербола']],0,'Кривая в форме «чаши» — парабола.'),
+  K('The vertex of the parabola y = ax² is at…','Вершина параболы y = ax² находится в точке…',['(0; 0)','(0; a)','(a; 0)','(1; a)'],0,'При x = 0: y = a · 0 = 0.'),
+  K('Where do the branches of y = −3x² go?','Куда направлены ветви y = −3x²?',[['down','вниз'],['up','вверх'],['to the right','вправо']],0,'a = −3 < 0 — ветви вниз.'),
+  K('Where do the branches of y = 0.2x² go?','Куда направлены ветви y = 0,2x²?',[['up','вверх'],['down','вниз'],['to the left','влево']],0,'a = 0,2 > 0 — ветви вверх.'),
+  K('y = ½x². Find y when x = −2.','y = ½x². Найди y при x = −2.',['2','−2','1','4'],0,'(−2)² = 4, ½ · 4 = 2.'),
+  K('y = 2x². Find y when x = 3.','y = 2x². Найди y при x = 3.',['18','12','36','6'],0,'3² = 9, 2 · 9 = 18. (Сначала квадрат, потом умножение.)'),
+  K('y = −x². Find y when x = −4.','y = −x². Найди y при x = −4.',['−16','16','8','−8'],0,'(−4)² = 16, со знаком минус перед x²: y = −16.'),
+  K('y = −5x². Find y when x = −1.','y = −5x². Найди y при x = −1.',['−5','5','−10','25'],0,'(−1)² = 1, −5 · 1 = −5.'),
+  K('Does the point (2; 12) lie on y = 3x²?','Лежит ли точка (2; 12) на y = 3x²?',[['Yes','Да'],['No','Нет']],0,'3 · 2² = 3 · 4 = 12 ✓.'),
+  K('The parabola y = ax² passes through (2; 8). Find a.','Парабола y = ax² проходит через (2; 8). Найди a.',['2','4','16','8'],0,'8 = a · 2² = 4a → a = 2.'),
+  K('Which parabola is the widest: y = 3x², y = −0.4x², y = −5x²?','Какая парабола самая широкая: y = 3x², y = −0,4x², y = −5x²?',['y = −0.4x²','y = 3x²','y = −5x²'],0,'Смотри на a без минуса: 3; 0,4; 5. Меньше число — шире парабола.'),
+  K('Which parabola is the narrowest: y = x², y = −4x², y = 0.5x²?','Какая парабола самая узкая: y = x², y = −4x², y = 0,5x²?',['y = −4x²','y = x²','y = 0.5x²'],0,'Без минуса: 1; 4; 0,5. Больше число — уже парабола.'),
+  K('For y = ax², the points x = 3 and x = −3 have…','У y = ax² для x = 3 и x = −3…',[['the same y','одинаковый y'],['opposite y','противоположные y'],['y = 0','y = 0']],0,'3² = 9 и (−3)² = 9. Парабола симметрична относительно оси y.'),
+  K('Find the range of y = 2x².','Найди range функции y = 2x².',['[0; ∞)','all real numbers','(−∞; 0]','y ≠ 0'],0,'x² ≥ 0, поэтому 2x² ≥ 0. Ветви вверх, самая низкая точка — вершина (0; 0).')]}
+];
+const CHEAT = [
+ ['3.1–3.2','Функция',['Каждому x — ровно один y. f(−2): подставь −2 в скобках.','Domain — все x, range — все y. На ноль делить нельзя: 5/(x − 3) → x ≠ 3.']],
+ ['3.3–3.5','Прямые',['y = mx: m = y : x, график через (0; 0). y = mx + n: n — точка (0; n).','m > 0 — вверх, m < 0 — вниз. Ось x: y = 0. Ось y: x = 0.']],
+ ['3.6–3.7','Две прямые и системы',['m разные — одно решение. m одинаковые, n разные — нет решений. Всё одинаковое — бесконечно много.','Сложение: x + y = 10, x − y = 4 → 2x = 14. Подстановка: y = 2x → x + 2x = 9.']],
+ ['3.8','Парабола y = ax²',['Вершина (0; 0). a > 0 — ветви вверх, a < 0 — вниз.','Меньше |a| — шире, больше |a| — уже. Сначала квадрат, потом умножение на a.']]
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let showRu = store.get('arsenAlgSoch3_ru', true);
+let run = null;
+const praise = ['Отлично, Арсен!','В точку!','Так держать!','Алгебраист растёт!','Верно!','Чётко!'];
+const oops   = ['Почти! Запомни:','Не беда, разберём:','Тут ловушка:','Смотри, как правильно:'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){ ['home','quiz','results','cheat'].forEach(s=> $('#'+s).hidden = s!==id); window.scrollTo({top:0}); }
+
+/* ---------- HOME ---------- */
+/* ---------- ПУТЬ ДО 100% ---------- */
+const FINALS_NEED = 3;
+const qKey = q => q.en;
+const ALLQ = () => LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id})));
+const getPath = () => { const p = store.get('arsenAlgSoch3_path', {}); p.parts=p.parts||{}; p.finals=p.finals||[]; p.seen=p.seen||[]; return p; };
+const stamp = () => { const d=new Date(); const z=n=>String(n).padStart(2,'0'); return `${z(d.getDate())}.${z(d.getMonth()+1)} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+const partsDone = p => LEVELS.every(l=>p.parts[l.id]);
+const allDone = p => partsDone(p) && p.finals.length>=FINALS_NEED && p.seen.length>=ALLQ().length;
+function startFinal(){
+  const p = getPath(), seen = new Set(p.seen), all = ALLQ();
+  const fresh = shuffle(all.filter(q=>!seen.has(qKey(q)))), old = shuffle(all.filter(q=>seen.has(qKey(q))));
+  startRun({name:'Пробный СОЧ', key:'final', qs:shuffle(fresh.concat(old).slice(0,26)), noShuffle:true});
+}
+function renderPath(){
+  const p = getPath(), total = ALLQ().length, seenN = Math.min(p.seen.length,total);
+  const steps = LEVELS.map(l=>({ok:!!p.parts[l.id], t:`Часть ${l.id} «${l.en}» на 100%`, d:p.parts[l.id]}));
+  for(let i=0;i<FINALS_NEED;i++) steps.push({ok:!!p.finals[i], t:`Пробный СОЧ № ${i+1} на 100%`, d:p.finals[i]});
+  steps.push({ok:seenN>=total, t:`Каждый вопрос верно отвечен в пробных СОЧ`, d:`${seenN} из ${total}`, cnt:1});
+  const n = steps.filter(x=>x.ok).length, win = allDone(p);
+  $('#path').innerHTML = `<div class="path${win?' win':''}">
+    ${win?`<div class="win-t">Готов к СОЧ! ✓</div><p class="sub">Всё пройдено на 100%. Покажи этот экран маме.</p>`:
+      `<h2>Задание от мамы: всё на 100%</h2><p class="sub">Засчитывается только полное прохождение без единой ошибки. «Повторить ошибки» помогает выучить, но в зачёт не идёт — потом пройди часть заново целиком.</p>`}
+    <div class="pbar"><i style="width:${Math.round(n/steps.length*100)}%"></i></div><div class="label">${n} из ${steps.length}</div>
+    <ol style="margin-top:10px">${steps.map(x=>`<li class="${x.ok?'ok':''}"><span class="ck">${x.ok?'✓':''}</span><span>${esc(x.t)}${x.d?`<small>${x.cnt?'':'пройдено '}${esc(x.d)}</small>`:''}</span></li>`).join('')}</ol></div>`;
+}
+
+function renderHome(){
+  renderPath();
+  const best = store.get('arsenAlgSoch3_best', {});
+  const total = LEVELS.reduce((n,l)=>n+l.qs.length,0);
+  $('#totalQ').textContent = total + ' заданий';
+  const el = $('#levels'); el.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b = document.createElement('button'); b.className='lvl'; b.type='button';
+    const bs = best[l.id];
+    b.innerHTML = `<span class="code">${esc(l.id)}</span><span class="t">${esc(l.en)}</span><span class="r">${esc(l.ru)}</span>
+      <span class="meta"><span>${l.qs.length} заданий</span>${bs!=null?`<span class="best">рекорд ${bs}%</span>`:'<span>не пройдено</span>'}</span>`;
+    b.onclick = ()=> startRun({name:l.id+' · '+l.en, key:l.id, qs:l.qs.map(q=>({...q,lvl:l.id}))});
+    el.appendChild(b);
+  });
+  const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
+  const bb = best['final'];
+  boss.innerHTML = `<span class="code">СОЧ</span><span class="grow"><span class="t">Пробный СОЧ</span><br>
+    <span class="r">26 случайных заданий из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
+    <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
+  const pp = getPath(), unlocked = partsDone(pp);
+  if(!unlocked){ boss.classList.add('locked'); boss.querySelector('.r').textContent = 'Откроется, когда все 6 частей пройдены на 100%.'; }
+  else boss.querySelector('.r').textContent = `26 случайных заданий, сначала те, что ещё не попадались. Нужно ${FINALS_NEED} раза на 100%: сделано ${Math.min(pp.finals.length,FINALS_NEED)}.`;
+  boss.onclick = ()=>{ if(!partsDone(getPath())){ alertBox(); return; } startFinal(); };
+  el.appendChild(boss);
+  
+}
+
+/* ---------- QUIZ ---------- */
+function startRun(cfg){
+  run = {...cfg, qs: cfg.noShuffle ? cfg.qs : shuffle(cfg.qs), i:0, score:0, streak:0, bestStreak:0, xp:0, wrong:[]};
+  $('#qLevelName').textContent = run.name;
+  show('quiz'); renderQ();
+}
+function ruLine(t){ return showRu && t ? `<p class="qru">${esc(t)}</p>` : ''; }
+function renderQ(){
+  const q = run.qs[run.i], n = run.qs.length;
+  $('#qCount').textContent = (run.i+1)+'/'+n;
+  $('#qBar').style.width = (run.i/n*100)+'%';
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  const card = $('#qCard'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const tag = `<div class="qtag"><span class="label">Часть ${esc(q.lvl)}</span><span class="label">${q.t==='sort'?'распредели':'выбери ответ'}</span></div>`;
+  if(q.t==='sort') return renderSort(q, card, tag);
+  let opts = q.o.map((o,idx)=>({o,idx}));
+  if(!q.fixed) opts = shuffle(opts);
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="opts">${opts.map((x,k)=>`<button type="button" class="opt" data-idx="${x.idx}"><span class="k">${'ABCDE'[k]}</span><span class="ot">${esc(x.o[0])}${showRu?`<small>${esc(x.o[1])}</small>`:''}</span></button>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint">Клавиши 1–${opts.length} для ответа, Enter — дальше</span><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> answerMC(q, +b.dataset.idx));
+  $('#nextBtn').onclick = next;
+}
+function answerMC(q, idx){
+  const ok = idx===q.a;
+  $('#qCard').querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true; const i=+b.dataset.idx;
+    if(i===q.a) b.classList.add('correct'); else if(i===idx) b.classList.add('wrong');
+  });
+  grade(q, ok, q.o[q.a][0] + (q.o[q.a][1]!==q.o[q.a][0] ? ' — '+q.o[q.a][1] : ''));
+}
+function renderSort(q, card, tag){
+  const items = shuffle(q.items.map((it,k)=>({it,k})));
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="sort">${items.map(x=>`<div class="srow" data-k="${x.k}"><span class="it">${esc(x.it[0])}${showRu?`<small>${esc(x.it[1])}</small>`:''}</span>
+      <span class="seg" role="group">${q.cats.map((c,ci)=>`<button type="button" data-c="${ci}" title="${esc(c[1])}">${esc(c[0])}</button>`).join('')}</span></div>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint" id="sortHint">Выбери вариант для каждой строки</span>
+      <span style="display:flex;gap:10px"><button class="btn primary" id="checkBtn" type="button" disabled>Проверить</button><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></span></div>`;
+  const choice = {};
+  card.querySelectorAll('.srow').forEach(row=>{
+    row.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=>{
+      if(row.dataset.done) return;
+      row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      choice[row.dataset.k] = +b.dataset.c;
+      $('#checkBtn').disabled = Object.keys(choice).length < q.items.length;
+    });
+  });
+  $('#checkBtn').onclick = ()=>{
+    let right=0;
+    card.querySelectorAll('.srow').forEach(row=>{
+      row.dataset.done='1'; const it=q.items[+row.dataset.k]; const good = choice[row.dataset.k]===it[2];
+      row.classList.add(good?'ok':'no'); if(good) right++;
+      else row.insertAdjacentHTML('beforeend', `<span class="fix">Правильно: ${esc(q.cats[it[2]][0])}</span>`);
+      row.querySelectorAll('.seg button').forEach(x=>x.disabled=true);
+    });
+    $('#checkBtn').hidden = true;
+    const ok = right===q.items.length;
+    grade(q, ok, q.items.map(it=>it[0]+' → '+q.cats[it[2]][0]).join('; '), `${right} из ${q.items.length} верно. `);
+  };
+  $('#nextBtn').onclick = next;
+}
+function grade(q, ok, correctText, prefix=''){
+  if(ok){ run.score++; run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak); run.xp += 10 + Math.min(run.streak,5)*2; }
+  else { run.streak=0; run.wrong.push({q, correctText}); }
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  $('#fbBox').innerHTML = `<div class="fb ${ok?'good':'bad'}"><span class="v">${ok?pick(praise):pick(oops)}</span>
+    <p>${esc(prefix)}${esc(q.ex)}</p>${q.term?`<span class="term">${esc(q.term)}</span>`:''}</div>`;
+  const nb = $('#nextBtn'); nb.hidden=false; nb.textContent = run.i===run.qs.length-1 ? 'Результат →' : 'Дальше →'; nb.focus({preventScroll:true});
+}
+function next(){ run.i++; if(run.i>=run.qs.length) return finish(); renderQ(); }
+
+document.addEventListener('keydown', e=>{
+  if($('#quiz').hidden) return;
+  const nb = $('#nextBtn');
+  if(e.key==='Enter' && nb && !nb.hidden){ e.preventDefault(); next(); return; }
+  const n = parseInt(e.key,10);
+  if(n>=1){ const b = $('#qCard').querySelectorAll('.opt')[n-1]; if(b && !b.disabled) b.click(); }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  const n = run.qs.length, pct = Math.round(run.score/n*100);
+  const mark = pct>=85?5:pct>=65?4:pct>=40?3:2;
+  $('#qBar').style.width='100%';
+  const best = store.get('arsenAlgSoch3_best', {});
+  const isRecord = best[run.key]==null || pct>best[run.key];
+  if(!run.isRetry && isRecord){ best[run.key]=pct; store.set('arsenAlgSoch3_best', best); }
+  let credit = '';
+  if(!run.isRetry){ const p = getPath();
+    if(run.key==='final'){ const bad=new Set(run.wrong.map(w=>qKey(w.q))); run.qs.forEach(q=>{ const k=qKey(q); if(!bad.has(k)&&!p.seen.includes(k)) p.seen.push(k); });
+      if(pct===100){ p.finals.push(stamp()); credit = `Засчитано: пробный СОЧ ${Math.min(p.finals.length,FINALS_NEED)} из ${FINALS_NEED}.`; } }
+    else if(pct===100 && !p.parts[run.key]){ p.parts[run.key]=stamp(); credit='Часть засчитана!'; }
+    else if(pct===100) credit='Часть уже засчитана раньше.';
+    store.set('arsenAlgSoch3_path', p);
+    if(allDone(p)) credit = 'Всё пройдено на 100%. Ты готов к СОЧ! Покажи маме главный экран.'; }
+  $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
+  $('#rLevel').textContent = run.name;
+  $('#rTitle').textContent = mark===5?'Дария, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
+  $('#rMsg').textContent = run.isRetry ? (run.wrong.length ? 'Ещё есть ошибки — повтори их ещё раз.' : 'Ошибки исправлены! Теперь нажми «Пройти заново» — в зачёт идёт только полное прохождение на 100%.')
+    : run.wrong.length ? 'Для зачёта нужно 100%. Прочитай ошибки ниже, нажми «Повторить ошибки», а потом «Пройти заново».' : (credit || 'Ни одной ошибки!');
+  $('#rNums').innerHTML = `<span class="pill">${run.score} из ${n} верно</span><span class="pill">+${run.xp} XP</span><span class="pill streak">лучшая серия ×${run.bestStreak}</span>${(!run.isRetry && isRecord)?'<span class="pill" style="border-color:var(--good);color:var(--good)">новый рекорд</span>':''}`;
+  $('#mistWrap').hidden = !run.wrong.length; $('#retryMist').hidden = !run.wrong.length;
+  $('#mistList').innerHTML = run.wrong.map(w=>`<div class="mi"><div class="label">Часть ${esc(w.q.lvl)}</div><div class="q">${esc(w.q.en)}</div>
+    ${showRu&&w.q.ru?`<div class="e">${esc(w.q.ru)}</div>`:''}<div class="a">✓ ${esc(w.correctText)}</div><div class="e">${esc(w.q.ex)}</div></div>`).join('');
+  show('results');
+}
+$('#retryMist').onclick = ()=>{ const qs = run.wrong.map(w=>w.q); const name=run.name; const key=run.key; startRun({name:'Работа над ошибками · '+name, key, qs}); run.isRetry=true; };
+$('#retryAll').onclick = ()=>{ const base = run.key==='final' ? null : LEVELS.find(l=>l.id===run.key);
+  if(base) startRun({name:base.id+' · '+base.en, key:base.id, qs:base.qs.map(q=>({...q,lvl:base.id}))});
+  else startFinal(); };
+$('#toHome').onclick = ()=>{ renderHome(); show('home'); };
+$('#quitBtn').onclick = ()=>{ renderHome(); show('home'); };
+
+/* ---------- CHEAT SHEET ---------- */
+$('#cheatBody').innerHTML = CHEAT.map(([code,title,pts])=>`<div class="cs"><h3><span class="code">${code}</span>${esc(title)}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+$('#openCheat').onclick = ()=> show('cheat');
+$('#cheatBack').onclick = ()=> show('home');
+
+
+function alertBox(){ const r=document.querySelector('#levels .boss .r'); if(r){ r.textContent='Сначала пройди все 6 частей на 100% — список выше.'; r.style.fontWeight='700'; } }
+$('#ruToggle').checked = showRu;
+$('#ruToggle').onchange = e=>{ showRu = e.target.checked; store.set('arsenAlgSoch3_ru', showRu); };
+renderHome();
+</script>
