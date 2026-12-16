@@ -254,39 +254,39 @@ const LEVELS = [
   K('Weight of a 50 kg girl (g = 10 N/kg):','Вес девочки 50 кг (g = 10 Н/кг):',['500 N','50 N','5 N','5000 N'],0,'W = mg = 50 · 10 = 500 N.'),
   K('Spring: k = 200 N/m, stretched by 5 cm. Elastic force?','Пружина: k = 200 Н/м, растянута на 5 см. Сила упругости?',['10 N','1000 N','40 N','0.25 N'],0,'F = kx = 200 · 0,05 = 10 N. Сантиметры — в метры!'),
   K('Why is there a minus sign in F = −kx?','Зачем минус в F = −kx?',[['the elastic force is opposite to the extension','сила упругости направлена против растяжения'],['the force is always small','сила всегда маленькая'],['k is negative','k отрицательный']],0,'Пружина тянет обратно.'),
-  K('Friction force is always…','Сила трения всегда…',[['against the motion','против движения'],['in the direction of motion','по направлению движения'],['upwards','вверх']],0,'Поверхности не гладкие на микроуровне.'),
+  K('Friction force is always…','Сила трения всегда…',[['against the motion','против движения'],['in the direction of motion','по направлению движения'],['upwards','вверх']],0,'Трение мешает движению, поэтому направлено в сторону, противоположную движению (или попытке сдвинуть тело).'),
   K('Gravitational acceleration g … as the distance from a planet increases.','Ускорение свободного падения g … при удалении от планеты.',[['decreases','уменьшается'],['increases','увеличивается'],['does not change','не меняется']],0,'И у каждой планеты своё g.'),
   K('Inertia is…','Инерция —…',[['the property of a body to keep its state of motion','свойство тела сохранять своё движение'],['a force','сила'],['the speed of light','скорость света']],0,'Автобус тормозит — тебя бросает вперёд.'),
   K('Newton’s first law: if the resultant force is zero, a body…','Первый закон: если равнодействующая = 0, тело…',[['stays at rest or moves at constant velocity','покоится или движется равномерно и прямолинейно'],['always stops','всегда останавливается'],['accelerates','ускоряется']],0,'F_resultant = 0 → состояние не меняется.'),
   K('The measure of inertia is…','Мера инерции —…',[['mass','масса'],['speed','скорость'],['weight','вес']],0,'Больше масса — труднее изменить скорость. Игрушечную машинку остановить легче поезда.'),
-  K('An inertial reference frame…','Инерциальная система отсчёта…',[['has no acceleration (rest or straight line at constant speed)','без ускорения (покой или равномерно по прямой)'],['moves with acceleration','движется с ускорением'],['rotates','вращается']],0,'Система «мужчина с ускорением» — неинерциальная.'),
+  K('An inertial reference frame…','Инерциальная система отсчёта…',[['has no acceleration (rest or straight line at constant speed)','без ускорения (покой или равномерно по прямой)'],['moves with acceleration','движется с ускорением'],['rotates','вращается']],0,'Пример: стоящий дом — инерциальная система. Тормозящий автобус — неинерциальная: в нём тебя «бросает» без видимой силы.'),
   K('Two people push a crate with 200 N north and 200 N south. The crate…','Двое толкают ящик: 200 Н на север и 200 Н на юг. Ящик…',[['does not move (net force 0)','не двигается (равнодействующая 0)'],['moves north','едет на север'],['moves south','едет на юг']],0,'Силы уравновешены.'),
   K('Why doesn’t a car stop immediately when the engine is off?','Почему машина не останавливается сразу, если выключить мотор?',[['because of inertia','из-за инерции'],['because of gravity','из-за гравитации'],['because of the engine','из-за мотора']],0,'Останавливает её трение.')]},
  {id:'2', en:'Newton’s second and third laws (3.3–3.4)', ru:'Второй и третий законы Ньютона', qs:[
   K('Newton’s second law:','Второй закон Ньютона:',['F_net = m · a','F = −kx','W = mg only','F₁ = F₂ always in the same direction'],0,'Ускорение прямо пропорционально силе и обратно — массе.'),
-  K('A 500 N force acts on a 250 kg load at rest in space. Acceleration?','Сила 500 Н действует на груз 250 кг в покое. Ускорение?',['2 m/s²','0.5 m/s²','125 000 m/s²','250 m/s²'],0,'a = F/m = 500/250 = 2 м/с².'),
-  K('Same load: speed after 5 s?','Тот же груз: скорость через 5 с?',['10 m/s','2 m/s','2.5 m/s','25 m/s'],0,'v = at = 2 · 5 = 10 м/с.'),
+  K('A 500 N force acts on a 250 kg load. Find the acceleration.','Сила 500 Н действует на груз массой 250 кг. Найди ускорение.',['2 m/s²','0.5 m/s²','125 000 m/s²','250 m/s²'],0,'a = F/m = 500/250 = 2 м/с².'),
+  K('A 500 N force acts on a 250 kg load that was at rest. What is its speed after 5 s?','Сила 500 Н действует на груз 250 кг, который сначала покоился. Какая у него скорость через 5 с?',['10 m/s','2 m/s','2.5 m/s','25 m/s'],0,'Шаг 1: ускорение a = F/m = 500/250 = 2 м/с². Шаг 2: груз стартовал с нуля, поэтому v = a·t = 2 · 5 = 10 м/с.'),
   K('Sports car: m = 1700 kg, F = 17 000 N. Acceleration?','Спорткар: m = 1700 кг, F = 17 000 Н. Ускорение?',['10 m/s²','1 m/s²','0.1 m/s²','100 m/s²'],0,'17 000 / 1700 = 10 м/с² — как g.'),
   K('The same force acts on a light and a heavy body. Which accelerates more?','Одинаковая сила на лёгкое и тяжёлое тело. Чьё ускорение больше?',[['the light one','лёгкого'],['the heavy one','тяжёлого'],['equal','одинаково']],0,'a = F/m.'),
-  K('Which does an athlete throw fastest: discus 2 kg, shot 7.26 kg, javelin 0.8 kg?','Что спортсмен бросит быстрее всего: диск 2 кг, ядро 7,26 кг, копьё 0,8 кг?',[['javelin','копьё'],['shot','ядро'],['discus','диск']],0,'Меньше масса — больше ускорение при той же силе.'),
+  K('An athlete throws with the same force: discus 2 kg, shot 7.26 kg, javelin 0.8 kg. Which gets the greatest acceleration?','Спортсмен бросает с одинаковой силой диск 2 кг, ядро 7,26 кг и копьё 0,8 кг. Что получит самое большое ускорение?',[['javelin','копьё'],['shot','ядро'],['discus','диск']],0,'a = F/m: сила одна и та же, значит, чем меньше масса, тем больше ускорение. У копья масса самая маленькая.'),
   K('Newton’s third law:','Третий закон Ньютона:',[['action and reaction forces are equal and opposite','силы действия и противодействия равны и противоположны'],['F = ma','F = ma'],['bodies keep their motion','тела сохраняют движение']],0,'F₁ = −F₂.'),
-  K('A man hits a punching bag with 300 N. The bag acts on the man with…','Мужчина бьёт грушу с силой 300 Н. Груша действует на него с силой…',['300 N in the opposite direction','0 N','150 N','600 N'],0,'Третий закон.'),
-  K('Normal force always makes … with the surface.','Сила нормальной реакции всегда направлена к поверхности под…',['90°','45°','0°','180°'],0,'Normal = перпендикулярная.'),
-  K('m₁ = 3 kg and m₂ = 2 kg touch and are pushed by 20 N. Acceleration?','m₁ = 3 кг и m₂ = 2 кг соприкасаются, их толкают силой 20 Н. Ускорение?',['4 m/s²','10 m/s²','6.7 m/s²','2 m/s²'],0,'a = 20/(3 + 2) = 4 м/с².'),
-  K('Same: what force does m₁ apply to m₂?','Там же: с какой силой m₁ действует на m₂?',['8 N','12 N','20 N','4 N'],0,'F = m₂a = 2 · 4 = 8 Н.'),
+  K('A man hits a punching bag with 300 N. The bag acts on the man with…','Мужчина бьёт грушу с силой 300 Н. Груша действует на него с силой…',[['300 N in the opposite direction','300 Н в обратную сторону'],['0 N','0 Н'],['150 N','150 Н'],['600 N','600 Н']],0,'Третий закон: силы взаимодействия равны по величине и направлены в разные стороны. Поэтому кулаку тоже больно.'),
+  K('Normal force always makes … with the surface.','Сила нормальной реакции всегда направлена к поверхности под…',['90°','45°','0°','180°'],0,'Опора давит на тело перпендикулярно своей поверхности; normal = перпендикуляр.'),
+  K('Two blocks touch: m₁ = 3 kg and m₂ = 2 kg. A 20 N force pushes m₁, and m₁ pushes m₂. Find the acceleration.','Два бруска стоят вплотную: m₁ = 3 кг и m₂ = 2 кг. Сила 20 Н толкает m₁, а m₁ толкает m₂. Найди ускорение.',['4 m/s²','10 m/s²','6.7 m/s²','2 m/s²'],0,'Бруски едут вместе, как одно тело массой 3 + 2 = 5 кг. a = F/m = 20/5 = 4 м/с².'),
+  K('Two blocks touch: m₁ = 3 kg and m₂ = 2 kg. A 20 N force pushes m₁. With what force does m₁ push m₂?','Два бруска стоят вплотную: m₁ = 3 кг и m₂ = 2 кг. Сила 20 Н толкает m₁. С какой силой m₁ толкает m₂?',['8 N','12 N','20 N','4 N'],0,'Шаг 1: оба бруска едут вместе: a = 20/(3 + 2) = 4 м/с². Шаг 2: m₂ разгоняет только сила от m₁: F = m₂·a = 2 · 4 = 8 Н. (Не 20 Н: часть силы уходит на разгон самого m₁.)'),
   K('Why can’t helicopters fly on the Moon?','Почему вертолёт не полетит на Луне?',[['no air to push down (no reaction force)','нет воздуха, который можно отталкивать'],['too much gravity','слишком сильная гравитация'],['it is too cold','слишком холодно']],0,'Винт отталкивает воздух вниз, воздух толкает вертолёт вверх — третий закон.')]},
  {id:'3', en:'Applications, weight and weightlessness (3.5–3.8)', ru:'Задачи, вес с ускорением, невесомость', qs:[
-  K('A free body diagram shows…','Схема сил (free body diagram) показывает…',[['all forces acting on one object','все силы, действующие на тело'],['the path of motion','траекторию'],['only gravity','только тяжесть']],0,'Рисуй стрелки от центра тела.'),
-  K('Boxes m₁ = 2 kg and m₂ = 3 kg joined by a string, pulled by 10 N (pull on m₂). Tension in the string?','Бруски 2 кг и 3 кг связаны нитью, тянут силой 10 Н за m₂. Сила натяжения нити?',['4 N','6 N','10 N','2 N'],0,'a = 10/5 = 2 м/с². Нить тянет m₁: T = 2 · 2 = 4 Н.'),
-  K('A force that decreases the velocity (air/water resistance) is…','Сила, уменьшающая скорость (сопротивление воздуха/воды), —…',[['drag','сопротивление (drag)'],['tension','натяжение'],['normal force','реакция опоры']],0,'Fact из 3.5.'),
-  K('Weight of a person is…','Вес человека — это…',[['the reaction force N from the surface (scales)','сила реакции N от опоры (весов)'],['always mg','всегда mg'],['his mass','его масса']],0,'Вес меняется с ускорением.'),
-  K('Elevator at rest: N =','Лифт покоится: N =',['mg','m(g + a)','m(g − a)','0'],0,'Вес равен силе тяжести.'),
-  K('Elevator accelerates upwards: N =','Лифт ускоряется вверх: N =',['m(g + a)','m(g − a)','mg','0'],0,'Весы показывают больше.'),
-  K('60 kg person, elevator goes up with a = 2 m/s². Weight?','Человек 60 кг, лифт вверх с a = 2 м/с². Вес?',['720 N','600 N','480 N','120 N'],0,'60 · (10 + 2) = 720 Н.'),
-  K('Same person, elevator goes down with a = 2 m/s². Weight?','Тот же человек, лифт вниз с a = 2 м/с². Вес?',['480 N','720 N','600 N','0 N'],0,'60 · (10 − 2) = 480 Н.'),
-  K('Astronaut 100 kg, launch acceleration a = 2g. Weight during launch?','Космонавт 100 кг, ускорение при старте a = 2g. Вес?',['3000 N','2000 N','1000 N','0 N'],0,'N = m(g + a) = 100 · (10 + 20) = 3000 Н — втрое больше обычного.'),
+  K('A free body diagram shows…','Схема сил (free body diagram) показывает…',[['all forces acting on one object','все силы, действующие на тело'],['the path of motion','траекторию'],['only gravity','только тяжесть']],0,'Тело рисуют точкой, а все силы — стрелками от неё: тяжесть вниз, реакция опоры вверх, трение против движения.'),
+  K('Blocks m₁ = 2 kg and m₂ = 3 kg are joined by a string. A 10 N force pulls m₂, and the string pulls m₁. Find the tension in the string.','Бруски m₁ = 2 кг и m₂ = 3 кг связаны нитью. Сила 10 Н тянет m₂, а m₂ через нить тянет m₁. Найди силу натяжения нити.',['4 N','6 N','10 N','2 N'],0,'Шаг 1: бруски едут вместе: a = 10/(2 + 3) = 2 м/с². Шаг 2: брусок m₁ = 2 кг тянет только нить: T = m₁·a = 2 · 2 = 4 Н.'),
+  K('A force that decreases the velocity (air/water resistance) is…','Сила, уменьшающая скорость (сопротивление воздуха/воды), —…',[['drag','сопротивление (drag)'],['tension','натяжение'],['normal force','реакция опоры']],0,'Drag — сила сопротивления воздуха или воды, направлена против движения.'),
+  K('Weight of a person is…','Вес человека — это…',[['the force with which he presses on the support; it equals the reaction force N (what the scales show)','сила, с которой он давит на опору; она равна силе реакции N (это показывают весы)'],['always mg','всегда mg'],['his mass','его масса']],0,'Вес — это сила давления на опору, по величине равна N. В покое вес = mg, а при ускорении меняется.'),
+  K('Elevator at rest: N =','Лифт покоится: N =',['mg','m(g + a)','m(g − a)','0'],0,'Лифт не ускоряется, значит, N = mg (весы показывают обычный вес).'),
+  K('Elevator accelerates upwards: N =','Лифт ускоряется вверх: N =',['m(g + a)','m(g − a)','mg','0'],0,'Чтобы разогнать человека вверх, пол должен давить сильнее: N − mg = ma, отсюда N = m(g + a).'),
+  K('A 60 kg person is in an elevator that accelerates upwards with a = 2 m/s². Find the weight (g = 10 N/kg).','Человек 60 кг в лифте, который разгоняется вверх с ускорением a = 2 м/с². Найди вес (g = 10 Н/кг).',['720 N','600 N','480 N','120 N'],0,'Ускорение вверх — весы показывают больше: P = m(g + a) = 60 · (10 + 2) = 720 Н.'),
+  K('A 60 kg person is in an elevator that accelerates downwards with a = 2 m/s². Find the weight (g = 10 N/kg).','Человек 60 кг в лифте, который разгоняется вниз с ускорением a = 2 м/с². Найди вес (g = 10 Н/кг).',['480 N','720 N','600 N','0 N'],0,'Ускорение вниз — весы показывают меньше: P = m(g − a) = 60 · (10 − 2) = 480 Н.'),
+  K('A 100 kg astronaut: the rocket accelerates upwards with a = 2g (g = 10 N/kg). Weight during launch?','Космонавт 100 кг, ракета разгоняется вверх с ускорением a = 2g (g = 10 Н/кг). Какой у него вес при старте?',['3000 N','2000 N','1000 N','0 N'],0,'N = m(g + a) = 100 · (10 + 20) = 3000 Н — втрое больше обычного.'),
   K('Weightlessness happens when…','Невесомость наступает, когда…',[['the body falls with acceleration g (N = 0)','тело падает с ускорением g (N = 0)'],['the body is at rest','тело покоится'],['mass becomes zero','масса становится нулём']],0,'Масса не исчезает — исчезает вес.'),
-  K('Where do you move if the reaction force is bigger than weight mg?','Куда ты движешься, если реакция опоры больше mg?',[['with acceleration upwards','с ускорением вверх'],['with acceleration downwards','с ускорением вниз'],['at constant speed','равномерно']],0,'N > mg → a направлено вверх.'),
+  K('The reaction force N is bigger than mg. Where is your acceleration directed?','Сила реакции опоры N больше mg. Куда направлено твоё ускорение?',[['upwards','вверх'],['downwards','вниз'],['there is no acceleration','ускорения нет']],0,'N тянет вверх сильнее, чем mg вниз, значит, равнодействующая и ускорение направлены вверх. Так бывает, когда лифт разгоняется вверх или тормозит, двигаясь вниз.'),
   K('Kazakhstan’s astronauts:','Космонавты Казахстана:',[['Toktar Aubakirov, Talgat Musabayev, Aidyn Aimbetov','Тохтар Аубакиров, Талгат Мусабаев, Айдын Аимбетов'],['Yuri Gagarin, Neil Armstrong','Гагарин, Армстронг']],0,'Первые полёты: 1991, 1994, 2015.')]},
  {id:'4', en:'Gravitation and satellites (3.9–3.13)', ru:'Закон всемирного тяготения, спутники', qs:[
   K('Universal law of gravitation:','Закон всемирного тяготения:',['F = G·m₁·m₂ / r²','F = m·a','F = −k·x','F = G·m₁·m₂ · r'],0,'r — расстояние между центрами.'),
@@ -299,8 +299,8 @@ const LEVELS = [
   K('Orbital speed of a satellite:','Орбитальная скорость спутника:',['v = √(G·M / (R + h))','v = G·M / R²','v = √(2G·M / R)','v = 2πR'],0,'Последняя с √2 — это escape speed.'),
   K('First cosmic (orbital) speed near the Earth:','Первая космическая скорость у Земли:',['≈ 7.9 km/s','≈ 11.2 km/s','≈ 300 000 km/s','≈ 1 km/s'],0,'Escape speed (вторая) ≈ 11,2 км/с.'),
   K('Escape speed is … times the orbital speed near the surface.','Вторая космическая больше первой в…',['√2 ≈ 1.41','2','4','10'],0,'v_esc = √(2GM/R) = √2 · v_orb.'),
-  K('A rocket’s max speed is between v_orbital and v_escape. It can…','Скорость ракеты между первой и второй космической. Она может…',[['put satellites on circular/elliptical orbits, but not leave the planet','вывести спутник на орбиту, но не улететь с планеты'],['fly to other planets','лететь к другим планетам'],['nothing','ничего']],0,'Пример 2 из 3.13.'),
-  K('How long does the Moon take to go around the Earth?','За сколько Луна обходит Землю?',[['about 27 days','около 27 дней'],['1 day','1 день'],['365 days','365 дней']],0,'v ≈ 1 км/с, r ≈ 3,8·10⁵ км.'),
+  K('A rocket’s max speed is between v_orbital and v_escape. It can…','Скорость ракеты между первой и второй космической. Она может…',[['put satellites on circular/elliptical orbits, but not leave the planet','вывести спутник на орбиту, но не улететь с планеты'],['fly to other planets','лететь к другим планетам'],['nothing','ничего']],0,'Быстрее первой космической (7,9 км/с) — спутник не упадёт, но медленнее второй (11,2 км/с) — не вырвется из притяжения Земли.'),
+  K('How long does the Moon take to go around the Earth?','За сколько Луна обходит Землю?',[['about 27 days','около 27 дней'],['1 day','1 день'],['365 days','365 дней']],0,'Т = 2πr / v ≈ 2 · 3,14 · 384 000 км / 1 км/с ≈ 2,4 млн с ≈ 27 дней.'),
   K('A geosynchronous satellite…','Геосинхронный спутник…',[['stays above the same point of the Earth (T = 24 h)','висит над одной точкой Земли (период 24 ч)'],['falls to the Earth','падает на Землю'],['orbits the Sun','вращается вокруг Солнца']],0,'Используется для связи и ТВ (KazSat).'),
   K('Why doesn’t a satellite fall to the Earth?','Почему спутник не падает на Землю?',[['it falls, but moves so fast that the Earth’s surface curves away','падает, но летит так быстро, что Земля «загибается» под ним'],['there is no gravity in space','в космосе нет гравитации'],['engines always push it up','его держат двигатели']],0,'Пушечное ядро Ньютона.')]}
 ];
@@ -336,16 +336,16 @@ const allDone = p => partsDone(p) && p.finals.length>=FINALS_NEED && p.seen.leng
 function startFinal(){
   const p = getPath(), seen = new Set(p.seen), all = ALLQ();
   const fresh = shuffle(all.filter(q=>!seen.has(qKey(q)))), old = shuffle(all.filter(q=>seen.has(qKey(q))));
-  startRun({name:'Пробный СОР', key:'final', qs:shuffle(fresh.concat(old).slice(0,20)), noShuffle:true});
+  startRun({name:'Пробный СОЧ', key:'final', qs:shuffle(fresh.concat(old).slice(0,20)), noShuffle:true});
 }
 function renderPath(){
   const p = getPath(), total = ALLQ().length, seenN = Math.min(p.seen.length,total);
   const steps = LEVELS.map(l=>({ok:!!p.parts[l.id], t:`Часть ${l.id} «${l.en}» на 100%`, d:p.parts[l.id]}));
-  for(let i=0;i<FINALS_NEED;i++) steps.push({ok:!!p.finals[i], t:`Пробный СОР № ${i+1} на 100%`, d:p.finals[i]});
-  steps.push({ok:seenN>=total, t:`Каждый вопрос верно отвечен в пробных СОР`, d:`${seenN} из ${total}`, cnt:1});
+  for(let i=0;i<FINALS_NEED;i++) steps.push({ok:!!p.finals[i], t:`Пробный СОЧ № ${i+1} на 100%`, d:p.finals[i]});
+  steps.push({ok:seenN>=total, t:`Каждый вопрос верно отвечен в пробных СОЧ`, d:`${seenN} из ${total}`, cnt:1});
   const n = steps.filter(x=>x.ok).length, win = allDone(p);
   $('#path').innerHTML = `<div class="path${win?' win':''}">
-    ${win?`<div class="win-t">Готова к СОР! ✓</div><p class="sub">Всё пройдено на 100%. Покажи этот экран маме.</p>`:
+    ${win?`<div class="win-t">Готова к СОЧ! ✓</div><p class="sub">Всё пройдено на 100%. Покажи этот экран маме.</p>`:
       `<h2>Задание от мамы: всё на 100%</h2><p class="sub">Засчитывается только полное прохождение без единой ошибки. «Повторить ошибки» помогает выучить, но в зачёт не идёт — потом пройди часть заново целиком.</p>`}
     <div class="pbar"><i style="width:${Math.round(n/steps.length*100)}%"></i></div><div class="label">${n} из ${steps.length}</div>
     <ol style="margin-top:10px">${steps.map(x=>`<li class="${x.ok?'ok':''}"><span class="ck">${x.ok?'✓':''}</span><span>${esc(x.t)}${x.d?`<small>${x.cnt?'':'пройдено '}${esc(x.d)}</small>`:''}</span></li>`).join('')}</ol></div>`;
@@ -367,7 +367,7 @@ function renderHome(){
   });
   const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
   const bb = best['final'];
-  boss.innerHTML = `<span class="code">СОР</span><span class="grow"><span class="t">Пробный СОР</span><br>
+  boss.innerHTML = `<span class="code">СОЧ</span><span class="grow"><span class="t">Пробный СОЧ</span><br>
     <span class="r">20 случайных заданий из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
     <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
   const pp = getPath(), unlocked = partsDone(pp);
@@ -470,11 +470,11 @@ function finish(){
   let credit = '';
   if(!run.isRetry){ const p = getPath();
     if(run.key==='final'){ const bad=new Set(run.wrong.map(w=>qKey(w.q))); run.qs.forEach(q=>{ const k=qKey(q); if(!bad.has(k)&&!p.seen.includes(k)) p.seen.push(k); });
-      if(pct===100){ p.finals.push(stamp()); credit = `Засчитано: пробный СОР ${Math.min(p.finals.length,FINALS_NEED)} из ${FINALS_NEED}.`; } }
+      if(pct===100){ p.finals.push(stamp()); credit = `Засчитано: пробный СОЧ ${Math.min(p.finals.length,FINALS_NEED)} из ${FINALS_NEED}.`; } }
     else if(pct===100 && !p.parts[run.key]){ p.parts[run.key]=stamp(); credit='Часть засчитана!'; }
     else if(pct===100) credit='Часть уже засчитана раньше.';
     store.set('dariyaPhys3_path', p);
-    if(allDone(p)) credit = 'Всё пройдено на 100%. Ты готова к СОР! Покажи маме главный экран.'; }
+    if(allDone(p)) credit = 'Всё пройдено на 100%. Ты готова к СОЧ! Покажи маме главный экран.'; }
   $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
   $('#rLevel').textContent = run.name;
   $('#rTitle').textContent = mark===5?'Дария, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
