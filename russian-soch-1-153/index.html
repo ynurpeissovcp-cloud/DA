@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Арсен: русский язык, СОЧ — до с. 153</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column "lab notebook" on faint graph paper; periodic-table tiles carry levels and scores. */
+:root{
+  --bg:#F2F5F7; --grid:rgba(30,91,216,.06); --card:#FFFFFF; --ink:#0F1E2A; --muted:#566876; --line:#D6DEE5;
+  --accent:#1E5BD8; --accent-soft:#E4ECFC; --flame:#D9660A; --flame-soft:#FCEBDD;
+  --good:#12805A; --good-soft:#E1F3EA; --bad:#C2303B; --bad-soft:#FBE5E7;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:780px; margin:0 auto; padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:26px}.hero>:last-child{flex:1 1 280px;min-width:0}
+.tile{width:118px; height:132px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card);
+  display:grid; grid-template-rows:auto 1fr auto; padding:8px 10px; flex:none; box-shadow:6px 6px 0 var(--accent)}
+.tile .num{font-family:var(--f-mono); font-weight:700; font-size:15px}
+.tile .sym{font-family:var(--f-display); font-weight:800; font-size:50px; line-height:1; align-self:center}
+.tile .nm{font-size:12px; font-weight:700}
+.tile .ms{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.hero-text{flex:1; min-width:240px}
+.hero h1{font-size:clamp(26px,5vw,38px); line-height:1.1; margin-block:6px 10px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+.btn{border:2px solid var(--ink); background:var(--card); padding:10px 16px; border-radius:8px; font-weight:700;
+  display:inline-flex; gap:8px; align-items:center; transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.switch{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--muted);
+  border:1.5px dashed var(--line); padding:8px 12px; border-radius:8px; background:var(--card)}
+.switch input{accent-color:var(--accent); width:18px; height:18px}
+
+/* Levels grid */
+.levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.lvl{text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px 12px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; transition:border-color .12s, transform .12s}
+.lvl:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lvl .code{grid-row:span 3; width:52px; height:58px; border:2px solid var(--ink); border-radius:5px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:700; font-size:17px; background:var(--accent-soft)}
+.lvl .t{font-weight:800; line-height:1.25}
+.lvl .r{font-size:13px; color:var(--muted); line-height:1.3}
+.lvl .meta{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; display:flex; gap:10px; flex-wrap:wrap}
+.best{color:var(--good); font-weight:700}
+.boss{grid-column:1/-1; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+  border:none; border-radius:12px; padding:18px 20px; text-align:left}
+.boss .code{width:60px; height:66px; border:2px solid var(--bg); border-radius:6px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:800; font-size:18px; background:var(--flame); color:#fff; flex:none}
+.boss .t{font-family:var(--f-display); font-size:20px}
+.boss .r{opacity:.8; font-size:14px}
+.boss .grow{flex:1; min-width:200px}
+.boss:hover{transform:translateY(-2px)}
+.section-h{display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; gap:12px; flex-wrap:wrap}
+.section-h h2{font-size:18px}
+
+/* Quiz */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.qtop .grow{flex:1; min-width:140px}
+.bar{height:10px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.stats{display:flex; gap:8px; font-family:var(--f-mono); font-size:13px}
+.pill{padding:4px 10px; border-radius:99px; background:var(--card); border:1.5px solid var(--line); white-space:nowrap}
+.pill.streak{background:var(--flame-soft); border-color:var(--flame); color:var(--flame); font-weight:700}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:22px; box-shadow:6px 6px 0 var(--line)}
+.qtag{display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.qen{font-size:clamp(19px,3.2vw,23px); font-weight:800; line-height:1.3; margin:0}
+.qru{margin:8px 0 0; color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; background:var(--bg); border:2px solid var(--line);
+  border-radius:10px; padding:12px 14px; transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono); font-weight:700; width:26px; height:26px; border-radius:6px; border:1.5px solid currentColor;
+  display:grid; place-items:center; flex:none; font-size:13px; opacity:.7}
+.opt .ot{min-width:0}
+.opt .ot small{display:block; color:var(--muted); font-size:13px}
+.opt.correct{border-color:var(--good); background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+
+.sort{display:grid; gap:8px; margin-top:18px}
+.srow{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px;
+  border:2px solid var(--line); border-radius:10px; background:var(--bg)}
+.srow .it{font-weight:700; min-width:0; flex:1 1 160px}
+.srow .it small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+.seg{display:inline-flex; border:1.5px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{border:none; background:var(--card); padding:7px 11px; font-size:13px; font-weight:700; border-right:1.5px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent); color:#fff}
+.srow.ok{border-color:var(--good); background:var(--good-soft)}
+.srow.no{border-color:var(--bad); background:var(--bad-soft)}
+.srow .fix{font-size:13px; font-weight:700; color:var(--good); width:100%}
+
+.fb{margin-top:18px; border-radius:10px; padding:14px 16px; border:2px solid; display:grid; gap:6px}
+.fb.good{border-color:var(--good); background:var(--good-soft)}
+.fb.bad{border-color:var(--bad); background:var(--bad-soft)}
+.fb .v{font-weight:800}
+.fb p{margin:0}
+.term{font-family:var(--f-mono); font-size:13px; display:inline-block; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--line); justify-self:start}
+.qactions{display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center}
+.hint{font-size:13px; color:var(--muted)}
+
+/* Results */
+.res-head{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.mark{width:120px; height:134px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card); display:grid;
+  grid-template-rows:auto 1fr auto; padding:8px 10px; box-shadow:6px 6px 0 var(--flame); flex:none}
+.mark .sym{font-family:var(--f-display); font-weight:800; font-size:56px; line-height:1; align-self:center}
+.res-head h2{font-size:clamp(22px,4vw,30px)}
+.res-nums{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.mist{display:grid; gap:12px; margin-top:12px}
+.mi{background:var(--card); border:1.5px solid var(--line); border-left:5px solid var(--bad); border-radius:8px; padding:12px 14px}
+.mi .q{font-weight:800}
+.mi .a{color:var(--good); font-weight:700; margin-top:4px}
+.mi .e{color:var(--muted); font-size:14px; margin-top:4px}
+
+/* Cheat sheet */
+.cheat{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}.tbl{overflow-x:auto}
+.cs{background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:16px 18px}
+.cs h3{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.cs h3 .code{font-family:var(--f-mono); font-size:12px; border:1.5px solid var(--ink); border-radius:4px; padding:2px 6px; background:var(--accent-soft)}
+.cs ul{margin:0; padding-left:20px; display:grid; gap:4px; grid-template-columns:minmax(0,1fr)}
+.cs li{max-width:68ch}
+.cs b{font-weight:800}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse; font-size:14px; min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:left}
+.tbl th{font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+
+@media (max-width:520px){ .card{padding:16px} .tile{width:96px; height:110px} .tile .sym{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.path{border:2.5px solid var(--ink);border-radius:10px;padding:16px;background:var(--card);margin-top:24px}
+.path h2{font-size:18px;margin:0 0 4px}
+.path .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.path ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.path li .ck{flex:0 0 24px;height:24px;border-radius:6px;border:2px solid var(--line,#ccc);display:grid;place-items:center;font-weight:800;font-size:14px}
+.path li.ok .ck{background:var(--good);border-color:var(--good);color:#fff}
+.path li small{display:block;color:var(--muted);font-size:12.5px}
+.path .pbar{height:10px;border-radius:6px;background:var(--line,#ddd);overflow:hidden;margin:10px 0 2px}
+.path .pbar i{display:block;height:100%;background:var(--good)}
+.path.win{border-color:var(--good);background:var(--good-soft)}
+.path .win-t{font-family:var(--f-display);font-size:22px;color:var(--good);margin:4px 0}
+.boss.locked{opacity:.55;cursor:not-allowed}
+.boss.locked:hover{transform:none}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="tile" aria-hidden="true">
+      <span class="num">7</span><span class="sym" style="font-size:40px">Рус</span>
+      <span><span class="nm">Arsen</span></span>
+    </div>
+    <div class="hero-text">
+      <div class="label">Русский язык · 7 класс · СОЧ · с. 5–153</div>
+      <h1>Арсен, СОЧ по русскому: главы I–IV</h1>
+      <p>Учебник «Русский язык 7» (Мектеп), главы I–IV, уроки 1–15: причастие и причастный оборот, разноспрягаемые глаголы, суффиксы глаголов, деепричастие, НЕ с глаголами, возвратные глаголы, паронимы, наклонение, предлог, союз, частица, аллегория. После каждого ответа — объяснение. Пройди 5 частей на 100%, потом три пробных СОЧ.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openCheat" type="button">Шпаргалка</button>
+    
+  </div>
+
+  <div id="path"></div>
+  <div class="section-h"><h2>Части повторения</h2><span class="label" id="totalQ"></span></div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <button class="btn" id="quitBtn" type="button" aria-label="Выйти к темам">← Назад</button>
+    <div class="grow">
+      <div class="label" id="qLevelName" style="margin-bottom:6px"></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="stats"><span class="pill" id="qCount">1/10</span><span class="pill streak" id="qStreak" hidden></span></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-head">
+    <div class="mark" aria-hidden="true"><span class="label" id="rMarkLbl">оценка</span><span class="sym" id="rMark">5</span><span class="label" id="rPct">100%</span></div>
+    <div style="flex:1; min-width:220px">
+      <div class="label" id="rLevel"></div>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+      <div class="res-nums" id="rNums"></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:22px">
+    <button class="btn primary" id="retryMist" type="button">Повторить ошибки</button>
+    <button class="btn" id="retryAll" type="button">Пройти заново</button>
+    <button class="btn" id="toHome" type="button">В начало</button>
+  </div>
+  <div id="mistWrap">
+    <div class="section-h"><h2>Работа над ошибками</h2></div>
+    <div class="mist" id="mistList"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" hidden>
+  <div class="qtop"><button class="btn" id="cheatBack" type="button">← Назад</button><div class="grow"><div class="label">Шпаргалка · глава 4</div></div></div>
+  <div class="cheat" id="cheatBody"></div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const Q=(q,o,a,ex)=>({en:q,ru:'',o:o.map(x=>[x,x]),a,ex});
+const LEVELS = [
+ {id:'1', en:'Причастие (уроки 1–2)', ru:'Действительные и страдательные причастия, причастный оборот', qs:[
+  Q('Причастие — это…',['особая форма глагола, обозначает признак предмета по действию','часть речи, обозначающая предмет','форма существительного','служебная часть речи'],0,'Отвечает на вопросы какой? какая? какое? какие?'),
+  Q('На какие вопросы отвечает причастие?',['какой? какая? какое? какие?','что делая? что сделав?','кто? что?','где? когда?'],0,'«Что делая? что сделав?» — это деепричастие.'),
+  Q('Какие признаки глагола есть у причастия?',['вид и время','падеж и род','лицо','наклонение'],0,'Как прилагательное, причастие изменяется по падежам, числам, родам.'),
+  Q('В предложении причастие обычно является…',['определением','подлежащим','сказуемым','обстоятельством'],0,'Причастие согласуется с существительным.'),
+  Q('Действительное причастие обозначает признак предмета, который…',['сам совершает действие','испытывает действие со стороны','не связан с действием','обозначает время'],0,'Пишущий писатель — писатель сам пишет.'),
+  Q('Страдательное причастие обозначает признак предмета, который…',['испытывает действие со стороны другого','сам совершает действие','никак не действует'],0,'Природа, описанная писателем.'),
+  Q('Суффиксы действительных причастий настоящего времени:',['-ущ-/-ющ-, -ащ-/-ящ-','-вш-, -ш-','-ем-/-им-','-нн-, -енн-, -т-'],0,'Пишущий, читающий, стоящий.'),
+  Q('Суффиксы действительных причастий прошедшего времени:',['-вш-, -ш-','-ущ-/-ющ-','-ем-/-им-','-нн-'],0,'Прочитавший, принёсший.'),
+  Q('Суффиксы страдательных причастий настоящего времени:',['-ем-/-им-','-нн-, -енн-, -т-','-вш-','-ащ-'],0,'Читаемый, видимый.'),
+  Q('Суффиксы страдательных причастий прошедшего времени:',['-нн-, -енн-, -т-','-ем-/-им-','-ущ-','-ш-'],0,'Написанный, решённый, вымытый.'),
+  Q('Какое причастие страдательное?',['скошенная (трава)','падающие (листья)','пишущий','сияющий'],0,'Трава, которую кто-то скосил.'),
+  Q('Глаголы совершенного вида не образуют причастий…',['настоящего времени','прошедшего времени','никаких'],0,'Решить → решивший, решённый, но не «решающий».'),
+  Q('Причастный оборот — это…',['причастие с зависимыми словами','два причастия подряд','причастие и глагол','любое определение'],0,'В предложении — один член, определение.'),
+  Q('Как правильно: «ц…фра», «ц…ган»?',['цифра, цыган','цыфра, циган','цифра, циган','цыфра, цыган'],0,'После ц в корне пишется и; исключения: цыган, цыплёнок, на цыпочках, цыц.'),
+  Q('После ц в окончаниях и суффиксе -ын пишется…',['ы (огурцы, сестрицын)','и','ь','е'],0,'В корне — и (цирк), в окончании — ы (птицы).')]},
+ {id:'2', en:'Разноспрягаемые глаголы, обособление, суффиксы (уроки 3–5)', ru:'Обособленные определения, -ова-/-ыва-', qs:[
+  Q('Разноспрягаемые глаголы — это…',['глаголы, у которых одни формы по I, другие по II спряжению','глаголы без спряжения','глаголы только I спряжения'],0,'Хотеть, бежать (и чтить).'),
+  Q('Какой глагол разноспрягаемый?',['хотеть','читать','строить','писать'],0,'Хочу, хочешь (I), хотим, хотят (II).'),
+  Q('Правильная форма глагола «бежать»:',['они бегут','они бежат','они бегят','они бежут'],0,'Бегу, бежишь, бежит, бежим, бежите, бегут.'),
+  Q('Обособленное определение — это…',['определение, выделенное запятыми и интонацией','любое прилагательное','подлежащее','сказуемое'],0,'Чаще всего — причастный оборот.'),
+  Q('Когда причастный оборот выделяется запятыми?',['если стоит после определяемого слова','если стоит перед определяемым словом','всегда','никогда'],0,'Ветер, принёсший дождь, утих. Но: Принёсший дождь ветер утих.'),
+  Q('Где нужны запятые? «Листья (,) опавшие ночью (,) лежали на земле.»',['Листья, опавшие ночью, лежали на земле.','Листья опавшие ночью лежали на земле.','Листья, опавшие ночью лежали на земле.'],0,'Оборот после слова «листья» — выделяем с двух сторон.'),
+  Q('Нужны ли запятые? «Опавшие ночью листья лежали на земле.»',['не нужны — оборот перед определяемым словом','нужны после «ночью»','нужны после «опавшие»'],0,'Оборот стоит до слова «листья».'),
+  Q('Определение, относящееся к личному местоимению, обособляется…',['всегда','никогда','только в конце'],0,'Уставшие, мы вернулись домой.'),
+  Q('Суффиксы -ова-/-ева- пишутся, если в 1 лице ед. ч. глагол оканчивается на…',['-ую/-юю','-ываю/-иваю','-аю','-у'],0,'Беседовать — беседую.'),
+  Q('Суффиксы -ыва-/-ива- пишутся, если в 1 лице ед. ч. глагол оканчивается на…',['-ываю/-иваю','-ую/-юю','-ю'],0,'Рассказывать — рассказываю.'),
+  Q('Как правильно (беседовать / беседывать / беседивать)',['беседовать','беседывать','беседивать'],0,'Я беседую → -ова-.'),
+  Q('Как правильно (разглядывать / разглядовать / разглядевать)',['разглядывать','разглядовать','разглядевать'],0,'Я разглядываю → -ыва-.'),
+  Q('Как правильно (участвовать / участвывать / участвевать)',['участвовать','участвывать','участвевать'],0,'Я участвую → -ова-.'),
+  Q('Как правильно (выбрасываемый / выбрасовываемый / выбрасуемый)',['выбрасываемый','выбрасовываемый','выбрасуемый'],0,'Выбрасываю → -ыва-.')]},
+ {id:'3', en:'Деепричастие, НЕ, возвратные глаголы (уроки 6–8)', ru:'Обычаи и традиции', qs:[
+  Q('Деепричастие — это…',['особая форма глагола, обозначает добавочное действие при основном','форма прилагательного','признак предмета по действию'],0,'Читая книгу, он улыбался.'),
+  Q('На какие вопросы отвечает деепричастие?',['что делая? что сделав?','какой? какая?','кто? что?','сколько?'],0,'Как наречие, не изменяется.'),
+  Q('Изменяется ли деепричастие?',['нет, оно неизменяемое','да, по падежам','да, по родам','да, по лицам'],0,'Есть только вид: совершенный и несовершенный.'),
+  Q('Суффиксы деепричастий несовершенного вида:',['-а/-я','-в, -вши, -ши','-ущ/-ющ','-нн'],0,'Читая, слыша.'),
+  Q('Суффиксы деепричастий совершенного вида:',['-в, -вши, -ши','-а/-я','-ем/-им','-т'],0,'Прочитав, умывшись, принёсши.'),
+  Q('В предложении деепричастие является…',['обстоятельством','определением','подлежащим','дополнением'],0,'Указывает, как совершается действие.'),
+  Q('Деепричастный оборот выделяется запятыми…',['всегда','только в начале предложения','никогда','только в конце'],0,'Поздравляя с Наурызом, мы желаем друг другу удачи.'),
+  Q('Найди деепричастие:',['улыбаясь','улыбающийся','улыбка','улыбнулся'],0,'Улыбающийся — причастие.'),
+  Q('Не с глаголами пишется…',['раздельно (не знал)','слитно','через дефис'],0,'Кроме слов, без не не употребляемых: негодовать, ненавидеть, нездоровиться.'),
+  Q('Как правильно (ненавидеть / не навидеть / не-навидеть)',['ненавидеть','не навидеть','не-навидеть'],0,'Без «не» не употребляется → слитно.'),
+  Q('Не с деепричастиями пишется…',['раздельно (не глядя)','слитно','через дефис'],0,'Кроме: негодуя, ненавидя.'),
+  Q('Как правильно (негодуя / не годуя)',['негодуя','не годуя'],0,'«Годуя» без «не» не бывает.'),
+  Q('Возвратные глаголы — это глаголы с суффиксом…',['-ся/-сь','-ова-','-ть','-ущ-'],0,'Учиться, умываться.'),
+  Q('Где стоит суффикс -ся/-сь?',['всегда в конце слова, после окончания','в начале','перед корнем'],0,'Учишься, училась.'),
+  Q('-тся или -ться? «Он учи(т/ть)ся в школе.»',['учится (что делает?)','учиться'],0,'Что делает? — учится. Что делать? — учиться.')]},
+ {id:'4', en:'Паронимы, управление, наклонение (уроки 9–12)', ru:'Знания: мир и изучение иностранных языков', qs:[
+  Q('Паронимы — это…',['слова, сходные по звучанию, но разные по значению (обычно однокоренные)','слова с одинаковым значением','противоположные слова','одинаковые слова'],0,'Одеть — надеть.'),
+  Q('Как правильно (надеть пальто, одеть ребёнка / одеть пальто, надеть ребёнка)',['надеть пальто, одеть ребёнка','одеть пальто, надеть ребёнка'],0,'Надеть что-то, одеть кого-то.'),
+  Q('Учить и учиться:',['учить — передавать знания, учиться — получать знания','это одно и то же','учить — получать знания'],0,'Учитель учит, ученик учится.'),
+  Q('Являются ли паронимами «знание» и «познание»?',['да, однокоренные и похожие по звучанию, но разные по значению','нет, это синонимы','нет, это антонимы'],0,'Познание — процесс получения знаний.'),
+  Q('Правильное управление (оплатить проезд / оплатить за проезд)',['оплатить проезд','оплатить за проезд'],0,'Оплатить что? Но: заплатить за что?'),
+  Q('Правильное управление (скучаю по тебе / скучаю за тобой)',['скучаю по тебе','скучаю за тобой'],0,'Скучать по кому?'),
+  Q('Наклонение глагола показывает…',['как действие относится к действительности','время действия','лицо','вид'],0,'Изъявительное, условное, повелительное.'),
+  Q('Изъявительное наклонение обозначает действие, которое…',['происходило, происходит или будет происходить на самом деле','желательно при условии','кто-то приказывает'],0,'Изменяется по временам: читал, читаю, буду читать.'),
+  Q('Условное наклонение образуется так:',['прошедшее время + частица бы','инфинитив + ли','-и + те'],0,'Я прочитал бы. Не изменяется по временам.'),
+  Q('Повелительное наклонение выражает…',['приказ, просьбу, совет','желание при условии','реальное действие'],0,'Читай! Читайте! Пусть читает!'),
+  Q('В каком наклонении глагол? «Если бы я знал английский, я поехал бы в Лондон.»',['условное','изъявительное','повелительное'],0,'Есть частица бы.'),
+  Q('В каком наклонении глагол? «Учите иностранные языки!»',['повелительное','изъявительное','условное'],0,'Это призыв.'),
+  Q('Глагол «хотеть» — это…',['разноспрягаемый глагол','глагол I спряжения','глагол II спряжения'],0,'Хочешь (I), хотим (II).'),
+  Q('Мягкий знак в повелительном наклонении:',['режь, ешь, не плачь','реж, еш, не плач'],0,'В повелительном наклонении после шипящих пишется ь.'),
+  Q('Почему изъявительное наклонение так называется?',['от «изъявить» — сообщить о реальном действии','от «явь» — сон','от «изъять»'],0,'Корень -яв- — явный, реальный.')]},
+ {id:'5', en:'Служебные части речи (уроки 13–15)', ru:'Предлог, союз, частица, аллегория', qs:[
+  Q('Служебные части речи:',['предлог, союз, частица','существительное, глагол','причастие, деепричастие','наречие'],0,'Они не являются членами предложения.'),
+  Q('Предлог служит для…',['связи слов в словосочетании и предложении','связи частей сложного предложения','оттенков значения'],0,'Выражает зависимость существительных и местоимений.'),
+  Q('Предлоги со словами пишутся…',['раздельно','слитно','через дефис'],0,'Под сказку сна. Но производные предлоги: ввиду, вследствие.'),
+  Q('Как правильно (в течение дня / в течении дня / втечение дня)',['в течение дня','в течении дня','втечение дня'],0,'В течение (времени) — на конце е.'),
+  Q('Как правильно (вследствие дождя / в следствие дождя / вследствии дождя)',['вследствие дождя','в следствие дождя','вследствии дождя'],0,'Вследствие (= из-за) — слитно, на конце е.'),
+  Q('Предлоги бывают…',['производные и непроизводные','простые и сложные (только)','переходные и непереходные'],0,'Непроизводные: в, на, под. Производные: благодаря, вследствие, навстречу.'),
+  Q('Союз связывает…',['однородные члены и части сложного предложения','только слова в словосочетании','только предложения в тексте'],0,'А также предложения в тексте.'),
+  Q('Союзы бывают…',['сочинительные и подчинительные; простые и составные','производные и непроизводные','отрицательные и модальные'],0,'Простые: и, но, если, что. Составные: потому что, так как.'),
+  Q('Сочинительный союз:',['и, а, но, или','что, чтобы, потому что','если','когда'],0,'Подчинительные: что, чтобы, если, потому что, так как.'),
+  Q('Нужна ли запятая? «Пришла зима (,) и всё вокруг стало белым.»',['да — это сложное предложение','нет'],0,'Две грамматические основы: зима пришла, всё стало.'),
+  Q('Частица — это…',['служебная часть речи, вносит оттенки значения и образует формы слов','связывает части предложения','выражает зависимость слов'],0,'Только весной… (ограничение).'),
+  Q('Формообразующие частицы образуют…',['повелительное и условное наклонение, степени сравнения','падежи','время'],0,'Бы, пусть, пускай, давай, более, менее.'),
+  Q('Какая частица образует условное наклонение?',['бы (б)','не','ли','только'],0,'Я пошёл бы.'),
+  Q('Отрицательные частицы:',['не, ни','бы, пусть','только, лишь','ли, разве'],0,'Не — отрицание, ни — усиление отрицания.'),
+  Q('Аллегория — это…',['образное иносказание через конкретный образ','сравнение с «как»','повтор слов','преувеличение'],0,'Лиса — хитрость, лев — сила, сова — мудрость.'),
+  Q('Весна — аллегория чего?',['молодости','старости','мудрости','силы'],0,'Осень — зрелость, плодородие.')]}
+];
+const CHEAT = [
+ ['I','Причастие',['Признак по действию; какой? Вид, время + падеж, род, число.','<b>Действ.</b>: наст. -ущ/-ющ, -ащ/-ящ; прош. -вш, -ш. <b>Страд.</b>: наст. -ем/-им; прош. -нн, -енн, -т.','Оборот после слова — запятые. ц+и в корне (цирк), ц+ы в окончании (птицы); цыган, цыплёнок, цыпочки, цыц.','Разноспрягаемые: хотеть, бежать, чтить. -ова-/-ева- если -ую (беседую), -ыва-/-ива- если -ываю.']],
+ ['II','Деепричастие',['Что делая? что сделав? Не изменяется, обстоятельство. НСВ -а/-я, СВ -в/-вши/-ши. Оборот — всегда запятые.','НЕ с глаголами и деепричастиями — раздельно (кроме ненавидеть, негодуя). -ся/-сь — в конце: учится (что делает?) / учиться (что делать?).']],
+ ['III','Глагол в речи',['Паронимы: одеть (кого) — надеть (что); учить — учиться.','Наклонения: изъявительное (реальное, есть время), условное (прош. + бы), повелительное (приказ, просьба: режь, ешь).']],
+ ['IV','Служебные части речи',['Предлог — раздельно; в течение, вследствие. Союзы: сочинительные (и, а, но), подчинительные (что, чтобы, если, потому что).','Частицы: формообразующие (бы, пусть), отрицательные (не, ни), модальные (только, ли). Аллегория — образ: весна — молодость.']]
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let showRu = false;
+let run = null;
+const praise = ['Отлично, Арсен!','В точку!','Так держать!','Грамотей растёт!','Верно!','Чётко!'];
+const oops   = ['Почти! Запомни:','Не беда, разберём:','Тут ловушка:','Смотри, как правильно:'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){ ['home','quiz','results','cheat'].forEach(s=> $('#'+s).hidden = s!==id); window.scrollTo({top:0}); }
+
+/* ---------- HOME ---------- */
+/* ---------- ПУТЬ ДО 100% ---------- */
+const FINALS_NEED = 3;
+const qKey = q => q.en;
+const ALLQ = () => LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id})));
+const getPath = () => { const p = store.get('arsenRuSoch_path', {}); p.parts=p.parts||{}; p.finals=p.finals||[]; p.seen=p.seen||[]; return p; };
+const stamp = () => { const d=new Date(); const z=n=>String(n).padStart(2,'0'); return `${z(d.getDate())}.${z(d.getMonth()+1)} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+const partsDone = p => LEVELS.every(l=>p.parts[l.id]);
+const allDone = p => partsDone(p) && p.finals.length>=FINALS_NEED && p.seen.length>=ALLQ().length;
+function startFinal(){
+  const p = getPath(), seen = new Set(p.seen), all = ALLQ();
+  const fresh = shuffle(all.filter(q=>!seen.has(qKey(q)))), old = shuffle(all.filter(q=>seen.has(qKey(q))));
+  startRun({name:'Пробный СОЧ', key:'final', qs:shuffle(fresh.concat(old).slice(0,25)), noShuffle:true});
+}
+function renderPath(){
+  const p = getPath(), total = ALLQ().length, seenN = Math.min(p.seen.length,total);
+  const steps = LEVELS.map(l=>({ok:!!p.parts[l.id], t:`Часть ${l.id} «${l.en}» на 100%`, d:p.parts[l.id]}));
+  for(let i=0;i<FINALS_NEED;i++) steps.push({ok:!!p.finals[i], t:`Пробный СОЧ № ${i+1} на 100%`, d:p.finals[i]});
+  steps.push({ok:seenN>=total, t:`Каждый вопрос верно отвечен в пробных СОЧ`, d:`${seenN} из ${total}`, cnt:1});
+  const n = steps.filter(x=>x.ok).length, win = allDone(p);
+  $('#path').innerHTML = `<div class="path${win?' win':''}">
+    ${win?`<div class="win-t">Готов к СОЧ! ✓</div><p class="sub">Всё пройдено на 100%. Покажи этот экран маме.</p>`:
+      `<h2>Задание от мамы: всё на 100%</h2><p class="sub">Засчитывается только полное прохождение без единой ошибки. «Повторить ошибки» помогает выучить, но в зачёт не идёт — потом пройди часть заново целиком.</p>`}
+    <div class="pbar"><i style="width:${Math.round(n/steps.length*100)}%"></i></div><div class="label">${n} из ${steps.length}</div>
+    <ol style="margin-top:10px">${steps.map(x=>`<li class="${x.ok?'ok':''}"><span class="ck">${x.ok?'✓':''}</span><span>${esc(x.t)}${x.d?`<small>${x.cnt?'':'пройдено '}${esc(x.d)}</small>`:''}</span></li>`).join('')}</ol></div>`;
+}
+
+function renderHome(){
+  renderPath();
+  const best = store.get('arsenRuSoch_best', {});
+  const total = LEVELS.reduce((n,l)=>n+l.qs.length,0);
+  $('#totalQ').textContent = total + ' заданий';
+  const el = $('#levels'); el.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b = document.createElement('button'); b.className='lvl'; b.type='button';
+    const bs = best[l.id];
+    b.innerHTML = `<span class="code">${esc(l.id)}</span><span class="t">${esc(l.en)}</span><span class="r">${esc(l.ru)}</span>
+      <span class="meta"><span>${l.qs.length} заданий</span>${bs!=null?`<span class="best">рекорд ${bs}%</span>`:'<span>не пройдено</span>'}</span>`;
+    b.onclick = ()=> startRun({name:l.id+' · '+l.en, key:l.id, qs:l.qs.map(q=>({...q,lvl:l.id}))});
+    el.appendChild(b);
+  });
+  const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
+  const bb = best['final'];
+  boss.innerHTML = `<span class="code">СОЧ</span><span class="grow"><span class="t">Пробный СОЧ</span><br>
+    <span class="r">25 случайных заданий из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
+    <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
+  const pp = getPath(), unlocked = partsDone(pp);
+  if(!unlocked){ boss.classList.add('locked'); boss.querySelector('.r').textContent = 'Откроется, когда все 5 частей пройдены на 100%.'; }
+  else boss.querySelector('.r').textContent = `25 случайных заданий, сначала те, что ещё не попадались. Нужно ${FINALS_NEED} раза на 100%: сделано ${Math.min(pp.finals.length,FINALS_NEED)}.`;
+  boss.onclick = ()=>{ if(!partsDone(getPath())){ alertBox(); return; } startFinal(); };
+  el.appendChild(boss);
+  
+}
+
+/* ---------- QUIZ ---------- */
+function startRun(cfg){
+  run = {...cfg, qs: cfg.noShuffle ? cfg.qs : shuffle(cfg.qs), i:0, score:0, streak:0, bestStreak:0, xp:0, wrong:[]};
+  $('#qLevelName').textContent = run.name;
+  show('quiz'); renderQ();
+}
+function ruLine(t){ return showRu && t ? `<p class="qru">${esc(t)}</p>` : ''; }
+function renderQ(){
+  const q = run.qs[run.i], n = run.qs.length;
+  $('#qCount').textContent = (run.i+1)+'/'+n;
+  $('#qBar').style.width = (run.i/n*100)+'%';
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  const card = $('#qCard'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const tag = `<div class="qtag"><span class="label">Часть ${esc(q.lvl)}</span><span class="label">${q.t==='sort'?'распредели':'выбери ответ'}</span></div>`;
+  if(q.t==='sort') return renderSort(q, card, tag);
+  let opts = q.o.map((o,idx)=>({o,idx}));
+  if(!q.fixed) opts = shuffle(opts);
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="opts">${opts.map((x,k)=>`<button type="button" class="opt" data-idx="${x.idx}"><span class="k">${'ABCDE'[k]}</span><span class="ot">${esc(x.o[0])}${showRu?`<small>${esc(x.o[1])}</small>`:''}</span></button>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint">Клавиши 1–${opts.length} для ответа, Enter — дальше</span><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> answerMC(q, +b.dataset.idx));
+  $('#nextBtn').onclick = next;
+}
+function answerMC(q, idx){
+  const ok = idx===q.a;
+  $('#qCard').querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true; const i=+b.dataset.idx;
+    if(i===q.a) b.classList.add('correct'); else if(i===idx) b.classList.add('wrong');
+  });
+  grade(q, ok, q.o[q.a][0] + (q.o[q.a][1]!==q.o[q.a][0] ? ' — '+q.o[q.a][1] : ''));
+}
+function renderSort(q, card, tag){
+  const items = shuffle(q.items.map((it,k)=>({it,k})));
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="sort">${items.map(x=>`<div class="srow" data-k="${x.k}"><span class="it">${esc(x.it[0])}${showRu?`<small>${esc(x.it[1])}</small>`:''}</span>
+      <span class="seg" role="group">${q.cats.map((c,ci)=>`<button type="button" data-c="${ci}" title="${esc(c[1])}">${esc(c[0])}</button>`).join('')}</span></div>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint" id="sortHint">Выбери вариант для каждой строки</span>
+      <span style="display:flex;gap:10px"><button class="btn primary" id="checkBtn" type="button" disabled>Проверить</button><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></span></div>`;
+  const choice = {};
+  card.querySelectorAll('.srow').forEach(row=>{
+    row.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=>{
+      if(row.dataset.done) return;
+      row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      choice[row.dataset.k] = +b.dataset.c;
+      $('#checkBtn').disabled = Object.keys(choice).length < q.items.length;
+    });
+  });
+  $('#checkBtn').onclick = ()=>{
+    let right=0;
+    card.querySelectorAll('.srow').forEach(row=>{
+      row.dataset.done='1'; const it=q.items[+row.dataset.k]; const good = choice[row.dataset.k]===it[2];
+      row.classList.add(good?'ok':'no'); if(good) right++;
+      else row.insertAdjacentHTML('beforeend', `<span class="fix">Правильно: ${esc(q.cats[it[2]][0])}</span>`);
+      row.querySelectorAll('.seg button').forEach(x=>x.disabled=true);
+    });
+    $('#checkBtn').hidden = true;
+    const ok = right===q.items.length;
+    grade(q, ok, q.items.map(it=>it[0]+' → '+q.cats[it[2]][0]).join('; '), `${right} из ${q.items.length} верно. `);
+  };
+  $('#nextBtn').onclick = next;
+}
+function grade(q, ok, correctText, prefix=''){
+  if(ok){ run.score++; run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak); run.xp += 10 + Math.min(run.streak,5)*2; }
+  else { run.streak=0; run.wrong.push({q, correctText}); }
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  $('#fbBox').innerHTML = `<div class="fb ${ok?'good':'bad'}"><span class="v">${ok?pick(praise):pick(oops)}</span>
+    <p>${esc(prefix)}${esc(q.ex)}</p>${q.term?`<span class="term">${esc(q.term)}</span>`:''}</div>`;
+  const nb = $('#nextBtn'); nb.hidden=false; nb.textContent = run.i===run.qs.length-1 ? 'Результат →' : 'Дальше →'; nb.focus({preventScroll:true});
+}
+function next(){ run.i++; if(run.i>=run.qs.length) return finish(); renderQ(); }
+
+document.addEventListener('keydown', e=>{
+  if($('#quiz').hidden) return;
+  const nb = $('#nextBtn');
+  if(e.key==='Enter' && nb && !nb.hidden){ e.preventDefault(); next(); return; }
+  const n = parseInt(e.key,10);
+  if(n>=1){ const b = $('#qCard').querySelectorAll('.opt')[n-1]; if(b && !b.disabled) b.click(); }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  const n = run.qs.length, pct = Math.round(run.score/n*100);
+  const mark = pct>=85?5:pct>=65?4:pct>=40?3:2;
+  $('#qBar').style.width='100%';
+  const best = store.get('arsenRuSoch_best', {});
+  const isRecord = best[run.key]==null || pct>best[run.key];
+  if(!run.isRetry && isRecord){ best[run.key]=pct; store.set('arsenRuSoch_best', best); }
+  let credit = '';
+  if(!run.isRetry){ const p = getPath();
+    if(run.key==='final'){ const bad=new Set(run.wrong.map(w=>qKey(w.q))); run.qs.forEach(q=>{ const k=qKey(q); if(!bad.has(k)&&!p.seen.includes(k)) p.seen.push(k); });
+      if(pct===100){ p.finals.push(stamp()); credit = `Засчитано: пробный СОЧ ${Math.min(p.finals.length,FINALS_NEED)} из ${FINALS_NEED}.`; } }
+    else if(pct===100 && !p.parts[run.key]){ p.parts[run.key]=stamp(); credit='Часть засчитана!'; }
+    else if(pct===100) credit='Часть уже засчитана раньше.';
+    store.set('arsenRuSoch_path', p);
+    if(allDone(p)) credit = 'Всё пройдено на 100%. Ты готов к СОЧ! Покажи маме главный экран.'; }
+  $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
+  $('#rLevel').textContent = run.name;
+  $('#rTitle').textContent = mark===5?'Арсен, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
+  $('#rMsg').textContent = run.isRetry ? (run.wrong.length ? 'Ещё есть ошибки — повтори их ещё раз.' : 'Ошибки исправлены! Теперь нажми «Пройти заново» — в зачёт идёт только полное прохождение на 100%.')
+    : run.wrong.length ? 'Для зачёта нужно 100%. Прочитай ошибки ниже, нажми «Повторить ошибки», а потом «Пройти заново».' : (credit || 'Ни одной ошибки!');
+  $('#rNums').innerHTML = `<span class="pill">${run.score} из ${n} верно</span><span class="pill">+${run.xp} XP</span><span class="pill streak">лучшая серия ×${run.bestStreak}</span>${(!run.isRetry && isRecord)?'<span class="pill" style="border-color:var(--good);color:var(--good)">новый рекорд</span>':''}`;
+  $('#mistWrap').hidden = !run.wrong.length; $('#retryMist').hidden = !run.wrong.length;
+  $('#mistList').innerHTML = run.wrong.map(w=>`<div class="mi"><div class="label">Часть ${esc(w.q.lvl)}</div><div class="q">${esc(w.q.en)}</div>
+    ${showRu&&w.q.ru?`<div class="e">${esc(w.q.ru)}</div>`:''}<div class="a">✓ ${esc(w.correctText)}</div><div class="e">${esc(w.q.ex)}</div></div>`).join('');
+  show('results');
+}
+$('#retryMist').onclick = ()=>{ const qs = run.wrong.map(w=>w.q); const name=run.name; const key=run.key; startRun({name:'Работа над ошибками · '+name, key, qs}); run.isRetry=true; };
+$('#retryAll').onclick = ()=>{ const base = run.key==='final' ? null : LEVELS.find(l=>l.id===run.key);
+  if(base) startRun({name:base.id+' · '+base.en, key:base.id, qs:base.qs.map(q=>({...q,lvl:base.id}))});
+  else startFinal(); };
+$('#toHome').onclick = ()=>{ renderHome(); show('home'); };
+$('#quitBtn').onclick = ()=>{ renderHome(); show('home'); };
+
+/* ---------- CHEAT SHEET ---------- */
+$('#cheatBody').innerHTML = CHEAT.map(([code,title,pts])=>`<div class="cs"><h3><span class="code">${code}</span>${esc(title)}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+$('#openCheat').onclick = ()=> show('cheat');
+$('#cheatBack').onclick = ()=> show('home');
+
+
+function alertBox(){ const r=document.querySelector('#levels .boss .r'); if(r){ r.textContent='Сначала пройди все 5 частей на 100% — список выше.'; r.style.fontWeight='700'; } }
+renderHome();
+</script>
