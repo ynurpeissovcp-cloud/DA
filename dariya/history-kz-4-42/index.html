@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дария: история Казахстана, с. 4–42</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column "lab notebook" on faint graph paper; periodic-table tiles carry levels and scores. */
+:root{
+  --bg:#F2F5F7; --grid:rgba(30,91,216,.06); --card:#FFFFFF; --ink:#0F1E2A; --muted:#566876; --line:#D6DEE5;
+  --accent:#1E5BD8; --accent-soft:#E4ECFC; --flame:#D9660A; --flame-soft:#FCEBDD;
+  --good:#12805A; --good-soft:#E1F3EA; --bad:#C2303B; --bad-soft:#FBE5E7;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:780px; margin:0 auto; padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:26px}.hero>:last-child{flex:1 1 280px;min-width:0}
+.tile{width:118px; height:132px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card);
+  display:grid; grid-template-rows:auto 1fr auto; padding:8px 10px; flex:none; box-shadow:6px 6px 0 var(--accent)}
+.tile .num{font-family:var(--f-mono); font-weight:700; font-size:15px}
+.tile .sym{font-family:var(--f-display); font-weight:800; font-size:50px; line-height:1; align-self:center}
+.tile .nm{font-size:12px; font-weight:700}
+.tile .ms{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.hero-text{flex:1; min-width:240px}
+.hero h1{font-size:clamp(26px,5vw,38px); line-height:1.1; margin-block:6px 10px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+.btn{border:2px solid var(--ink); background:var(--card); padding:10px 16px; border-radius:8px; font-weight:700;
+  display:inline-flex; gap:8px; align-items:center; transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.switch{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--muted);
+  border:1.5px dashed var(--line); padding:8px 12px; border-radius:8px; background:var(--card)}
+.switch input{accent-color:var(--accent); width:18px; height:18px}
+
+/* Levels grid */
+.levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.lvl{text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px 12px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; transition:border-color .12s, transform .12s}
+.lvl:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lvl .code{grid-row:span 3; width:52px; height:58px; border:2px solid var(--ink); border-radius:5px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:700; font-size:17px; background:var(--accent-soft)}
+.lvl .t{font-weight:800; line-height:1.25}
+.lvl .r{font-size:13px; color:var(--muted); line-height:1.3}
+.lvl .meta{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; display:flex; gap:10px; flex-wrap:wrap}
+.best{color:var(--good); font-weight:700}
+.boss{grid-column:1/-1; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+  border:none; border-radius:12px; padding:18px 20px; text-align:left}
+.boss .code{width:60px; height:66px; border:2px solid var(--bg); border-radius:6px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:800; font-size:18px; background:var(--flame); color:#fff; flex:none}
+.boss .t{font-family:var(--f-display); font-size:20px}
+.boss .r{opacity:.8; font-size:14px}
+.boss .grow{flex:1; min-width:200px}
+.boss:hover{transform:translateY(-2px)}
+.section-h{display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; gap:12px; flex-wrap:wrap}
+.section-h h2{font-size:18px}
+
+/* Quiz */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.qtop .grow{flex:1; min-width:140px}
+.bar{height:10px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.stats{display:flex; gap:8px; font-family:var(--f-mono); font-size:13px}
+.pill{padding:4px 10px; border-radius:99px; background:var(--card); border:1.5px solid var(--line); white-space:nowrap}
+.pill.streak{background:var(--flame-soft); border-color:var(--flame); color:var(--flame); font-weight:700}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:22px; box-shadow:6px 6px 0 var(--line)}
+.qtag{display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.qen{font-size:clamp(19px,3.2vw,23px); font-weight:800; line-height:1.3; margin:0}
+.qru{margin:8px 0 0; color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; background:var(--bg); border:2px solid var(--line);
+  border-radius:10px; padding:12px 14px; transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono); font-weight:700; width:26px; height:26px; border-radius:6px; border:1.5px solid currentColor;
+  display:grid; place-items:center; flex:none; font-size:13px; opacity:.7}
+.opt .ot{min-width:0}
+.opt .ot small{display:block; color:var(--muted); font-size:13px}
+.opt.correct{border-color:var(--good); background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+
+.sort{display:grid; gap:8px; margin-top:18px}
+.srow{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px;
+  border:2px solid var(--line); border-radius:10px; background:var(--bg)}
+.srow .it{font-weight:700; min-width:0; flex:1 1 160px}
+.srow .it small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+.seg{display:inline-flex; border:1.5px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{border:none; background:var(--card); padding:7px 11px; font-size:13px; font-weight:700; border-right:1.5px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent); color:#fff}
+.srow.ok{border-color:var(--good); background:var(--good-soft)}
+.srow.no{border-color:var(--bad); background:var(--bad-soft)}
+.srow .fix{font-size:13px; font-weight:700; color:var(--good); width:100%}
+
+.fb{margin-top:18px; border-radius:10px; padding:14px 16px; border:2px solid; display:grid; gap:6px}
+.fb.good{border-color:var(--good); background:var(--good-soft)}
+.fb.bad{border-color:var(--bad); background:var(--bad-soft)}
+.fb .v{font-weight:800}
+.fb p{margin:0}
+.term{font-family:var(--f-mono); font-size:13px; display:inline-block; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--line); justify-self:start}
+.qactions{display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center}
+.hint{font-size:13px; color:var(--muted)}
+
+/* Results */
+.res-head{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.mark{width:120px; height:134px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card); display:grid;
+  grid-template-rows:auto 1fr auto; padding:8px 10px; box-shadow:6px 6px 0 var(--flame); flex:none}
+.mark .sym{font-family:var(--f-display); font-weight:800; font-size:56px; line-height:1; align-self:center}
+.res-head h2{font-size:clamp(22px,4vw,30px)}
+.res-nums{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.mist{display:grid; gap:12px; margin-top:12px}
+.mi{background:var(--card); border:1.5px solid var(--line); border-left:5px solid var(--bad); border-radius:8px; padding:12px 14px}
+.mi .q{font-weight:800}
+.mi .a{color:var(--good); font-weight:700; margin-top:4px}
+.mi .e{color:var(--muted); font-size:14px; margin-top:4px}
+
+/* Cheat sheet */
+.cheat{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}.tbl{overflow-x:auto}
+.cs{background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:16px 18px}
+.cs h3{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.cs h3 .code{font-family:var(--f-mono); font-size:12px; border:1.5px solid var(--ink); border-radius:4px; padding:2px 6px; background:var(--accent-soft)}
+.cs ul{margin:0; padding-left:20px; display:grid; gap:4px; grid-template-columns:minmax(0,1fr)}
+.cs li{max-width:68ch}
+.cs b{font-weight:800}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse; font-size:14px; min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:left}
+.tbl th{font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+
+@media (max-width:520px){ .card{padding:16px} .tile{width:96px; height:110px} .tile .sym{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.path{border:2.5px solid var(--ink);border-radius:10px;padding:16px;background:var(--card);margin-top:24px}
+.path h2{font-size:18px;margin:0 0 4px}
+.path .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.path ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.path li .ck{flex:0 0 24px;height:24px;border-radius:6px;border:2px solid var(--line,#ccc);display:grid;place-items:center;font-weight:800;font-size:14px}
+.path li.ok .ck{background:var(--good);border-color:var(--good);color:#fff}
+.path li small{display:block;color:var(--muted);font-size:12.5px}
+.path .pbar{height:10px;border-radius:6px;background:var(--line,#ddd);overflow:hidden;margin:10px 0 2px}
+.path .pbar i{display:block;height:100%;background:var(--good)}
+.path.win{border-color:var(--good);background:var(--good-soft)}
+.path .win-t{font-family:var(--f-display);font-size:22px;color:var(--good);margin:4px 0}
+.boss.locked{opacity:.55;cursor:not-allowed}
+.boss.locked:hover{transform:none}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="tile" aria-hidden="true">
+      <span class="num">1946</span><span class="sym" style="font-size:34px">KZ</span>
+      <span><span class="nm">Arsen</span></span>
+    </div>
+    <div class="hero-text">
+      <div class="label">История Казахстана · 9 класс · с. 4–42</div>
+      <h1>Дария, история Казахстана 1946–1964</h1>
+      <p>Учебник «История Казахстана (с 1946 года)», с. 4–42: §1 послевоенные годы, §2 военно-промышленный комплекс и Семипалатинский полигон, §3 сталинская идеология и дело Бекмаханова, §4 «оттепель», §5 освоение целины. После каждого ответа — объяснение. Пройди 5 частей на 100%, потом три пробных теста.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openCheat" type="button">Шпаргалка</button>
+    
+  </div>
+
+  <div id="path"></div>
+  <div class="section-h"><h2>Части повторения</h2><span class="label" id="totalQ"></span></div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <button class="btn" id="quitBtn" type="button" aria-label="Выйти к темам">← Назад</button>
+    <div class="grow">
+      <div class="label" id="qLevelName" style="margin-bottom:6px"></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="stats"><span class="pill" id="qCount">1/10</span><span class="pill streak" id="qStreak" hidden></span></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-head">
+    <div class="mark" aria-hidden="true"><span class="label" id="rMarkLbl">оценка</span><span class="sym" id="rMark">5</span><span class="label" id="rPct">100%</span></div>
+    <div style="flex:1; min-width:220px">
+      <div class="label" id="rLevel"></div>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+      <div class="res-nums" id="rNums"></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:22px">
+    <button class="btn primary" id="retryMist" type="button">Повторить ошибки</button>
+    <button class="btn" id="retryAll" type="button">Пройти заново</button>
+    <button class="btn" id="toHome" type="button">В начало</button>
+  </div>
+  <div id="mistWrap">
+    <div class="section-h"><h2>Работа над ошибками</h2></div>
+    <div class="mist" id="mistList"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" hidden>
+  <div class="qtop"><button class="btn" id="cheatBack" type="button">← Назад</button><div class="grow"><div class="label">Шпаргалка · глава 4</div></div></div>
+  <div class="cheat" id="cheatBody"></div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const Q=(q,o,a,ex)=>({en:q,ru:'',o:o.map(x=>[x,x]),a,ex});
+const LEVELS = [
+ {id:'1', en:'§1. Послевоенные годы: общество и демография', ru:'1946–1953, с. 4–9', qs:[
+  Q('Какие годы охватывает раздел I «Казахстан в послевоенные годы»?',['1946–1953','1941–1945','1954–1964','1929–1939'],0,'1946 — начало 4-й пятилетки, 1953 — смерть Сталина.'),
+  Q('Что произошло в декабре 1947 года?',['отменили карточную систему и провели денежную реформу','началось освоение целины','взорвали первую атомную бомбу','умер Сталин'],0,'Реформа ликвидировала лишние деньги и подготовила свободную торговлю.'),
+  Q('Во сколько раз меньше рабочих получали колхозники в начале 50-х?',['в 4 раза','в 2 раза','в 10 раз','одинаково'],0,'«Колхозники получали зарплату в четыре раза меньше, чем рабочие и служащие».'),
+  Q('Что случилось в 1946 году в некоторых регионах СССР?',['голод','землетрясение','освоение целины','ядерные испытания'],0,'Не хватало хлеба, мяса, молока; факт засекречивали.'),
+  Q('Главный принцип экономики в послевоенные годы:',['форсированное развитие тяжёлой промышленности','развитие лёгкой промышленности','помощь сельскому хозяйству','свободный рынок'],0,'Нужды людей отодвигались на второй план.'),
+  Q('Доля казахов в республике по переписи 1959 года:',['29,99%','37,84%','42,73%','50%'],0,'В 1939 — 37,84%, в 1959 — 29,99%. Русских в 1959 — 42,73%.'),
+  Q('Когда в Казахстане был демографический кризис?',['1939–1959','1960–1962','1991–2000','1900–1910'],0,'Причина — миграционная политика советского руководства.'),
+  Q('Какие меры приняли с 1950 года для роста населения?',['10-летнее образование, хрущёвки, пособия для женщин с детьми, бесплатная медицина','закрытие школ','повышение налогов','запрет переездов'],0,'Всего 6 мер, смотри с. 7.'),
+  Q('Демографический взрыв в Казахстане был в…',['1960–1962','1946–1948','1931–1933','1990-х'],0,'Рождаемость была выше, чем в среднем по Союзу.'),
+  Q('Когда в Казахской ССР создали органы ЗАГС?',['в марте 1921 года','в 1947 году','в 1956 году','в 1991 году'],0,'До этого записи вели мечети и церкви.'),
+  Q('Демография — это…',['наука о численности, составе и движении населения','наука о земле','наука о деньгах','наука о почве'],0,'Миграция — переселение людей через границы территорий.'),
+  Q('На сколько этапов делят этнодемографию 1939–1959?',['3: канун войны, война, послевоенные годы','2','5','10'],0,'1939–июнь 1941; 1941–1945; 1945–1959.')]},
+ {id:'2', en:'§1. Сельское хозяйство и промышленность', ru:'с. 9–17', qs:[
+  Q('МТС — это…',['машинно-тракторная станция','металлургический трест','министерство транспорта','медицинская станция'],0,'МТС обслуживали колхозы техникой.'),
+  Q('Сколько колхозов обслуживали МТС к концу 4-й пятилетки?',['95%','76%','50%','20%'],0,'В 1946 — только 76%.'),
+  Q('Как изменилось число колхозов с 1945 по 1952 год?',['с 6737 до 2047 — их укрупнили','выросло в 3 раза','не изменилось','все закрыли'],0,'Мелкие колхозы объединяли в крупные.'),
+  Q('Во что реорганизовали МТС, когда колхозы стали сами покупать технику?',['ремонтно-технические станции, потом «Казсельхозтехника»','в заводы','в банки','в школы'],0,'Техника была продана колхозам.'),
+  Q('Как оплачивали труд колхозников при командно-административной системе?',['товаром (продукты, одежда), без паспортов','только деньгами','золотом','не платили вообще'],0,'Без паспортов они не могли свободно переезжать — жили почти как крепостные.'),
+  Q('Кто такой Ыбырай Жакаев?',['знаменитый рисовод (80–90 ц риса с гектара)','шахтёр','композитор','историк'],0,'Дважды Герой Социалистического Труда.'),
+  Q('Чабан Жазылбек Куанышбаев прославился…',['улучшением каракульской шерсти','освоением целины','строительством Турксиба','полётом в космос'],0,'Каракуль продавали на аукционах Нью-Йорка, Дели.'),
+  Q('Шыганак Берсиев известен как…',['производитель проса','рисовод','механизатор','шахтёр'],0,'В 1943 году — 201 ц проса с гектара.'),
+  Q('Закон о 4-й пятилетке был принят…',['в марте 1946 года','в 1953 году','в 1941 году','в 1956 году'],0,'План восстановления и развития народного хозяйства на 1946–1950 гг.'),
+  Q('Какое предприятие выпустило первый цинк в 1947 году?',['Усть-Каменогорский свинцово-цинковый комбинат','Темиртауский завод','Балхашский завод','Алматинский завод'],0,'На Темиртауском заводе заработали прокатные станы.'),
+  Q('С какого года уголь начали получать из Экибастузского бассейна?',['с 1954','с 1946','с 1960','с 1937'],0,'Также в 1950 году включили нефтяные бассейны Мунайлы и Эмбы.'),
+  Q('Какую железную дорогу проложили в 1950 году?',['Мойынты–Шу (438 км)','Турксиб','Астана–Алматы','Транссиб'],0,'Строили и Трансказахстанскую магистраль.'),
+  Q('В 1949 году в Алма-Ате заработала…',['автоматическая телефонная станция','атомная станция','метро','телевышка'],0,'Она связала столицу с 56 городами страны.')]},
+ {id:'3', en:'§2. Военно-промышленный комплекс и полигон', ru:'с. 18–22', qs:[
+  Q('Сколько предприятий оборонного назначения появилось в Казахстане?',['около 50','около 5','около 500','2'],0,'Делали оружие, торпеды, системы для подводных лодок.'),
+  Q('Алматинский завод тяжёлого машиностроения был известен производством…',['торпед','тракторов','автомобилей','самолётов'],0,'Создан на базе эвакуированного Луганского завода.'),
+  Q('Ульбинский комбинат Усть-Каменогорска производил…',['редкие элементы — тантал, бериллий','хлеб','ткани','обувь'],0,'Они имели высокое военное значение.'),
+  Q('Когда прошло первое ядерное испытание на Семипалатинском полигоне?',['29 августа 1949 года','12 августа 1953 года','1991 год','1945 год'],0,'В 6:30 утра, без оповещения, мощность 30 килотонн.'),
+  Q('Сколько ядерных испытаний провели на Семипалатинском полигоне (1949–1989)?',['456','116','30','1000'],0,'Из них 116 — открытым способом (на земле и в воздухе).'),
+  Q('12 августа 1953 года на полигоне взорвали…',['первую водородную бомбу','первую атомную бомбу','урановую бомбу','ничего'],0,'Мощность — 500 килотонн. 18 октября 1951 — испытание урановой бомбы.'),
+  Q('Тайный город при полигоне назывался…',['«Семипалатинск-21»','«Байконур»','«Арзамас-16»','«Степлаг»'],0,'Решение — 21 августа 1949 года.'),
+  Q('Площадь Семипалатинского полигона:',['18 тыс. км²','1 тыс. км²','100 км²','180 тыс. км²'],0,'Это второй ядерный полигон СССР. Первый — Азгыр, в песках Нарына.'),
+  Q('Где был первый ядерный полигон СССР?',['в Казахстане, в песках Нарына (Азгыр)','на Новой Земле','в Сибири','на Урале'],0,'Его площадь — 12 тыс. км².'),
+  Q('Радиофобия — это…',['боязнь электромагнитного излучения','болезнь лёгких','страх темноты','любовь к радио'],0,'Последствие полигона: страх рожать детей, миграция.'),
+  Q('Когда построен космодром Байконур?',['в 1955 году','в 1949 году','в 1961 году','в 1991 году'],0,'В Кызылординской области. Ущерб от отходов ракет.'),
+  Q('Тоталитарная система — это…',['власть контролирует все сферы, права и свободы отменены','народовластие','свободный рынок','монархия'],0,'Исправительные лагеря: ГУЛАГ, Степлаг, Карлаг.')]},
+ {id:'4', en:'§3. Сталинская идеология и репрессии', ru:'с. 23–29', qs:[
+  Q('Культ личности — это…',['возвеличивание одного человека пропагандой','уважение к старшим','религия','демократия'],0,'Все успехи приписывали Сталину, провалы замалчивали.'),
+  Q('«Космополитизм» в те годы означал…',['обвинение любого, кто хвалил иные режимы или критиковал советский','любовь к космосу','путешествия','науку о звёздах'],0,'Учёных-«космополитов» увольняли.'),
+  Q('НКВД — это…',['Народный комиссариат внутренних дел','научный институт','партия','армия'],0,'ГУЛАГ — Главное управление лагерей.'),
+  Q('Какой указ ЦК КП Казахстана 1947 года начал обвинения в национализме?',['«О грубых политических ошибках в работе Института языка и литературы»','«О культе личности»','«Об освоении целины»','«О демобилизации»'],0,'Многих учёных объявили националистами.'),
+  Q('За что критиковали М. Ауэзова, Г. Мусрепова, С. Муканова?',['«не писали пьесы на современные темы»','за плохие оценки','за переезд','за спорт'],0,'А. Тажибаева — за «Біз қазақпыз», где якобы хвалили ханов.'),
+  Q('Ермухан Бекмаханов — это…',['историк, автор книги «Казахстан в 20–40-е годы XIX века»','композитор','поэт','шахтёр'],0,'Он писал о восстании Кенесары как о национально-освободительном.'),
+  Q('Почему Бекмаханова осудили?',['за то, что назвал восстание Кенесары национально-освободительным («буржуазный национализм»)','за кражу','за шпионаж','за побег'],0,'Это противоречило формулировке тоталитарного режима.'),
+  Q('К чему приговорили Е. Бекмаханова 2 декабря 1952 года?',['к 25 годам лишения свободы','к 5 годам','к штрафу','к ссылке на 1 год'],0,'Отправили в лагерь ГУЛАГа (Иркутская область, Бодайбо).'),
+  Q('Когда Бекмаханова реабилитировали?',['16 февраля 1954 года','в 1991 году','в 1947 году','никогда'],0,'Помогли учёные Москвы и Ленинграда, академик А. М. Панкратова.'),
+  Q('Композитор Ахмет Жубанов изучал…',['историю казахской музыки (Курмангазы, Даулеткерей)','ядерную физику','медицину','целину'],0,'Его осудили как «националиста» и лишили звания.'),
+  Q('Кого из учёных также преследовали?',['К. Жумалиева, Б. Сулейменова, Е. Исмаилова, К. Сатпаева, М. Ауэзова','только Бекмаханова','никого','только писателей'],0,'Если бы не смерть Сталина, последствия были бы тяжелее.'),
+  Q('Что было запрещено использовать?',['произведения Дулата Бабатайулы, Шортанбая, Мурата Монкеулы','учебники математики','газеты','песни Абая полностью'],0,'Учёных обвиняли в «популяризации Кенесары-хана».')]},
+ {id:'5', en:'§4–5. «Оттепель» и целина', ru:'1954–1964, с. 30–42', qs:[
+  Q('Годы «хрущёвской оттепели»:',['1954–1964','1946–1953','1964–1985','1985–1991'],0,'Раздел II учебника.'),
+  Q('«Оттепель» — это…',['период частичного отхода от тоталитарной политики Сталина','похолодание','война','революция'],0,'Неофициальное название 50–60-х годов.'),
+  Q('Когда был XX съезд КПСС и развенчание культа личности?',['1956','1954','1961','1953'],0,'Указ «О культе личности и его последствиях» — июнь 1956.'),
+  Q('Кенгирское восстание 1954 года — это…',['восстание политзаключённых в лагере около Жезказгана','восстание Кенесары','забастовка шахтёров','восстание студентов'],0,'Жестоко подавлено армией.'),
+  Q('За что наказали учителя М. Еликбаева?',['за письмо Хрущёву о нарушении прав и сокращении казахских школ','за плохую работу','за кражу','за побег'],0,'Его отправили в психиатрическую лечебницу.'),
+  Q('Волюнтаризм — это…',['решения без учёта объективных условий','народовластие','наука о воле','закон'],0,'Пример — обещание быстро построить коммунизм (XXI съезд, 1959).'),
+  Q('Когда началось освоение целинных земель?',['1954','1946','1961','1970'],0,'Казахстан — главный регион целины.'),
+  Q('Кого в феврале 1954 года избрали Первым секретарём ЦК Компартии Казахстана?',['П. К. Пономаренко','Ж. Шаяхметова','Д. А. Кунаева','Н. С. Хрущёва'],0,'Ж. Шаяхметова сместили — он не поддержал идею целины.'),
+  Q('Сколько целинных земель освоили в Казахстане за 1954–1960?',['25,5 млн га','8,5 млн га','1 млн га','100 млн га'],0,'Уже в 1954 — более 8,5 млн га.'),
+  Q('В каких областях в основном осваивали целину?',['Кустанайской, Акмолинской, Северо-Казахстанской, Кокчетавской, Павлодарской','Алматинской и Жамбылской','Атырауской','Мангистауской'],0,'Пять северных областей.'),
+  Q('Михаил Довжик и Камшат Доненбаева известны как…',['механизаторы-целинники','композиторы','историки','космонавты'],0,'Доненбаева — Герой Социалистического Труда, кустанайский механизатор.'),
+  Q('Эрозия почвы — это…',['смыв или выдувание плодородного слоя','полив полей','удобрение','сбор урожая'],0,'Последствие непродуманной распашки целины.'),
+  Q('Тяжёлые последствия целины:',['эрозия почв, упадок животноводства, закрытие 155 казахских школ','только рост урожая','исчезновение городов','ничего плохого'],0,'Также более 200 названий переведены на русский язык.'),
+  Q('Каким стал Казахстан после освоения целины?',['одним из крупнейших производителей зерна в мире','центром рыболовства','пустыней','центром нефти'],0,'Но это заложило причины длительного кризиса сельского хозяйства.')]}
+];
+const CHEAT = [
+ ['§1','1946–1953',['Дек. 1947 — отмена карточек и денежная реформа. Голод 1946. Колхозники получали в 4 раза меньше рабочих.','Казахов: 1939 — 37,84%, 1959 — 29,99%. Демографический взрыв — 1960–1962. ЗАГС — март 1921.','МТС: 1946 — 76%, конец пятилетки — 95%. Колхозов: 6737 (1945) → 2047 (1952).','Жакаев (рис), Берсиев (просо), Куанышбаев (каракуль). Мойынты–Шу (1950, 438 км), Экибастуз (1954), АТС Алма-Аты (1949).']],
+ ['§2','ВПК и полигон',['~50 оборонных предприятий; Алматинский завод — торпеды; Ульбинский комбинат — тантал, бериллий.','Семипалатинский полигон: 1949–1989, <b>456</b> испытаний (116 открытых), первое — <b>29.08.1949</b>; водородная бомба — 12.08.1953. 18 тыс. км². Азгыр — первый полигон. Байконур — 1955.']],
+ ['§3','Репрессии',['Культ личности Сталина; указ 1947 «О грубых политических ошибках…».','<b>Бекмаханов</b>: книга о Кенесары → 2.12.1952 — 25 лет ГУЛАГа (Бодайбо) → реабилитирован 16.02.1954.','Преследовали: Жубанов, Жумалиев, Сулейменов, Исмаилов, Сатпаев, Ауэзов.']],
+ ['§4–5','Оттепель и целина',['1954–1964. XX съезд КПСС — 1956. Кенгирское восстание 1954. Еликбаев — психиатрическая лечебница.','Целина с <b>1954</b>; Пономаренко вместо Шаяхметова; 25,5 млн га (1954–1960); 5 северных областей.','Последствия: эрозия, упадок животноводства, закрыто 155 казахских школ.']]
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let showRu = false;
+let run = null;
+const praise = ['Отлично, Дария!','В точку!','Так держать!','Историк растёт!','Верно!','Чётко!'];
+const oops   = ['Почти! Запомни:','Не беда, разберём:','Тут ловушка:','Смотри, как правильно:'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){ ['home','quiz','results','cheat'].forEach(s=> $('#'+s).hidden = s!==id); window.scrollTo({top:0}); }
+
+/* ---------- HOME ---------- */
+/* ---------- ПУТЬ ДО 100% ---------- */
+const FINALS_NEED = 3;
+const qKey = q => q.en;
+const ALLQ = () => LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id})));
+const getPath = () => { const p = store.get('dariyaHist942_path', {}); p.parts=p.parts||{}; p.finals=p.finals||[]; p.seen=p.seen||[]; return p; };
+const stamp = () => { const d=new Date(); const z=n=>String(n).padStart(2,'0'); return `${z(d.getDate())}.${z(d.getMonth()+1)} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+const partsDone = p => LEVELS.every(l=>p.parts[l.id]);
+const allDone = p => partsDone(p) && p.finals.length>=FINALS_NEED && p.seen.length>=ALLQ().length;
+function startFinal(){
+  const p = getPath(), seen = new Set(p.seen), all = ALLQ();
+  const fresh = shuffle(all.filter(q=>!seen.has(qKey(q)))), old = shuffle(all.filter(q=>seen.has(qKey(q))));
+  startRun({name:'Пробный СОР', key:'final', qs:shuffle(fresh.concat(old).slice(0,21)), noShuffle:true});
+}
+function renderPath(){
+  const p = getPath(), total = ALLQ().length, seenN = Math.min(p.seen.length,total);
+  const steps = LEVELS.map(l=>({ok:!!p.parts[l.id], t:`Часть ${l.id} «${l.en}» на 100%`, d:p.parts[l.id]}));
+  for(let i=0;i<FINALS_NEED;i++) steps.push({ok:!!p.finals[i], t:`Пробный СОР № ${i+1} на 100%`, d:p.finals[i]});
+  steps.push({ok:seenN>=total, t:`Каждый вопрос верно отвечен в пробных СОР`, d:`${seenN} из ${total}`, cnt:1});
+  const n = steps.filter(x=>x.ok).length, win = allDone(p);
+  $('#path').innerHTML = `<div class="path${win?' win':''}">
+    ${win?`<div class="win-t">Готова к СОР! ✓</div><p class="sub">Всё пройдено на 100%. Покажи этот экран маме.</p>`:
+      `<h2>Задание от мамы: всё на 100%</h2><p class="sub">Засчитывается только полное прохождение без единой ошибки. «Повторить ошибки» помогает выучить, но в зачёт не идёт — потом пройди часть заново целиком.</p>`}
+    <div class="pbar"><i style="width:${Math.round(n/steps.length*100)}%"></i></div><div class="label">${n} из ${steps.length}</div>
+    <ol style="margin-top:10px">${steps.map(x=>`<li class="${x.ok?'ok':''}"><span class="ck">${x.ok?'✓':''}</span><span>${esc(x.t)}${x.d?`<small>${x.cnt?'':'пройдено '}${esc(x.d)}</small>`:''}</span></li>`).join('')}</ol></div>`;
+}
+
+function renderHome(){
+  renderPath();
+  const best = store.get('dariyaHist942_best', {});
+  const total = LEVELS.reduce((n,l)=>n+l.qs.length,0);
+  $('#totalQ').textContent = total + ' заданий';
+  const el = $('#levels'); el.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b = document.createElement('button'); b.className='lvl'; b.type='button';
+    const bs = best[l.id];
+    b.innerHTML = `<span class="code">${esc(l.id)}</span><span class="t">${esc(l.en)}</span><span class="r">${esc(l.ru)}</span>
+      <span class="meta"><span>${l.qs.length} заданий</span>${bs!=null?`<span class="best">рекорд ${bs}%</span>`:'<span>не пройдено</span>'}</span>`;
+    b.onclick = ()=> startRun({name:l.id+' · '+l.en, key:l.id, qs:l.qs.map(q=>({...q,lvl:l.id}))});
+    el.appendChild(b);
+  });
+  const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
+  const bb = best['final'];
+  boss.innerHTML = `<span class="code">СОР</span><span class="grow"><span class="t">Пробный СОР</span><br>
+    <span class="r">21 случайное задание из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
+    <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
+  const pp = getPath(), unlocked = partsDone(pp);
+  if(!unlocked){ boss.classList.add('locked'); boss.querySelector('.r').textContent = 'Откроется, когда все 5 частей пройдены на 100%.'; }
+  else boss.querySelector('.r').textContent = `21 случайное задание, сначала те, что ещё не попадались. Нужно ${FINALS_NEED} раза на 100%: сделано ${Math.min(pp.finals.length,FINALS_NEED)}.`;
+  boss.onclick = ()=>{ if(!partsDone(getPath())){ alertBox(); return; } startFinal(); };
+  el.appendChild(boss);
+  
+}
+
+/* ---------- QUIZ ---------- */
+function startRun(cfg){
+  run = {...cfg, qs: cfg.noShuffle ? cfg.qs : shuffle(cfg.qs), i:0, score:0, streak:0, bestStreak:0, xp:0, wrong:[]};
+  $('#qLevelName').textContent = run.name;
+  show('quiz'); renderQ();
+}
+function ruLine(t){ return showRu && t ? `<p class="qru">${esc(t)}</p>` : ''; }
+function renderQ(){
+  const q = run.qs[run.i], n = run.qs.length;
+  $('#qCount').textContent = (run.i+1)+'/'+n;
+  $('#qBar').style.width = (run.i/n*100)+'%';
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  const card = $('#qCard'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const tag = `<div class="qtag"><span class="label">Часть ${esc(q.lvl)}</span><span class="label">${q.t==='sort'?'распредели':'выбери ответ'}</span></div>`;
+  if(q.t==='sort') return renderSort(q, card, tag);
+  let opts = q.o.map((o,idx)=>({o,idx}));
+  if(!q.fixed) opts = shuffle(opts);
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="opts">${opts.map((x,k)=>`<button type="button" class="opt" data-idx="${x.idx}"><span class="k">${'ABCDE'[k]}</span><span class="ot">${esc(x.o[0])}${showRu?`<small>${esc(x.o[1])}</small>`:''}</span></button>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint">Клавиши 1–${opts.length} для ответа, Enter — дальше</span><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> answerMC(q, +b.dataset.idx));
+  $('#nextBtn').onclick = next;
+}
+function answerMC(q, idx){
+  const ok = idx===q.a;
+  $('#qCard').querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true; const i=+b.dataset.idx;
+    if(i===q.a) b.classList.add('correct'); else if(i===idx) b.classList.add('wrong');
+  });
+  grade(q, ok, q.o[q.a][0] + (q.o[q.a][1]!==q.o[q.a][0] ? ' — '+q.o[q.a][1] : ''));
+}
+function renderSort(q, card, tag){
+  const items = shuffle(q.items.map((it,k)=>({it,k})));
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="sort">${items.map(x=>`<div class="srow" data-k="${x.k}"><span class="it">${esc(x.it[0])}${showRu?`<small>${esc(x.it[1])}</small>`:''}</span>
+      <span class="seg" role="group">${q.cats.map((c,ci)=>`<button type="button" data-c="${ci}" title="${esc(c[1])}">${esc(c[0])}</button>`).join('')}</span></div>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint" id="sortHint">Выбери вариант для каждой строки</span>
+      <span style="display:flex;gap:10px"><button class="btn primary" id="checkBtn" type="button" disabled>Проверить</button><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></span></div>`;
+  const choice = {};
+  card.querySelectorAll('.srow').forEach(row=>{
+    row.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=>{
+      if(row.dataset.done) return;
+      row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      choice[row.dataset.k] = +b.dataset.c;
+      $('#checkBtn').disabled = Object.keys(choice).length < q.items.length;
+    });
+  });
+  $('#checkBtn').onclick = ()=>{
+    let right=0;
+    card.querySelectorAll('.srow').forEach(row=>{
+      row.dataset.done='1'; const it=q.items[+row.dataset.k]; const good = choice[row.dataset.k]===it[2];
+      row.classList.add(good?'ok':'no'); if(good) right++;
+      else row.insertAdjacentHTML('beforeend', `<span class="fix">Правильно: ${esc(q.cats[it[2]][0])}</span>`);
+      row.querySelectorAll('.seg button').forEach(x=>x.disabled=true);
+    });
+    $('#checkBtn').hidden = true;
+    const ok = right===q.items.length;
+    grade(q, ok, q.items.map(it=>it[0]+' → '+q.cats[it[2]][0]).join('; '), `${right} из ${q.items.length} верно. `);
+  };
+  $('#nextBtn').onclick = next;
+}
+function grade(q, ok, correctText, prefix=''){
+  if(ok){ run.score++; run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak); run.xp += 10 + Math.min(run.streak,5)*2; }
+  else { run.streak=0; run.wrong.push({q, correctText}); }
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  $('#fbBox').innerHTML = `<div class="fb ${ok?'good':'bad'}"><span class="v">${ok?pick(praise):pick(oops)}</span>
+    <p>${esc(prefix)}${esc(q.ex)}</p>${q.term?`<span class="term">${esc(q.term)}</span>`:''}</div>`;
+  const nb = $('#nextBtn'); nb.hidden=false; nb.textContent = run.i===run.qs.length-1 ? 'Результат →' : 'Дальше →'; nb.focus({preventScroll:true});
+}
+function next(){ run.i++; if(run.i>=run.qs.length) return finish(); renderQ(); }
+
+document.addEventListener('keydown', e=>{
+  if($('#quiz').hidden) return;
+  const nb = $('#nextBtn');
+  if(e.key==='Enter' && nb && !nb.hidden){ e.preventDefault(); next(); return; }
+  const n = parseInt(e.key,10);
+  if(n>=1){ const b = $('#qCard').querySelectorAll('.opt')[n-1]; if(b && !b.disabled) b.click(); }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  const n = run.qs.length, pct = Math.round(run.score/n*100);
+  const mark = pct>=85?5:pct>=65?4:pct>=40?3:2;
+  $('#qBar').style.width='100%';
+  const best = store.get('dariyaHist942_best', {});
+  const isRecord = best[run.key]==null || pct>best[run.key];
+  if(!run.isRetry && isRecord){ best[run.key]=pct; store.set('dariyaHist942_best', best); }
+  let credit = '';
+  if(!run.isRetry){ const p = getPath();
+    if(run.key==='final'){ const bad=new Set(run.wrong.map(w=>qKey(w.q))); run.qs.forEach(q=>{ const k=qKey(q); if(!bad.has(k)&&!p.seen.includes(k)) p.seen.push(k); });
+      if(pct===100){ p.finals.push(stamp()); credit = `Засчитано: пробный СОР ${Math.min(p.finals.length,FINALS_NEED)} из ${FINALS_NEED}.`; } }
+    else if(pct===100 && !p.parts[run.key]){ p.parts[run.key]=stamp(); credit='Часть засчитана!'; }
+    else if(pct===100) credit='Часть уже засчитана раньше.';
+    store.set('dariyaHist942_path', p);
+    if(allDone(p)) credit = 'Всё пройдено на 100%. Ты готова к СОР! Покажи маме главный экран.'; }
+  $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
+  $('#rLevel').textContent = run.name;
+  $('#rTitle').textContent = mark===5?'Дария, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
+  $('#rMsg').textContent = run.isRetry ? (run.wrong.length ? 'Ещё есть ошибки — повтори их ещё раз.' : 'Ошибки исправлены! Теперь нажми «Пройти заново» — в зачёт идёт только полное прохождение на 100%.')
+    : run.wrong.length ? 'Для зачёта нужно 100%. Прочитай ошибки ниже, нажми «Повторить ошибки», а потом «Пройти заново».' : (credit || 'Ни одной ошибки!');
+  $('#rNums').innerHTML = `<span class="pill">${run.score} из ${n} верно</span><span class="pill">+${run.xp} XP</span><span class="pill streak">лучшая серия ×${run.bestStreak}</span>${(!run.isRetry && isRecord)?'<span class="pill" style="border-color:var(--good);color:var(--good)">новый рекорд</span>':''}`;
+  $('#mistWrap').hidden = !run.wrong.length; $('#retryMist').hidden = !run.wrong.length;
+  $('#mistList').innerHTML = run.wrong.map(w=>`<div class="mi"><div class="label">Часть ${esc(w.q.lvl)}</div><div class="q">${esc(w.q.en)}</div>
+    ${showRu&&w.q.ru?`<div class="e">${esc(w.q.ru)}</div>`:''}<div class="a">✓ ${esc(w.correctText)}</div><div class="e">${esc(w.q.ex)}</div></div>`).join('');
+  show('results');
+}
+$('#retryMist').onclick = ()=>{ const qs = run.wrong.map(w=>w.q); const name=run.name; const key=run.key; startRun({name:'Работа над ошибками · '+name, key, qs}); run.isRetry=true; };
+$('#retryAll').onclick = ()=>{ const base = run.key==='final' ? null : LEVELS.find(l=>l.id===run.key);
+  if(base) startRun({name:base.id+' · '+base.en, key:base.id, qs:base.qs.map(q=>({...q,lvl:base.id}))});
+  else startFinal(); };
+$('#toHome').onclick = ()=>{ renderHome(); show('home'); };
+$('#quitBtn').onclick = ()=>{ renderHome(); show('home'); };
+
+/* ---------- CHEAT SHEET ---------- */
+$('#cheatBody').innerHTML = CHEAT.map(([code,title,pts])=>`<div class="cs"><h3><span class="code">${code}</span>${esc(title)}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+$('#openCheat').onclick = ()=> show('cheat');
+$('#cheatBack').onclick = ()=> show('home');
+
+
+function alertBox(){ const r=document.querySelector('#levels .boss .r'); if(r){ r.textContent='Сначала пройди все 5 частей на 100% — список выше.'; r.style.fontWeight='700'; } }
+renderHome();
+</script>
