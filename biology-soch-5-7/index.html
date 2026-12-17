@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Арсен: биология, СОЧ — главы 5–7</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one column "lab notebook" on faint graph paper; periodic-table tiles carry levels and scores. */
+:root{
+  --bg:#F2F5F7; --grid:rgba(30,91,216,.06); --card:#FFFFFF; --ink:#0F1E2A; --muted:#566876; --line:#D6DEE5;
+  --accent:#1E5BD8; --accent-soft:#E4ECFC; --flame:#D9660A; --flame-soft:#FCEBDD;
+  --good:#12805A; --good-soft:#E1F3EA; --bad:#C2303B; --bad-soft:#FBE5E7;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0C151E; --grid:rgba(110,155,255,.07); --card:#13212E; --ink:#E5EDF3; --muted:#93A5B4; --line:#24384B;
+  --accent:#7AA2FF; --accent-soft:#1A2D4D; --flame:#FF9C45; --flame-soft:#3A2614;
+  --good:#45C792; --good-soft:#123327; --bad:#FF7079; --bad-soft:#3A1A1E; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.wrap{max-width:780px; margin:0 auto; padding-block:28px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-.01em}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* Hero */
+.hero{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:26px}.hero>:last-child{flex:1 1 280px;min-width:0}
+.tile{width:118px; height:132px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card);
+  display:grid; grid-template-rows:auto 1fr auto; padding:8px 10px; flex:none; box-shadow:6px 6px 0 var(--accent)}
+.tile .num{font-family:var(--f-mono); font-weight:700; font-size:15px}
+.tile .sym{font-family:var(--f-display); font-weight:800; font-size:50px; line-height:1; align-self:center}
+.tile .nm{font-size:12px; font-weight:700}
+.tile .ms{font-family:var(--f-mono); font-size:11px; color:var(--muted)}
+.hero-text{flex:1; min-width:240px}
+.hero h1{font-size:clamp(26px,5vw,38px); line-height:1.1; margin-block:6px 10px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+.btn{border:2px solid var(--ink); background:var(--card); padding:10px 16px; border-radius:8px; font-weight:700;
+  display:inline-flex; gap:8px; align-items:center; transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.switch{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:14px; color:var(--muted);
+  border:1.5px dashed var(--line); padding:8px 12px; border-radius:8px; background:var(--card)}
+.switch input{accent-color:var(--accent); width:18px; height:18px}
+
+/* Levels grid */
+.levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+.lvl{text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px 12px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; transition:border-color .12s, transform .12s}
+.lvl:hover{border-color:var(--accent); transform:translateY(-2px)}
+.lvl .code{grid-row:span 3; width:52px; height:58px; border:2px solid var(--ink); border-radius:5px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:700; font-size:17px; background:var(--accent-soft)}
+.lvl .t{font-weight:800; line-height:1.25}
+.lvl .r{font-size:13px; color:var(--muted); line-height:1.3}
+.lvl .meta{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-top:6px; display:flex; gap:10px; flex-wrap:wrap}
+.best{color:var(--good); font-weight:700}
+.boss{grid-column:1/-1; display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:var(--ink); color:var(--bg);
+  border:none; border-radius:12px; padding:18px 20px; text-align:left}
+.boss .code{width:60px; height:66px; border:2px solid var(--bg); border-radius:6px; display:grid; place-items:center;
+  font-family:var(--f-display); font-weight:800; font-size:18px; background:var(--flame); color:#fff; flex:none}
+.boss .t{font-family:var(--f-display); font-size:20px}
+.boss .r{opacity:.8; font-size:14px}
+.boss .grow{flex:1; min-width:200px}
+.boss:hover{transform:translateY(-2px)}
+.section-h{display:flex; justify-content:space-between; align-items:baseline; margin:30px 0 12px; gap:12px; flex-wrap:wrap}
+.section-h h2{font-size:18px}
+
+/* Quiz */
+.qtop{display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.qtop .grow{flex:1; min-width:140px}
+.bar{height:10px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar > i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.stats{display:flex; gap:8px; font-family:var(--f-mono); font-size:13px}
+.pill{padding:4px 10px; border-radius:99px; background:var(--card); border:1.5px solid var(--line); white-space:nowrap}
+.pill.streak{background:var(--flame-soft); border-color:var(--flame); color:var(--flame); font-weight:700}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:22px; box-shadow:6px 6px 0 var(--line)}
+.qtag{display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.qen{font-size:clamp(19px,3.2vw,23px); font-weight:800; line-height:1.3; margin:0}
+.qru{margin:8px 0 0; color:var(--muted); font-size:15px}
+.opts{display:grid; gap:10px; margin-top:20px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; background:var(--bg); border:2px solid var(--line);
+  border-radius:10px; padding:12px 14px; transition:border-color .12s, background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--f-mono); font-weight:700; width:26px; height:26px; border-radius:6px; border:1.5px solid currentColor;
+  display:grid; place-items:center; flex:none; font-size:13px; opacity:.7}
+.opt .ot{min-width:0}
+.opt .ot small{display:block; color:var(--muted); font-size:13px}
+.opt.correct{border-color:var(--good); background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+
+.sort{display:grid; gap:8px; margin-top:18px}
+.srow{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 12px;
+  border:2px solid var(--line); border-radius:10px; background:var(--bg)}
+.srow .it{font-weight:700; min-width:0; flex:1 1 160px}
+.srow .it small{display:block; font-weight:500; color:var(--muted); font-size:13px}
+.seg{display:inline-flex; border:1.5px solid var(--line); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{border:none; background:var(--card); padding:7px 11px; font-size:13px; font-weight:700; border-right:1.5px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent); color:#fff}
+.srow.ok{border-color:var(--good); background:var(--good-soft)}
+.srow.no{border-color:var(--bad); background:var(--bad-soft)}
+.srow .fix{font-size:13px; font-weight:700; color:var(--good); width:100%}
+
+.fb{margin-top:18px; border-radius:10px; padding:14px 16px; border:2px solid; display:grid; gap:6px}
+.fb.good{border-color:var(--good); background:var(--good-soft)}
+.fb.bad{border-color:var(--bad); background:var(--bad-soft)}
+.fb .v{font-weight:800}
+.fb p{margin:0}
+.term{font-family:var(--f-mono); font-size:13px; display:inline-block; padding:3px 8px; border-radius:6px; background:var(--card); border:1px solid var(--line); justify-self:start}
+.qactions{display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap; align-items:center}
+.hint{font-size:13px; color:var(--muted)}
+
+/* Results */
+.res-head{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.mark{width:120px; height:134px; border:2.5px solid var(--ink); border-radius:6px; background:var(--card); display:grid;
+  grid-template-rows:auto 1fr auto; padding:8px 10px; box-shadow:6px 6px 0 var(--flame); flex:none}
+.mark .sym{font-family:var(--f-display); font-weight:800; font-size:56px; line-height:1; align-self:center}
+.res-head h2{font-size:clamp(22px,4vw,30px)}
+.res-nums{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.mist{display:grid; gap:12px; margin-top:12px}
+.mi{background:var(--card); border:1.5px solid var(--line); border-left:5px solid var(--bad); border-radius:8px; padding:12px 14px}
+.mi .q{font-weight:800}
+.mi .a{color:var(--good); font-weight:700; margin-top:4px}
+.mi .e{color:var(--muted); font-size:14px; margin-top:4px}
+
+/* Cheat sheet */
+.cheat{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}.tbl{overflow-x:auto}
+.cs{background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:16px 18px}
+.cs h3{font-size:16px; display:flex; gap:10px; align-items:center; margin-bottom:8px}
+.cs h3 .code{font-family:var(--f-mono); font-size:12px; border:1.5px solid var(--ink); border-radius:4px; padding:2px 6px; background:var(--accent-soft)}
+.cs ul{margin:0; padding-left:20px; display:grid; gap:4px; grid-template-columns:minmax(0,1fr)}
+.cs li{max-width:68ch}
+.cs b{font-weight:800}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse; font-size:14px; min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line); padding:6px 10px; text-align:left}
+.tbl th{font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+
+@media (max-width:520px){ .card{padding:16px} .tile{width:96px; height:110px} .tile .sym{font-size:40px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.path{border:2.5px solid var(--ink);border-radius:10px;padding:16px;background:var(--card);margin-top:24px}
+.path h2{font-size:18px;margin:0 0 4px}
+.path .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.path ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.path li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.path li .ck{flex:0 0 24px;height:24px;border-radius:6px;border:2px solid var(--line,#ccc);display:grid;place-items:center;font-weight:800;font-size:14px}
+.path li.ok .ck{background:var(--good);border-color:var(--good);color:#fff}
+.path li small{display:block;color:var(--muted);font-size:12.5px}
+.path .pbar{height:10px;border-radius:6px;background:var(--line,#ddd);overflow:hidden;margin:10px 0 2px}
+.path .pbar i{display:block;height:100%;background:var(--good)}
+.path.win{border-color:var(--good);background:var(--good-soft)}
+.path .win-t{font-family:var(--f-display);font-size:22px;color:var(--good);margin:4px 0}
+.boss.locked{opacity:.55;cursor:not-allowed}
+.boss.locked:hover{transform:none}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <div class="tile" aria-hidden="true">
+      <span class="num">5–7</span><span class="sym" style="font-size:40px">🌿</span>
+      <span><span class="nm">Arsen</span></span>
+    </div>
+    <div class="hero-text">
+      <div class="label">Biology 7 · Chapters 5–7 · SAT</div>
+      <h1>Арсен, биология: СОЧ, главы 5–7</h1>
+      <p>Учебник Biology 7, с. 70–117: глава 5 «Transport» (стебель, корень, ксилема и флоэма, кровеносная система), глава 6 «Nutrition» (лист, фотосинтез), глава 7 «Respiration» (дыхание растений, животных и человека, болезни). Задания на английском, перевод можно включить. Пройди 6 частей на 100%, потом три пробных СОЧ.</p><label class="switch" for="ruToggle"><input type="checkbox" id="ruToggle" checked> Показывать перевод на русский</label>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="openCheat" type="button">Шпаргалка</button>
+    
+  </div>
+
+  <div id="path"></div>
+  <div class="section-h"><h2>Части повторения</h2><span class="label" id="totalQ"></span></div>
+  <div class="levels" id="levels"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <button class="btn" id="quitBtn" type="button" aria-label="Выйти к темам">← Назад</button>
+    <div class="grow">
+      <div class="label" id="qLevelName" style="margin-bottom:6px"></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="stats"><span class="pill" id="qCount">1/10</span><span class="pill streak" id="qStreak" hidden></span></div>
+  </div>
+  <div class="card" id="qCard"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <div class="res-head">
+    <div class="mark" aria-hidden="true"><span class="label" id="rMarkLbl">оценка</span><span class="sym" id="rMark">5</span><span class="label" id="rPct">100%</span></div>
+    <div style="flex:1; min-width:220px">
+      <div class="label" id="rLevel"></div>
+      <h2 id="rTitle"></h2>
+      <p id="rMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+      <div class="res-nums" id="rNums"></div>
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:22px">
+    <button class="btn primary" id="retryMist" type="button">Повторить ошибки</button>
+    <button class="btn" id="retryAll" type="button">Пройти заново</button>
+    <button class="btn" id="toHome" type="button">В начало</button>
+  </div>
+  <div id="mistWrap">
+    <div class="section-h"><h2>Работа над ошибками</h2></div>
+    <div class="mist" id="mistList"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section id="cheat" hidden>
+  <div class="qtop"><button class="btn" id="cheatBack" type="button">← Назад</button><div class="grow"><div class="label">Шпаргалка · глава 4</div></div></div>
+  <div class="cheat" id="cheatBody"></div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const K=(en,ru,o,a,ex)=>({en,ru,o:o.map(x=>Array.isArray(x)?x:[x,x]),a,ex});
+const LEVELS = [
+ {id:'1', en:'Transport, stem and root (5.1–5.3)', ru:'Зачем нужен транспорт, строение стебля и корня', qs:[
+  K('Why do multicellular organisms need a transport system?','Зачем многоклеточным организмам транспортная система?',[['their cells are far from the surface','их клетки далеко от поверхности тела'],['they have no cells','у них нет клеток'],['they do not need nutrients','им не нужны питательные вещества']],0,'Одноклеточным транспорт не нужен: они получают вещества прямо из среды. А до клеток внутри большого тела вещества надо доставить.'),
+  K('Which organisms do NOT need a transport system?','Каким организмам НЕ нужна транспортная система?',[['unicellular organisms','одноклеточным'],['trees','деревьям'],['mammals','млекопитающим']],0,'Одноклеточные получают питательные вещества прямо из окружающей среды.'),
+  K('In plants, roots absorb … from the soil.','Корни растений всасывают из почвы…',[['water and minerals','воду и минеральные вещества'],['glucose','глюкозу'],['oxygen only','только кислород']],0,'Вода и минералы идут по стеблю вверх к листьям.'),
+  K('Which organ connects the leaves and the roots and supports the plant?','Какой орган соединяет листья и корни и служит опорой?',[['stem','стебель'],['flower','цветок'],['fruit','плод']],0,'Стебель — опора и «дорога» между корнем и листьями.'),
+  K('In vertebrates, nutrients are carried by…','У позвоночных питательные вещества переносит…',[['blood','кровь'],['air','воздух'],['bones','кости']],0,'Кровь движется по сосудам и доставляет вещества к каждой клетке.'),
+  K('Which tissue lets a tree grow thicker and forms new xylem and phloem every year?','Какая ткань позволяет дереву расти в толщину и каждый год образует новые ксилему и флоэму?',[['cambium','камбий'],['cork','пробка'],['heartwood','ядровая древесина']],0,'Камбий — тонкое кольцо из одного слоя клеток. От него и годичные кольца.'),
+  K('Cambium is responsible for…','Камбий отвечает за…',[['growth in width','рост в толщину'],['growth in length','рост в длину'],['oxygen transport','перенос кислорода']],0,'Клетки камбия делятся, и ствол каждый год становится толще.'),
+  K('Which part of a tree trunk still carries water and minerals?','Какая часть ствола дерева ещё проводит воду и минералы?',[['sapwood (young xylem)','заболонь (молодая ксилема)'],['heartwood','ядровая древесина'],['cork','пробка']],0,'Старая ксилема становится ядровой древесиной и перестаёт проводить воду. Проводит заболонь — молодая ксилема.'),
+  K('The bark of a tree consists of…','Кора дерева состоит из…',[['phloem and cork','флоэмы и пробки'],['xylem and cambium','ксилемы и камбия'],['heartwood and sapwood','ядра и заболони']],0,'Снаружи — пробка, под ней — флоэма.'),
+  K('What does cork do?','Что делает пробка?',[['protects the stem from water loss, damage and insects','защищает стебель от потери воды, повреждений и насекомых'],['carries sugar','переносит сахар'],['makes new cells','образует новые клетки']],0,'Клетки пробки накапливают воск и не пропускают воду и воздух. Дышать помогают чечевички.'),
+  K('How can you find the age of a tree?','Как узнать возраст дерева?',[['count the annual (year) rings','посчитать годичные кольца'],['measure its height','измерить высоту'],['count the leaves','посчитать листья']],0,'Камбий каждый год даёт новое кольцо. В хороший год кольцо шире.'),
+  K('Which part covers and protects the tip of a root?','Что покрывает и защищает кончик корня?',[['root cap','корневой чехлик'],['root hairs','корневые волоски'],['cortex','кора корня']],0,'Корневой чехлик — «шапочка» на кончике корня.'),
+  K('In which zone of the root do cells divide all the time?','В какой зоне корня клетки постоянно делятся?',[['zone of cell division','зона деления'],['zone of elongation','зона роста (растяжения)'],['zone of conduction','зона проведения']],0,'Там находятся клетки меристемы.'),
+  K('Root hairs are found in the…','Корневые волоски находятся в…',[['zone of maturation','зоне всасывания (созревания)'],['zone of elongation','зоне роста'],['zone of cell division','зоне деления']],0,'Корневые волоски всасывают воду и минералы.'),
+  K('In which zone of the root do cells grow in length?','В какой зоне корня клетки растут в длину?',[['zone of elongation','зона роста (растяжения)'],['zone of maturation','зона всасывания'],['root cap','корневой чехлик']],0,'Elongation — удлинение.'),
+  K('Root hairs are needed to…','Корневые волоски нужны, чтобы…',[['absorb water and minerals (bigger surface)','всасывать воду и минералы (увеличивают поверхность)'],['protect the tip','защищать кончик'],['make sugar','делать сахар']],0,'Волоски — это вытянутые клетки эпидермиса. Они сильно увеличивают площадь всасывания.'),
+  K('Which root layer lies between the epidermis and the vascular cylinder?','Какой слой корня лежит между эпидермисом и центральным цилиндром?',[['cortex','кора (cortex)'],['root cap','чехлик'],['cambium','камбий']],0,'Кора проводит воду с солями к центру и запасает вещества.'),
+  K('A carrot is an example of…','Морковь — это пример…',[['a root that stores nutrients (root crop)','корня, запасающего вещества (корнеплод)'],['an air root','воздушного корня'],['a stem','стебля']],0,'Корнеплоды запасают питательные вещества.')]},
+ {id:'2', en:'Xylem, phloem and circulatory system (5.4–5.5)', ru:'Ксилема и флоэма, кровеносная система', qs:[
+  K('Which tissue carries water and minerals from the roots to the leaves?','Какая ткань несёт воду и минералы от корней к листьям?',[['xylem','ксилема'],['phloem','флоэма'],['epidermis','эпидермис']],0,'Xylem — вода вверх.'),
+  K('Which tissue carries sugars from the leaves to the fruits and roots?','Какая ткань несёт сахара от листьев к плодам и корням?',[['phloem','флоэма'],['xylem','ксилема'],['cork','пробка']],0,'Флоэма несёт продукты фотосинтеза.'),
+  K('Xylem consists of…','Ксилема состоит из…',[['tracheids and vessels','трахеид и сосудов'],['sieve tubes and companion cells','ситовидных трубок и клеток-спутниц'],['cork and bark','пробки и коры']],0,'Трахеиды — длинные тонкие клетки, сосуды — широкие и короткие.'),
+  K('Phloem consists of…','Флоэма состоит из…',[['sieve tube elements and companion cells','ситовидных трубок и клеток-спутниц'],['tracheids and vessels','трахеид и сосудов'],['root hairs','корневых волосков']],0,'Ситовидные трубки переносят сахарозу, клетки-спутницы им помогают.'),
+  K('A white rose stands in water with food colouring. After a few hours the petals change colour. Why?','Белая роза стоит в воде с пищевым красителем. Через несколько часов лепестки окрасились. Почему?',[['coloured water rose up the xylem','вода с красителем поднялась по ксилеме'],['the phloem made the dye','флоэма сделала краситель'],['the petals absorbed light','лепестки поглотили свет']],0,'Так видно, как вода идёт по стеблю вверх.'),
+  K('The circulatory system consists of…','Кровеносная система состоит из…',[['heart, blood and blood vessels','сердца, крови и сосудов'],['lungs and trachea','лёгких и трахеи'],['xylem and phloem','ксилемы и флоэмы']],0,'Сердце качает кровь, сосуды разносят её по телу.'),
+  K('In an open circulatory system, blood…','В незамкнутой кровеносной системе кровь…',[['is pumped into the body cavity','выливается в полость тела'],['always stays in vessels','всегда остаётся в сосудах'],['does not move','не движется']],0,'В замкнутой — кровь всё время течёт по сосудам.'),
+  K('Which animal has a closed circulatory system?','У какого животного замкнутая кровеносная система?',[['earthworm','дождевой червь'],['bee','пчела'],['snail','улитка']],0,'Кольчатые черви и все позвоночные — замкнутая система.'),
+  K('Which animal has an open circulatory system?','У какого животного незамкнутая кровеносная система?',[['bee','пчела'],['dog','собака'],['earthworm','дождевой червь']],0,'Членистоногие (насекомые, пауки, раки) — незамкнутая система.'),
+  K('Most molluscs have an open circulatory system. Which molluscs have a closed one?','У большинства моллюсков незамкнутая система. У каких моллюсков она замкнутая?',[['octopus and squid','осьминог и кальмар'],['snail','улитка'],['mussel','мидия']],0,'Осьминоги и кальмары — исключение.'),
+  K('How many parts (chambers) does a fish heart have?','Сколько частей (камер) у сердца рыбы?',['2','3','4','1'],0,'Одно предсердие и один желудочек.'),
+  K('The heart of amphibians has…','Сердце земноводных состоит из…',[['two atria and one ventricle (3 parts)','двух предсердий и одного желудочка (3 части)'],['one atrium and one ventricle','одного предсердия и одного желудочка'],['two atria and two ventricles','двух предсердий и двух желудочков']],0,'Так же у большинства рептилий.'),
+  K('Which animals have a four-chambered heart?','У каких животных четырёхкамерное сердце?',[['birds, mammals and crocodiles','у птиц, млекопитающих и крокодилов'],['fish','у рыб'],['frogs','у лягушек']],0,'Два предсердия и два желудочка. Крокодил — исключение среди рептилий.'),
+  K('Arteries carry blood…','Артерии несут кровь…',[['from the heart to the body','от сердца к телу'],['from the body to the heart','от тела к сердцу'],['only inside the lungs','только внутри лёгких']],0,'Вены несут кровь обратно к сердцу.'),
+  K('Which blood vessels connect arteries and veins?','Какие сосуды соединяют артерии и вены?',[['capillaries','капилляры'],['aorta','аорта'],['xylem','ксилема']],0,'Капилляры — самые маленькие сосуды.'),
+  K('Pulmonary circulation goes between…','Малый круг кровообращения идёт между…',[['the heart and the lungs','сердцем и лёгкими'],['the heart and the body','сердцем и телом'],['the lungs and the brain','лёгкими и мозгом']],0,'Большой круг (systemic) — между сердцем и телом.'),
+  K('Who discovered blood circulation in 1628?','Кто открыл кровообращение в 1628 году?',[['William Harvey','Уильям Гарвей'],['Carl Linnaeus','Карл Линней'],['Jan Ingenhousz','Ян Ингенхауз']],0,'Гарвей открыл кровообращение. Линней изучал растения, Ингенхауз — фотосинтез.')]},
+ {id:'3', en:'Leaf and photosynthesis (6.1–6.2)', ru:'Строение листа и фотосинтез', qs:[
+  K('Why are most leaves flat and wide?','Почему большинство листьев плоские и широкие?',[['to absorb more light','чтобы поглощать больше света'],['to store water','чтобы запасать воду'],['to be heavier','чтобы быть тяжелее']],0,'Большая площадь — больше света для фотосинтеза.'),
+  K('What is a stoma?','Что такое устьице (stoma)?',[['a pore for gas exchange','пора для газообмена'],['a green pigment','зелёный пигмент'],['a root zone','зона корня']],0,'Устьица открываются и закрываются замыкающими клетками.'),
+  K('Which cells open and close a stoma?','Какие клетки открывают и закрывают устьице?',[['guard cells','замыкающие клетки'],['palisade cells','столбчатые клетки'],['companion cells','клетки-спутницы']],0,'Guard cells окружают устьице.'),
+  K('Stomata are located in the…','Устьица находятся в…',[['epidermis','эпидермисе'],['root','корне'],['flower','цветке']],0,'Устьица — поры в эпидермисе листа (особенно в нижнем).'),
+  K('Why is the leaf epidermis colourless and transparent?','Почему эпидермис листа бесцветный и прозрачный?',[['to let light reach the cells inside','чтобы свет проходил к клеткам внутри'],['to make glucose','чтобы делать глюкозу'],['to carry water','чтобы проводить воду']],0,'Эпидермис защищает лист и пропускает свет к мезофиллу.'),
+  K('What does the waxy layer (cuticle) on a leaf do?','Что делает восковой слой (кутикула) на листе?',[['stops the leaf losing water','не даёт листу терять воду'],['absorbs light','поглощает свет'],['makes oxygen','делает кислород']],0,'Воск не пропускает воду.'),
+  K('The middle layer of the leaf with many chloroplasts is called…','Средний слой листа с множеством хлоропластов называется…',[['mesophyll','мезофилл'],['epidermis','эпидермис'],['cuticle','кутикула']],0,'Мезофилл бывает столбчатый (palisade) и губчатый (spongy).'),
+  K('Why does the spongy layer of a leaf have air spaces?','Зачем в губчатом слое листа воздушные полости?',[['so carbon dioxide can move through the leaf','чтобы углекислый газ проходил по листу'],['to store sugar','чтобы запасать сахар'],['to protect the leaf','чтобы защищать лист']],0,'Воздушные полости ещё и увеличивают поверхность газообмена.'),
+  K('What is the main function of leaf veins?','Какая главная функция жилок листа?',[['to carry water and nutrients','проводить воду и питательные вещества'],['to make chlorophyll','делать хлорофилл'],['gas exchange','газообмен']],0,'Внутри жилок — ксилема и флоэма.'),
+  K('Chlorophyll is located in the…','Хлорофилл находится в…',[['chloroplast','хлоропласте'],['nucleus','ядре'],['cell wall','клеточной стенке']],0,'Хлорофилл даёт растению зелёный цвет и поглощает свет.'),
+  K('Which word equation shows photosynthesis?','Какая схема показывает фотосинтез?',[['carbon dioxide + water + light → glucose + oxygen','углекислый газ + вода + свет → глюкоза + кислород'],['glucose + oxygen → carbon dioxide + water + energy','глюкоза + кислород → углекислый газ + вода + энергия'],['oxygen + water → glucose','кислород + вода → глюкоза']],0,'Вторая схема — это дыхание, обратный процесс.'),
+  K('Which are the products of photosynthesis?','Что получается при фотосинтезе?',[['glucose and oxygen','глюкоза и кислород'],['carbon dioxide and water','углекислый газ и вода'],['light and minerals','свет и минералы']],0,'Углекислый газ и вода — это то, что растение берёт.'),
+  K('During photosynthesis, a leaf takes carbon dioxide from…','При фотосинтезе лист берёт углекислый газ из…',[['the air','воздуха'],['the soil','почвы'],['the water in roots','воды в корнях']],0,'Через устьица. Воду растение берёт из почвы корнями.'),
+  K('Iodine solution is added to a leaf that has starch. What colour appears?','На лист, в котором есть крахмал, капнули раствор йода. Какой цвет появится?',[['dark blue or black','тёмно-синий или чёрный'],['yellow','жёлтый'],['red','красный']],0,'Так проверяют, был ли фотосинтез.'),
+  K('One leaf was covered with black paper and the plant was left in the sun. Iodine test: the covered leaf shows no starch. Why?','Один лист закрыли чёрной бумагой, растение поставили на солнце. Проба с йодом: в закрытом листе крахмала нет. Почему?',[['without light there is no photosynthesis','без света фотосинтеза нет'],['the paper ate the starch','бумага съела крахмал'],['iodine does not work on covered leaves','йод не действует на закрытые листья']],0,'Растение сначала держат в темноте 2–3 дня, чтобы старый крахмал израсходовался.'),
+  K('How does strong light affect the rate of photosynthesis?','Как сильный свет влияет на скорость фотосинтеза?',[['it is faster in strong light','при сильном свете быстрее'],['it stops','фотосинтез останавливается'],['no effect','не влияет']],0,'Мало света — медленнее, даже если воды и углекислого газа хватает. Слишком низкая или высокая температура тоже замедляет.'),
+  K('Which organisms can do photosynthesis?','Какие организмы способны к фотосинтезу?',[['algae, mosses and cacti','водоросли, мхи и кактусы'],['mushrooms','грибы'],['amoeba and frogs','амёбы и лягушки']],0,'У них есть хлорофилл. Грибы и животные фотосинтезировать не могут.'),
+  K('Van Helmont grew a tree for 5 years: it gained a lot of mass, but the soil lost only 57 g. What did he prove?','Ван Гельмонт растил дерево 5 лет: оно сильно потяжелело, а почва потеряла всего 57 г. Что он доказал?',[['the plant’s mass does not come from the soil','масса растения берётся не из почвы'],['plants eat soil','растения едят почву'],['trees do not grow','деревья не растут']],0,'Растение строит себя в основном из воды и углекислого газа воздуха.')]},
+ {id:'4', en:'Importance of respiration and respiration in plants (7.1–7.2)', ru:'Значение дыхания, дыхание растений', qs:[
+  K('Why do living organisms need to breathe?','Зачем живым организмам дышать?',[['to release energy from food','чтобы получать энергию из пищи'],['to make food','чтобы делать пищу'],['to grow roots','чтобы расти корням']],0,'Энергия из пищи высвобождается в виде молекул АТФ.'),
+  K('ATP is…','АТФ — это…',[['the energy currency of the cell','«энергетическая валюта» клетки'],['a type of sugar from plants','сахар из растений'],['a respiratory organ','орган дыхания']],0,'Все организмы используют АТФ для жизни.'),
+  K('Aerobic respiration…','Аэробное дыхание…',[['needs oxygen','нуждается в кислороде'],['does not need oxygen','обходится без кислорода'],['happens only in plants','бывает только у растений']],0,'Anaerobic — без кислорода.'),
+  K('Which organisms can live without oxygen (anaerobic)?','Какие организмы могут жить без кислорода (анаэробы)?',[['some bacteria, fungi and protists','некоторые бактерии, грибы и простейшие'],['cats','кошки'],['trees','деревья']],0,'Растения, животные и большинство грибов — аэробы.'),
+  K('Cellular respiration is…','Клеточное дыхание — это…',[['releasing energy from food (glucose) in cells','выделение энергии из пищи (глюкозы) в клетках'],['breathing air into the lungs','вдох воздуха в лёгкие'],['making glucose','создание глюкозы']],0,'Вдох и выдох — это внешнее дыхание.'),
+  K('Which word equation shows respiration?','Какая схема показывает дыхание?',[['glucose + oxygen → carbon dioxide + water + energy','глюкоза + кислород → углекислый газ + вода + энергия'],['carbon dioxide + water + light → glucose + oxygen','углекислый газ + вода + свет → глюкоза + кислород'],['oxygen → glucose','кислород → глюкоза']],0,'Это обратный фотосинтезу процесс.'),
+  K('Which is a poikilothermic (cold-blooded) animal?','Какое животное холоднокровное (пойкилотермное)?',[['frog','лягушка'],['bird','птица'],['tiger','тигр']],0,'Рептилии, земноводные и рыбы — температура тела зависит от среды.'),
+  K('Homeothermic (warm-blooded) animals are…','Теплокровные (гомойотермные) животные — это…',[['birds and mammals','птицы и млекопитающие'],['fish and frogs','рыбы и лягушки'],['snakes and lizards','змеи и ящерицы']],0,'Их температура постоянна, например у человека 36,6 °C.'),
+  K('Why do homeothermic animals need more energy?','Почему теплокровным нужно больше энергии?',[['they keep a constant body temperature','они поддерживают постоянную температуру тела'],['they are bigger','они крупнее'],['they do not breathe','они не дышат']],0,'Они постоянно тратят тепло, чтобы температура не менялась.'),
+  K('In plants, external respiration (gas exchange) happens through…','У растений газообмен идёт через…',[['stomata and lenticels','устьица и чечевички'],['lungs','лёгкие'],['gills','жабры']],0,'Чечевички — тёмные чёрточки на берёзе или точки на груше.'),
+  K('What gases does a plant exchange at night?','Какими газами растение обменивается ночью?',[['takes in oxygen, releases carbon dioxide','поглощает кислород, выделяет углекислый газ'],['takes in carbon dioxide, releases oxygen','поглощает углекислый газ, выделяет кислород'],['no gas exchange','газообмена нет']],0,'Ночью нет света — нет фотосинтеза, остаётся только дыхание.'),
+  K('Germinating seeds are put in a closed jar. After several hours the temperature rises. Why?','Прорастающие семена закрыли в банке. Через несколько часов температура поднялась. Почему?',[['breathing seeds give off heat','дышащие семена выделяют тепло'],['the jar absorbs light','банка поглощает свет'],['seeds do photosynthesis','семена фотосинтезируют']],0,'При дыхании выделяется энергия, часть её — тепло.'),
+  K('A plant and a mouse were placed together in one closed container with light. Both survived. Why?','Растение и мышь посадили вместе в закрытый сосуд на свету. Оба выжили. Почему?',[['the plant gives oxygen to the mouse, the mouse gives CO₂ to the plant','растение даёт мыши кислород, мышь растению — углекислый газ'],['the mouse eats the plant','мышь ест растение'],['they do not need gases','им не нужны газы']],0,'Мышь одна в закрытом сосуде гибнет без кислорода.'),
+  K('What is the main source of energy for plants?','Главный источник энергии для растений?',[['the Sun','Солнце'],['minerals','минералы'],['water','вода']],0,'Солнечный свет нужен для фотосинтеза: растение превращает энергию света в энергию глюкозы.')]},
+ {id:'5', en:'Animal and human respiration (7.3–7.4)', ru:'Дыхание животных и человека', qs:[
+  K('In animals, oxygen and carbon dioxide are exchanged by…','У животных кислород и углекислый газ обмениваются путём…',[['diffusion','диффузии'],['photosynthesis','фотосинтеза'],['digestion','пищеварения']],0,'Диффузия — переход молекул туда, где их меньше.'),
+  K('Why must respiratory organs be moist?','Почему органы дыхания должны быть влажными?',[['gases pass by diffusion through a moist surface','газы проходят диффузией через влажную поверхность'],['to keep them cold','чтобы охлаждать'],['to make sounds','чтобы издавать звуки']],0,'Газы сначала растворяются во влаге, потом проходят в кровь.'),
+  K('Which animals have no special respiratory organs?','У каких животных нет специальных органов дыхания?',[['sponges, cnidarians and flatworms','губки, кишечнополостные и плоские черви'],['fish','рыбы'],['birds','птицы']],0,'Газообмен идёт прямо через поверхность тела.'),
+  K('Fish breathe with…','Рыбы дышат…',[['gills','жабрами'],['lungs','лёгкими'],['trachea','трахеями']],0,'Сосуды в жабрах берут кислород из воды.'),
+  K('Insects breathe through…','Насекомые дышат через…',[['tubes called trachea (air enters through spiracles)','трубочки-трахеи (воздух входит через дыхальца)'],['gills','жабры'],['lungs','лёгкие']],0,'Трахеи разветвляются и несут кислород прямо к клеткам.'),
+  K('Amphibians (frogs) breathe through…','Земноводные (лягушки) дышат…',[['skin and lungs','кожей и лёгкими'],['gills only','только жабрами'],['trachea','трахеями']],0,'Кожа у них тонкая и влажная.'),
+  K('Why do whales and dolphins come up to the surface?','Почему киты и дельфины всплывают на поверхность?',[['they are mammals with lungs, not gills','это млекопитающие с лёгкими, а не жабрами'],['to catch fish','чтобы ловить рыбу'],['to get warm','чтобы погреться']],0,'Под водой они дышать не могут.'),
+  K('Which animal uses lungs for gas exchange?','Какое животное дышит лёгкими?',[['eagle','орёл'],['bee','пчела'],['jellyfish','медуза']],0,'Рептилии, птицы и млекопитающие дышат лёгкими.'),
+  K('What does the nasal cavity do with air?','Что носовая полость делает с воздухом?',[['warms, moistens and filters it','согревает, увлажняет и очищает'],['exchanges gases','обменивает газы'],['makes sounds','издаёт звуки']],0,'Пыль и микробы задерживаются в носу.'),
+  K('Which organ contains the vocal cords and makes sounds?','В каком органе голосовые связки, который издаёт звуки?',[['larynx','гортань'],['pharynx','глотка'],['bronchi','бронхи']],0,'Гортань — в верхней части трахеи.'),
+  K('Put the airway in order: nose → …','Расставь путь воздуха: нос → …',[['pharynx → larynx → trachea → bronchi → bronchioles → alveoli','глотка → гортань → трахея → бронхи → бронхиолы → альвеолы'],['trachea → pharynx → alveoli → bronchi','трахея → глотка → альвеолы → бронхи'],['larynx → alveoli → trachea → bronchi','гортань → альвеолы → трахея → бронхи']],0,'Альвеолы — в самом конце бронхиол.'),
+  K('Where does gas exchange take place in the lungs?','Где в лёгких происходит газообмен?',[['in the alveoli','в альвеолах'],['in the trachea','в трахее'],['in the larynx','в гортани']],0,'Альвеолы окружены капиллярами: кислород уходит в кровь, углекислый газ — в лёгкие.'),
+  K('In the blood, oxygen is carried by…','В крови кислород переносит…',[['haemoglobin in red blood cells','гемоглобин в красных кровяных клетках'],['chlorophyll','хлорофилл'],['ATP','АТФ']],0,'Гемоглобин доставляет кислород ко всем органам.'),
+  K('What happens to the diaphragm when you breathe in?','Что происходит с диафрагмой при вдохе?',[['it moves down and the chest gets bigger','опускается, грудная клетка увеличивается'],['it moves up','поднимается'],['nothing','ничего']],0,'Давление в лёгких падает, и воздух входит. При выдохе диафрагма поднимается.'),
+  K('Which tube carries air from the larynx to the bronchi?','Какая трубка несёт воздух от гортани к бронхам?',[['trachea','трахея'],['oesophagus','пищевод'],['alveoli','альвеолы']],0,'Трахея делится на два бронха.')]},
+ {id:'6', en:'Diseases of the respiratory system (7.5)', ru:'Болезни органов дыхания', qs:[
+  K('Asthma is…','Астма — это…',[['a disease where bronchioles swell and narrow, making breathing hard','болезнь, при которой бронхиолы отекают и сужаются, трудно дышать'],['a viral infection with fever','вирусная инфекция с температурой'],['uncontrolled growth of cells','неконтролируемый рост клеток']],0,'Часто это результат аллергии.'),
+  K('What often causes asthma attacks?','Что часто вызывает приступы астмы?',[['allergy to dust, animal hair or pollen','аллергия на пыль, шерсть животных, пыльцу'],['eating vegetables','овощи'],['drinking water','питьё воды']],0,'Поэтому аллергия часто весной и летом, когда цветут растения.'),
+  K('Why do people with asthma use an inhaler (aerosol)?','Зачем людям с астмой ингалятор (аэрозоль)?',[['it quickly widens the bronchioles','он быстро расширяет бронхиолы'],['it kills viruses','убивает вирусы'],['it makes the lungs bigger','увеличивает лёгкие']],0,'Лекарство сразу попадает в бронхиолы.'),
+  K('What is the main cause of lung cancer?','Главная причина рака лёгких?',[['smoking','курение'],['flu','грипп'],['cold weather','холодная погода']],0,'Рак — неконтролируемый рост клеток.'),
+  K('Lung cancer is…','Рак лёгких — это…',[['uncontrolled growth of cells in the lungs','неконтролируемый рост клеток в лёгких'],['a bacterial infection','бактериальная инфекция'],['an allergy','аллергия']],0,'Клетки с повреждённой генетической информацией делятся без остановки.'),
+  K('What causes tuberculosis?','Что вызывает туберкулёз?',[['bacteria (Mycobacterium tuberculosis)','бактерия (микобактерия туберкулёза)'],['a virus','вирус'],['smoking only','только курение']],0,'Лечат антибиотиками.'),
+  K('How does tuberculosis spread?','Как передаётся туберкулёз?',[['through the air when a sick person coughs, sneezes or talks','по воздуху, когда больной кашляет, чихает, говорит'],['through food only','только через еду'],['it does not spread','не передаётся']],0,'Это инфекционная болезнь.'),
+  K('Influenza (flu) is caused by…','Грипп вызывает…',[['a virus','вирус'],['bacteria','бактерия'],['dust','пыль']],0,'Симптомы: температура, слабость, головная боль, кашель, насморк.'),
+  K('Why do people get a flu vaccine every year?','Почему прививку от гриппа делают каждый год?',[['the flu virus keeps changing (mutating)','вирус гриппа постоянно меняется (мутирует)'],['vaccines become old','вакцины стареют'],['to cure asthma','чтобы вылечить астму']],0,'Иммунитет не узнаёт новый вариант вируса.'),
+  K('Bronchitis is…','Бронхит — это…',[['inflammation of the bronchi','воспаление бронхов'],['a disease of the heart','болезнь сердца'],['a lung cancer','рак лёгких']],0,'Обычно из-за инфекции, появляется кашель.'),
+  K('Tuberculosis is a … infection, influenza is a … infection.','Туберкулёз — … инфекция, грипп — … инфекция.',[['bacterial; viral','бактериальная; вирусная'],['viral; bacterial','вирусная; бактериальная'],['viral; viral','вирусная; вирусная']],0,'Туберкулёз — бактерия, грипп — вирус.'),
+  K('COVID-19 is caused by…','COVID-19 вызывает…',[['the coronavirus SARS-CoV-2','коронавирус SARS-CoV-2'],['tuberculosis bacteria','туберкулёзная палочка'],['pollen','пыльца']],0,'Симптомы: температура, сухой кашель, усталость, иногда потеря вкуса и запаха.'),
+  K('Which is a way to prevent lung infections?','Как защититься от инфекций лёгких?',[['wash hands often and wear a mask','часто мыть руки и носить маску'],['share towels with a sick person','пользоваться одним полотенцем с больным'],['smoke','курить']],0,'Ещё: не пользоваться посудой больного, держаться подальше от очагов болезни.'),
+  K('Why wear a mask during a flu epidemic?','Зачем носить маску во время эпидемии гриппа?',[['the virus spreads through the air','вирус передаётся по воздуху'],['to keep warm','чтобы было тепло'],['to stop allergy to food','чтобы не было пищевой аллергии']],0,'Маска задерживает капельки при кашле и чихании.')]}
+];
+const CHEAT = [
+ ['5','Транспорт',['Корень: чехлик → зона деления → зона роста → зона всасывания (волоски) → зона проведения. Слои: эпидермис, кора, центральный цилиндр.','Стебель: пробка, флоэма (кора), камбий (рост в толщину), заболонь, ядро. <b>Ксилема</b> — вода вверх (трахеиды, сосуды). <b>Флоэма</b> — сахара (ситовидные трубки, клетки-спутницы).','Незамкнутая система: моллюски, членистоногие. Замкнутая: кольчатые черви, позвоночные, осьминог. Сердце: рыбы 2, земноводные и рептилии 3, птицы, звери, крокодил 4. Артерии — от сердца, вены — к сердцу, капилляры между ними.']],
+ ['6','Питание',['Лист: эпидермис (прозрачный, устьица, замыкающие клетки, воск), мезофилл (столбчатый и губчатый, хлоропласты), жилки (ксилема и флоэма).','<b>CO₂ + вода + свет → глюкоза + кислород.</b> Йод + крахмал → тёмно-синий.']],
+ ['7','Дыхание',['<b>Глюкоза + кислород → CO₂ + вода + энергия (АТФ).</b> Аэробное — с кислородом, анаэробное — без. Холоднокровные: рыбы, земноводные, рептилии. Теплокровные: птицы, звери.','Губки, кишечнополостные — через тело; рыбы — жабры; насекомые — трахеи; лягушка — кожа и лёгкие; остальные — лёгкие.','Нос → глотка → гортань (голос) → трахея → бронхи → бронхиолы → альвеолы (газообмен). Вдох — диафрагма вниз.','Астма — аллергия, сужение бронхиол. Рак — курение. Туберкулёз — бактерия. Грипп, COVID — вирус.']]
+];
+
+/* ---------- STATE ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+                set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let showRu = store.get('arsenBioSoch57_ru', true);
+let run = null;
+const praise = ['Отлично, Арсен!','В точку!','Так держать!','Биолог растёт!','Верно!','Чётко!'];
+const oops   = ['Почти! Запомни:','Не беда, разберём:','Тут ловушка:','Смотри, как правильно:'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function show(id){ ['home','quiz','results','cheat'].forEach(s=> $('#'+s).hidden = s!==id); window.scrollTo({top:0}); }
+
+/* ---------- HOME ---------- */
+/* ---------- ПУТЬ ДО 100% ---------- */
+const FINALS_NEED = 3;
+const qKey = q => q.en;
+const ALLQ = () => LEVELS.flatMap(l=>l.qs.map(q=>({...q,lvl:l.id})));
+const getPath = () => { const p = store.get('arsenBioSoch57_path', {}); p.parts=p.parts||{}; p.finals=p.finals||[]; p.seen=p.seen||[]; return p; };
+const stamp = () => { const d=new Date(); const z=n=>String(n).padStart(2,'0'); return `${z(d.getDate())}.${z(d.getMonth()+1)} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+const partsDone = p => LEVELS.every(l=>p.parts[l.id]);
+const allDone = p => partsDone(p) && p.finals.length>=FINALS_NEED && p.seen.length>=ALLQ().length;
+function startFinal(){
+  const p = getPath(), seen = new Set(p.seen), all = ALLQ();
+  const fresh = shuffle(all.filter(q=>!seen.has(qKey(q)))), old = shuffle(all.filter(q=>seen.has(qKey(q))));
+  startRun({name:'Пробный СОЧ', key:'final', qs:shuffle(fresh.concat(old).slice(0,32)), noShuffle:true});
+}
+function renderPath(){
+  const p = getPath(), total = ALLQ().length, seenN = Math.min(p.seen.length,total);
+  const steps = LEVELS.map(l=>({ok:!!p.parts[l.id], t:`Часть ${l.id} «${l.en}» на 100%`, d:p.parts[l.id]}));
+  for(let i=0;i<FINALS_NEED;i++) steps.push({ok:!!p.finals[i], t:`Пробный СОЧ № ${i+1} на 100%`, d:p.finals[i]});
+  steps.push({ok:seenN>=total, t:`Каждый вопрос верно отвечен в пробных СОЧ`, d:`${seenN} из ${total}`, cnt:1});
+  const n = steps.filter(x=>x.ok).length, win = allDone(p);
+  $('#path').innerHTML = `<div class="path${win?' win':''}">
+    ${win?`<div class="win-t">Готов к СОЧ! ✓</div><p class="sub">Всё пройдено на 100%. Покажи этот экран маме.</p>`:
+      `<h2>Задание от мамы: всё на 100%</h2><p class="sub">Засчитывается только полное прохождение без единой ошибки. «Повторить ошибки» помогает выучить, но в зачёт не идёт — потом пройди часть заново целиком.</p>`}
+    <div class="pbar"><i style="width:${Math.round(n/steps.length*100)}%"></i></div><div class="label">${n} из ${steps.length}</div>
+    <ol style="margin-top:10px">${steps.map(x=>`<li class="${x.ok?'ok':''}"><span class="ck">${x.ok?'✓':''}</span><span>${esc(x.t)}${x.d?`<small>${x.cnt?'':'пройдено '}${esc(x.d)}</small>`:''}</span></li>`).join('')}</ol></div>`;
+}
+
+function renderHome(){
+  renderPath();
+  const best = store.get('arsenBioSoch57_best', {});
+  const total = LEVELS.reduce((n,l)=>n+l.qs.length,0);
+  $('#totalQ').textContent = total + ' заданий';
+  const el = $('#levels'); el.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b = document.createElement('button'); b.className='lvl'; b.type='button';
+    const bs = best[l.id];
+    b.innerHTML = `<span class="code">${esc(l.id)}</span><span class="t">${esc(l.en)}</span><span class="r">${esc(l.ru)}</span>
+      <span class="meta"><span>${l.qs.length} заданий</span>${bs!=null?`<span class="best">рекорд ${bs}%</span>`:'<span>не пройдено</span>'}</span>`;
+    b.onclick = ()=> startRun({name:l.id+' · '+l.en, key:l.id, qs:l.qs.map(q=>({...q,lvl:l.id}))});
+    el.appendChild(b);
+  });
+  const boss = document.createElement('button'); boss.className='boss'; boss.type='button';
+  const bb = best['final'];
+  boss.innerHTML = `<span class="code">СОЧ</span><span class="grow"><span class="t">Пробный СОЧ</span><br>
+    <span class="r">32 случайных задания из всех частей. ${bb!=null?'Рекорд: '+bb+'%':'Пройди после всех частей.'}</span></span>
+    <span class="btn" style="background:var(--flame);border-color:var(--flame);color:#fff">Начать</span>`;
+  const pp = getPath(), unlocked = partsDone(pp);
+  if(!unlocked){ boss.classList.add('locked'); boss.querySelector('.r').textContent = 'Откроется, когда все 6 частей пройдены на 100%.'; }
+  else boss.querySelector('.r').textContent = `32 случайных задания, сначала те, что ещё не попадались. Нужно ${FINALS_NEED} раза на 100%: сделано ${Math.min(pp.finals.length,FINALS_NEED)}.`;
+  boss.onclick = ()=>{ if(!partsDone(getPath())){ alertBox(); return; } startFinal(); };
+  el.appendChild(boss);
+  
+}
+
+/* ---------- QUIZ ---------- */
+function startRun(cfg){
+  run = {...cfg, qs: cfg.noShuffle ? cfg.qs : shuffle(cfg.qs), i:0, score:0, streak:0, bestStreak:0, xp:0, wrong:[]};
+  $('#qLevelName').textContent = run.name;
+  show('quiz'); renderQ();
+}
+function ruLine(t){ return showRu && t ? `<p class="qru">${esc(t)}</p>` : ''; }
+function renderQ(){
+  const q = run.qs[run.i], n = run.qs.length;
+  $('#qCount').textContent = (run.i+1)+'/'+n;
+  $('#qBar').style.width = (run.i/n*100)+'%';
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  const card = $('#qCard'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  const tag = `<div class="qtag"><span class="label">Часть ${esc(q.lvl)}</span><span class="label">${q.t==='sort'?'распредели':'выбери ответ'}</span></div>`;
+  if(q.t==='sort') return renderSort(q, card, tag);
+  let opts = q.o.map((o,idx)=>({o,idx}));
+  if(!q.fixed) opts = shuffle(opts);
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="opts">${opts.map((x,k)=>`<button type="button" class="opt" data-idx="${x.idx}"><span class="k">${'ABCDE'[k]}</span><span class="ot">${esc(x.o[0])}${showRu?`<small>${esc(x.o[1])}</small>`:''}</span></button>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint">Клавиши 1–${opts.length} для ответа, Enter — дальше</span><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=> b.onclick = ()=> answerMC(q, +b.dataset.idx));
+  $('#nextBtn').onclick = next;
+}
+function answerMC(q, idx){
+  const ok = idx===q.a;
+  $('#qCard').querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true; const i=+b.dataset.idx;
+    if(i===q.a) b.classList.add('correct'); else if(i===idx) b.classList.add('wrong');
+  });
+  grade(q, ok, q.o[q.a][0] + (q.o[q.a][1]!==q.o[q.a][0] ? ' — '+q.o[q.a][1] : ''));
+}
+function renderSort(q, card, tag){
+  const items = shuffle(q.items.map((it,k)=>({it,k})));
+  card.innerHTML = tag + `<p class="qen">${esc(q.en)}</p>${ruLine(q.ru)}
+    <div class="sort">${items.map(x=>`<div class="srow" data-k="${x.k}"><span class="it">${esc(x.it[0])}${showRu?`<small>${esc(x.it[1])}</small>`:''}</span>
+      <span class="seg" role="group">${q.cats.map((c,ci)=>`<button type="button" data-c="${ci}" title="${esc(c[1])}">${esc(c[0])}</button>`).join('')}</span></div>`).join('')}</div>
+    <div id="fbBox"></div>
+    <div class="qactions"><span class="hint" id="sortHint">Выбери вариант для каждой строки</span>
+      <span style="display:flex;gap:10px"><button class="btn primary" id="checkBtn" type="button" disabled>Проверить</button><button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button></span></div>`;
+  const choice = {};
+  card.querySelectorAll('.srow').forEach(row=>{
+    row.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=>{
+      if(row.dataset.done) return;
+      row.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      choice[row.dataset.k] = +b.dataset.c;
+      $('#checkBtn').disabled = Object.keys(choice).length < q.items.length;
+    });
+  });
+  $('#checkBtn').onclick = ()=>{
+    let right=0;
+    card.querySelectorAll('.srow').forEach(row=>{
+      row.dataset.done='1'; const it=q.items[+row.dataset.k]; const good = choice[row.dataset.k]===it[2];
+      row.classList.add(good?'ok':'no'); if(good) right++;
+      else row.insertAdjacentHTML('beforeend', `<span class="fix">Правильно: ${esc(q.cats[it[2]][0])}</span>`);
+      row.querySelectorAll('.seg button').forEach(x=>x.disabled=true);
+    });
+    $('#checkBtn').hidden = true;
+    const ok = right===q.items.length;
+    grade(q, ok, q.items.map(it=>it[0]+' → '+q.cats[it[2]][0]).join('; '), `${right} из ${q.items.length} верно. `);
+  };
+  $('#nextBtn').onclick = next;
+}
+function grade(q, ok, correctText, prefix=''){
+  if(ok){ run.score++; run.streak++; run.bestStreak=Math.max(run.bestStreak,run.streak); run.xp += 10 + Math.min(run.streak,5)*2; }
+  else { run.streak=0; run.wrong.push({q, correctText}); }
+  const st = $('#qStreak'); st.hidden = run.streak<2; st.textContent = 'серия ×'+run.streak;
+  $('#fbBox').innerHTML = `<div class="fb ${ok?'good':'bad'}"><span class="v">${ok?pick(praise):pick(oops)}</span>
+    <p>${esc(prefix)}${esc(q.ex)}</p>${q.term?`<span class="term">${esc(q.term)}</span>`:''}</div>`;
+  const nb = $('#nextBtn'); nb.hidden=false; nb.textContent = run.i===run.qs.length-1 ? 'Результат →' : 'Дальше →'; nb.focus({preventScroll:true});
+}
+function next(){ run.i++; if(run.i>=run.qs.length) return finish(); renderQ(); }
+
+document.addEventListener('keydown', e=>{
+  if($('#quiz').hidden) return;
+  const nb = $('#nextBtn');
+  if(e.key==='Enter' && nb && !nb.hidden){ e.preventDefault(); next(); return; }
+  const n = parseInt(e.key,10);
+  if(n>=1){ const b = $('#qCard').querySelectorAll('.opt')[n-1]; if(b && !b.disabled) b.click(); }
+});
+
+/* ---------- RESULTS ---------- */
+function finish(){
+  const n = run.qs.length, pct = Math.round(run.score/n*100);
+  const mark = pct>=85?5:pct>=65?4:pct>=40?3:2;
+  $('#qBar').style.width='100%';
+  const best = store.get('arsenBioSoch57_best', {});
+  const isRecord = best[run.key]==null || pct>best[run.key];
+  if(!run.isRetry && isRecord){ best[run.key]=pct; store.set('arsenBioSoch57_best', best); }
+  let credit = '';
+  if(!run.isRetry){ const p = getPath();
+    if(run.key==='final'){ const bad=new Set(run.wrong.map(w=>qKey(w.q))); run.qs.forEach(q=>{ const k=qKey(q); if(!bad.has(k)&&!p.seen.includes(k)) p.seen.push(k); });
+      if(pct===100){ p.finals.push(stamp()); credit = `Засчитано: пробный СОЧ ${Math.min(p.finals.length,FINALS_NEED)} из ${FINALS_NEED}.`; } }
+    else if(pct===100 && !p.parts[run.key]){ p.parts[run.key]=stamp(); credit='Часть засчитана!'; }
+    else if(pct===100) credit='Часть уже засчитана раньше.';
+    store.set('arsenBioSoch57_path', p);
+    if(allDone(p)) credit = 'Всё пройдено на 100%. Ты готов к СОЧ! Покажи маме главный экран.'; }
+  $('#rMark').textContent = mark; $('#rPct').textContent = pct+'%';
+  $('#rLevel').textContent = run.name;
+  $('#rTitle').textContent = mark===5?'Дария, это уровень пятёрки!':mark===4?'Хороший результат, почти пятёрка':mark===3?'Есть база, но надо подтянуть':'Пора повторить главу ещё раз';
+  $('#rMsg').textContent = run.isRetry ? (run.wrong.length ? 'Ещё есть ошибки — повтори их ещё раз.' : 'Ошибки исправлены! Теперь нажми «Пройти заново» — в зачёт идёт только полное прохождение на 100%.')
+    : run.wrong.length ? 'Для зачёта нужно 100%. Прочитай ошибки ниже, нажми «Повторить ошибки», а потом «Пройти заново».' : (credit || 'Ни одной ошибки!');
+  $('#rNums').innerHTML = `<span class="pill">${run.score} из ${n} верно</span><span class="pill">+${run.xp} XP</span><span class="pill streak">лучшая серия ×${run.bestStreak}</span>${(!run.isRetry && isRecord)?'<span class="pill" style="border-color:var(--good);color:var(--good)">новый рекорд</span>':''}`;
+  $('#mistWrap').hidden = !run.wrong.length; $('#retryMist').hidden = !run.wrong.length;
+  $('#mistList').innerHTML = run.wrong.map(w=>`<div class="mi"><div class="label">Часть ${esc(w.q.lvl)}</div><div class="q">${esc(w.q.en)}</div>
+    ${showRu&&w.q.ru?`<div class="e">${esc(w.q.ru)}</div>`:''}<div class="a">✓ ${esc(w.correctText)}</div><div class="e">${esc(w.q.ex)}</div></div>`).join('');
+  show('results');
+}
+$('#retryMist').onclick = ()=>{ const qs = run.wrong.map(w=>w.q); const name=run.name; const key=run.key; startRun({name:'Работа над ошибками · '+name, key, qs}); run.isRetry=true; };
+$('#retryAll').onclick = ()=>{ const base = run.key==='final' ? null : LEVELS.find(l=>l.id===run.key);
+  if(base) startRun({name:base.id+' · '+base.en, key:base.id, qs:base.qs.map(q=>({...q,lvl:base.id}))});
+  else startFinal(); };
+$('#toHome').onclick = ()=>{ renderHome(); show('home'); };
+$('#quitBtn').onclick = ()=>{ renderHome(); show('home'); };
+
+/* ---------- CHEAT SHEET ---------- */
+$('#cheatBody').innerHTML = CHEAT.map(([code,title,pts])=>`<div class="cs"><h3><span class="code">${code}</span>${esc(title)}</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+$('#openCheat').onclick = ()=> show('cheat');
+$('#cheatBack').onclick = ()=> show('home');
+
+
+function alertBox(){ const r=document.querySelector('#levels .boss .r'); if(r){ r.textContent='Сначала пройди все 6 частей на 100% — список выше.'; r.style.fontWeight='700'; } }
+$('#ruToggle').checked = showRu;
+$('#ruToggle').onchange = e=>{ showRu = e.target.checked; store.set('arsenBioSoch57_ru', showRu); };
+renderHome();
+</script>
