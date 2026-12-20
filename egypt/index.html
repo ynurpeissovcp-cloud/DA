@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Египет 21–28.12 · чек-лист семьи</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Unbounded:wght@500&display=swap">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d1b16;--muted:#6b6457;--line:#e3dccd;--sea:#0f7c8c;--sand:#e8a33d;--ok:#2f8a4a;--okbg:#e6f4ea;--warn:#b5452a;--warnbg:#fbece7}
+@media (prefers-color-scheme:dark){:root{--bg:#12110e;--card:#1d1b17;--ink:#efe9dd;--muted:#a59d8e;--line:#332f28;--sea:#4fc3d4;--sand:#f0b75c;--ok:#6fcf8a;--okbg:#1b2a1f;--warn:#ff9a7d;--warnbg:#2d1b16;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Golos Text",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 90px}
+header h1{font-family:Unbounded,system-ui,sans-serif;font-weight:500;font-size:22px;margin:0}
+header p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.count{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.count b{font-size:22px;color:var(--sea)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;position:sticky;top:0;z-index:3;background:var(--bg);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Golos Text",sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.tabs .n{font-weight:400;opacity:.8;margin-left:4px;font-size:13px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+label.it{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-top:1px solid var(--line);cursor:pointer}
+label.it:first-child{border-top:0}
+label.it input{appearance:none;flex:0 0 26px;width:26px;height:26px;border:2px solid var(--muted);border-radius:8px;margin:0;display:grid;place-items:center;cursor:pointer}
+label.it input:checked{background:var(--ok);border-color:var(--ok)}
+label.it input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+label.it .t{flex:1}
+label.it small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+label.it.done .t>span{text-decoration:line-through;color:var(--muted)}
+.new{display:inline-block;font-size:11px;font-weight:700;background:var(--warnbg);color:var(--warn);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.note{background:var(--okbg);border-radius:14px;padding:12px 14px;font-size:15px;margin:10px 0}
+.note.w{background:var(--warnbg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:4px 0;font-size:15px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:3px 0}
+.row span:first-child{color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.tl li:first-child{border-top:0}
+.tl b{flex:0 0 58px;color:var(--sea)}
+a.tel{color:var(--sea);font-weight:600;text-decoration:none}
+.send{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);display:flex;justify-content:center;z-index:4}
+.send button{width:100%;max-width:532px;border:0;border-radius:14px;background:#25d366;color:#fff;font:700 16px "Golos Text",sans-serif;padding:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 12px;font:14px "Golos Text",sans-serif;margin-top:14px;cursor:pointer}
+footer{color:var(--muted);font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🌴 Египет · 21–28 декабря</h1>
+  <p>Шарм-эль-Шейх · Rixos Radamis · чек-лист семьи</p>
+</header>
+
+<div class="count" id="countdown"></div>
+
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<main id="view"></main>
+
+<footer>
+  Галочки сохраняются на вашем телефоне. Чтобы семья видела, что вы готовы, нажмите зелёную кнопку внизу — отчёт уйдёт в WhatsApp.
+  <br><button class="reset" id="reset">Сбросить галочки на этой вкладке</button>
+</footer>
+</div>
+<div class="send" id="sendWrap"><button id="send">Отправить отчёт в WhatsApp</button></div>
+
+<script>
+const DATA = {
+  home: {
+    title: "Дом", icon: "🏠",
+    intro: "Перед выходом в 03:45. Делаем все вместе.",
+    groups: [
+      ["Сегодня вечером", [
+        ["Вынести мусор"],
+        ["Убрать из холодильника всё, что испортится за неделю"],
+        ["Полить цветы / попросить кого-то заходить", "Оставить ключ родственникам или соседям"],
+        ["Поставить будильники на 03:00", "Два будильника на двух телефонах"],
+        ["Собранные чемоданы взвесить", "Не больше 23 кг каждый, ручная кладь — до 8 кг"],
+      ]],
+      ["Перед выходом", [
+        ["Выключить из розеток технику", "Утюг, чайник, обогреватели, зарядки"],
+        ["Перекрыть воду", "Краны или общий вентиль"],
+        ["Проверить плиту и газ"],
+        ["Закрыть окна и балкон"],
+        ["Отопление не выключать", "В Алматы зима — трубы не должны замёрзнуть"],
+        ["Тёплые куртки — на себя", "Улетаем ночью в мороз, прилетаем 28.12 в 22:20 тоже в мороз"],
+        ["Закрыть дверь, ключи от дома — у папы"],
+      ]],
+    ]
+  },
+  yernar: {
+    title: "Папа", icon: "👨",
+    intro: "Документы, деньги, дорога.",
+    groups: [
+      ["Документы", [
+        ["4 загранпаспорта", "Срок действия у всех — больше 6 месяцев после въезда"],
+        ["Свидетельства о рождении Дарии и Арсена (оригиналы)", "Детям до 21 года — только с родителями, могут спросить"],
+        ["Удостоверения личности", "За границей не нужны, но пусть будут"],
+        ["Распечатка ваучера и страховки"],
+        ["Копии паспортов — отдельно от оригиналов"],
+        ["Билеты, ваучер, страховка, договор — в телефоне офлайн"],
+        ["Исправить опечатку в ваучере: NURPPEISSOV", "Написать агенту, получить исправленный ваучер", true],
+      ]],
+      ["Деньги и связь", [
+        ["Доллары наличными", "Только новые целые купюры — старые и мятые в Египте не берут"],
+        ["Мелкие купюры по 1 и 5 $", "Чаевые носильщикам, горничной, официантам"],
+        ["2–3 банковские карты разных банков"],
+        ["eSIM для Египта установлена и проверена"],
+        ["Казахстанская SIM остаётся включённой", "Чтобы приходили SMS-коды банков", true],
+        ["Бизнес-зал: сколько проходов по картам на 4 человек", "Гостевые проходы часто платные", true],
+        ["Офлайн-карта Шарм-эль-Шейха в Google Maps", "", true],
+        ["Ручка для миграционной карты", "", true],
+      ]],
+      ["Дорога", [
+        ["Такси на 03:45 — минивэн", "4 человека и 4 чемодана"],
+        ["Места на обратный рейс 28.12 — 40 ряд, сохранено"],
+        ["Такси из аэропорта 28.12 после 22:20", "Решить заранее: заказ или кто-то встречает", true],
+        ["За сутки проверить рейс KC 8275 на сайте аэропорта"],
+      ]],
+    ]
+  },
+  masha: {
+    title: "Мама", icon: "👩",
+    intro: "Аптечка, солнце, школа.",
+    groups: [
+      ["Аптечка (в ручную кладь)", [
+        ["Жаропонижающее и обезболивающее — взрослым и детям"],
+        ["От желудка и отравления", "Сорбент, от диареи, регидрон — в Египте частая проблема"],
+        ["От укачивания"],
+        ["Антисептик, пластыри, бинт"],
+        ["Антигистаминное (от аллергии)"],
+        ["Пантенол или средство после загара"],
+        ["Личные лекарства, если кто-то принимает постоянно"],
+      ]],
+      ["Солнце и пляж", [
+        ["Крем от солнца SPF 50 — большой флакон", "В чемодан; маленький — в ручную кладь до 100 мл"],
+        ["Средство от комаров"],
+        ["Гермочехол для телефона", "", true],
+      ]],
+      ["Школа", [
+        ["Предупредить учителей, что дети пропустят 21–26.12", "", true],
+        ["Узнать про СОР/СОЧ и задания на эту неделю", "Если СОЧ попадает на эти дни — договориться о переносе", true],
+      ]],
+      ["Сюрприз", [
+        ["Подарок на 27.12 🎂", "Сказать на ресепшене при заселении — в Rixos часто дарят торт"],
+      ]],
+    ]
+  },
+  dariya: {
+    title: "Дария", icon: "👧",
+    intro: "Собрать свои вещи и показать маме.",
+    groups: kidsGroups("Купальник")
+  },
+  arsen: {
+    title: "Арсен", icon: "👦",
+    intro: "Собрать свои вещи и показать папе.",
+    groups: kidsGroups("Плавки")
+  },
+};
+
+function kidsGroups(swim){
+  return [
+    ["Ручная кладь (рюкзак)", [
+      [swim + " и шорты/футболка", "Прилетаем в 12:00, а заселение после 15:00 — можно сразу купаться"],
+      ["Телефон, зарядка, наушники"],
+      ["Кофта для самолёта", "В самолёте холодно"],
+      ["Чем заняться в дороге", "Скачать фильмы и игры офлайн — лететь около 6 часов"],
+    ]],
+    ["Чемодан", [
+      [swim + " — второй комплект"],
+      ["Футболки и шорты на 7 дней"],
+      ["Платье/брюки на вечер"],
+      ["Толстовка или лёгкая куртка", "Вечером в декабре около +15"],
+      ["Пижама"],
+      ["Нижнее бельё и носки на 8 дней"],
+      ["Шлёпанцы"],
+      ["Коралловые тапочки для моря", "На рифах острые камни и ежи"],
+      ["Кроссовки"],
+      ["Кепка или панама"],
+      ["Солнечные очки"],
+      ["Маска для снорклинга (если есть своя)"],
+      ["Щётка, паста, расчёска"],
+    ]],
+    ["Перед выходом", [
+      ["Тёплая куртка и шапка — на себя", "В Алматы мороз"],
+      ["Телефон заряжен на 100%"],
+    ]],
+  ];
+}
+
+const INFO = `
+<div class="note w"><b>Виза не нужна.</b> На паспортном контроле: <b>«Sinai Only stamp»</b> — бесплатный штамп. Если предлагают платную визу за $30 — она для Каира, нам не нужна.</div>
+
+<h2>Время</h2>
+<div class="card"><ul class="tl">
+<li><b>03:00</b><span>Подъём</span></li>
+<li><b>03:45</b><span>Такси (минивэн)</span></li>
+<li><b>04:30</b><span>Аэропорт Алматы, регистрация</span></li>
+<li><b>07:30</b><span>Вылет KC 8275</span></li>
+<li><b>12:00</b><span>Шарм-эль-Шейх (время местное). Табличка Nefer Tours — групповой трансфер</span></li>
+<li><b>15:00</b><span>Заселение в номер</span></li>
+<li><b>27.12</b><span>🎂 День рождения Арсена</span></li>
+<li><b>28.12</b><span>Выезд из номера до 12:00. Время трансфера в аэропорт — узнать у гида</span></li>
+<li><b>13:00</b><span>Вылет KC 8276, места 40 ряд</span></li>
+<li><b>22:20</b><span>Алматы</span></li>
+</ul></div>
+
+<h2>Рейсы и отель</h2>
+<div class="card">
+<div class="row"><span>Туда</span><span>KC 8275 · 21.12 · 07:30 → 12:00</span></div>
+<div class="row"><span>Обратно</span><span>KC 8276 · 28.12 · 13:00 → 22:20</span></div>
+<div class="row"><span>Багаж</span><span>23 кг + ручная кладь 8 кг на каждого</span></div>
+<div class="row"><span>Отель</span><span>Rixos Radamis Sharm El Sheikh</span></div>
+<div class="row"><span>Номер</span><span>Family Room Blue Planet</span></div>
+<div class="row"><span>Питание</span><span>Ultra All Inclusive</span></div>
+</div>
+
+<h2>Если что-то случилось</h2>
+<div class="card">
+<p><b>Заболели, травма</b> — страховая Nomad (сначала им, потом в клинику):<br>
+<a class="tel" href="tel:+20224137325">+20 2 2413 7325</a> (Египет)<br>
+WhatsApp, только сообщения: <a class="tel" href="https://wa.me/41788560742">+41 78 856 07 42</a><br>
+<small>Сообщить в течение 48 часов</small></p>
+</div>
+<div class="card">
+<p><b>Трансфер, отель, гид</b> — Nefer Tours:<br><a class="tel" href="tel:+201032900995">+20 103 290-09-95</a></p>
+</div>
+<div class="card">
+<p><b>Туроператор ITOUR</b>:<br><a class="tel" href="tel:+77273468082">+7 727 346-80-82</a></p>
+</div>
+<div class="note">Если номер или услуги не такие, как в ваучере — <b>сразу</b> составить акт с представителем Nefer Tours в отеле. Без акта потом претензию не примут.</div>
+
+<h2>Правила в дороге</h2>
+<div class="card">
+<p>🔋 Пауэрбанки и зажигалки — только в ручной клади.</p>
+<p>💧 Жидкости в ручной клади — до 100 мл, все в одном прозрачном пакете.</p>
+<p>🚫 Дроны в Египет ввозить нельзя.</p>
+<p>🔌 Розетки такие же, как дома — переходник не нужен.</p>
+<p>🥤 Пить только бутилированную воду, лёд в отеле можно.</p>
+<p>💵 Чаевые — по $1–2, мелкими купюрами.</p>
+</div>
+`;
+
+const ORDER = ["home","yernar","masha","dariya","arsen","info"];
+const KEY = "egypt2026:";
+let current = location.hash.slice(1);
+if (!ORDER.includes(current)) current = "home";
+
+function load(id){ try { return JSON.parse(localStorage.getItem(KEY+id)) || {}; } catch(e){ return {}; } }
+function save(id, st){ try { localStorage.setItem(KEY+id, JSON.stringify(st)); } catch(e){} }
+function items(id){ const out=[]; DATA[id].groups.forEach(([g,list],gi)=>list.forEach((it,ii)=>out.push({k:gi+"-"+ii, text:it[0]}))); return out; }
+function progress(id){ const st=load(id), all=items(id); const done=all.filter(i=>st[i.k]).length; return {done,total:all.length,left:all.filter(i=>!st[i.k])}; }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function renderTabs(){
+  const t = document.getElementById("tabs");
+  t.innerHTML = ORDER.map(id=>{
+    if (id==="info") return `<button role="tab" aria-selected="${current==="info"}" data-id="info">ℹ️ Инфо</button>`;
+    const p = progress(id);
+    return `<button role="tab" aria-selected="${current===id}" data-id="${id}">${DATA[id].icon} ${DATA[id].title}<span class="n">${p.done}/${p.total}</span></button>`;
+  }).join("");
+  t.querySelectorAll("button").forEach(b=>b.onclick=()=>{ current=b.dataset.id; history.replaceState(null,"","#"+current); render(); window.scrollTo({top:0}); });
+}
+
+function render(){
+  renderTabs();
+  const v = document.getElementById("view");
+  document.getElementById("sendWrap").hidden = current==="info";
+  document.getElementById("reset").hidden = current==="info";
+  if (current==="info"){ v.innerHTML = INFO; return; }
+  const d = DATA[current], st = load(current), p = progress(current);
+  let h = `<p style="color:var(--muted);margin:2px 0 4px">${esc(d.intro)}</p>
+           <div class="bar"><i style="width:${Math.round(p.done/p.total*100)}%"></i></div>`;
+  d.groups.forEach(([g,list],gi)=>{
+    h += `<h2>${esc(g)}</h2><div class="list">`;
+    list.forEach((it,ii)=>{
+      const k = gi+"-"+ii, on = !!st[k];
+      h += `<label class="it${on?" done":""}"><input type="checkbox" data-k="${k}"${on?" checked":""}>
+            <span class="t"><span>${esc(it[0])}</span>${it[2]?'<span class="new">добавил</span>':""}${it[1]?`<small>${esc(it[1])}</small>`:""}</span></label>`;
+    });
+    h += `</div>`;
+  });
+  v.innerHTML = h;
+  v.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.onchange=()=>{
+    const s = load(current); if (cb.checked) s[cb.dataset.k]=1; else delete s[cb.dataset.k]; save(current,s);
+    cb.closest("label").classList.toggle("done", cb.checked);
+    const pp = progress(current);
+    v.querySelector(".bar i").style.width = Math.round(pp.done/pp.total*100)+"%";
+    renderTabs();
+  });
+}
+
+document.getElementById("send").onclick = ()=>{
+  const d = DATA[current], p = progress(current);
+  let msg = `${d.icon} ${d.title}: готово ${p.done} из ${p.total}`;
+  if (p.left.length===0) msg += " ✅ Всё собрано!";
+  else msg += "\nОсталось:\n" + p.left.map(i=>"• "+i.text).join("\n");
+  msg += "\n\n" + location.href.split("#")[0] + "#" + current;
+  window.open("https://wa.me/?text="+encodeURIComponent(msg), "_blank");
+};
+
+document.getElementById("reset").onclick = ()=>{
+  if (current==="info") return;
+  save(current, {}); render();
+};
+
+function countdown(){
+  const dep = new Date("2026-12-21T07:30:00+05:00"), now = new Date();
+  const el = document.getElementById("countdown");
+  const ms = dep - now;
+  if (ms <= 0){ el.innerHTML = `<span>Хорошего отдыха! 🌊</span><b>🇪🇬</b>`; return; }
+  const h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000);
+  el.innerHTML = `<span>До вылета KC 8275</span><b>${h} ч ${String(m).padStart(2,"0")} мин</b>`;
+}
+countdown(); setInterval(countdown, 30000);
+render();
+</script>
+</body>
+</html>
