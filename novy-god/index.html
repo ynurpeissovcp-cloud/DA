@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новый год · список покупок</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f1f5f2;--card:#fff;--ink:#17211b;--muted:#5d6b62;--line:#dae3dc;--pine:#1f6b48;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#19211d;--ink:#e8efea;--muted:#9aa9a0;--line:#2b3630;--pine:#6cc497;--on:#0f1512;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:25px;line-height:1.2;margin:0}
+.top{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#left{font-weight:700}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;width:0;background:var(--pine);transition:width .25s}
+button{font:600 16px system-ui,-apple-system,Roboto,sans-serif;cursor:pointer;border-radius:12px;min-height:44px;padding:9px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+h2{font-size:17px;margin:20px 0 8px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.it{display:flex;align-items:center;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+label{flex:1;min-width:0;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+label input{appearance:none;flex:0 0 26px;height:26px;margin:0;border:2px solid var(--muted);border-radius:8px;display:grid;place-items:center}
+label input:checked{background:var(--pine);border-color:var(--pine)}
+label input:checked::after{content:"";width:7px;height:13px;border:solid var(--on);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+.t{flex:1;min-width:0;overflow-wrap:anywhere}
+.t small{display:block;color:var(--muted);font-size:14px}
+.q{color:var(--muted);text-align:right;max-width:42%}
+.done .n{text-decoration:line-through;color:var(--muted)}
+.hide .done{display:none}
+.x{border:0;background:none;color:var(--muted);font-size:22px;min-width:44px;padding:0}
+form{display:flex;gap:8px;margin-top:8px}
+form input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+#wa{display:block;width:100%;margin-top:22px;background:var(--pine);border-color:var(--pine);color:var(--on)}
+#reset{display:block;width:100%;margin-top:10px}
+.note{color:var(--muted);font-size:15px;margin:14px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Список на Новый год</h1>
+<div class="top"><div class="row"><span id="left" aria-live="polite"></span><button id="hide" type="button" aria-pressed="false">Скрыть купленное</button></div><div class="bar"><i id="bar"></i></div></div>
+<main id="main"></main>
+<h2>Добавить своё</h2>
+<div class="list" id="own"></div>
+<form id="f"><input id="new" maxlength="80" placeholder="Например: салфетки" aria-label="Что добавить"><button>Добавить</button></form>
+<button id="wa" type="button">Отправить остаток в WhatsApp</button>
+<button id="reset" type="button">Снять все галочки</button>
+<p class="note">Уже есть дома: слоёное тесто, апельсины, мука.</p>
+<p class="note">Галочки хранятся только на этом телефоне.</p>
+</div>
+<script>
+// id|название|количество|пояснение. id не менять: по ним хранятся галочки.
+const L=[
+['Овощи и зелень',['luk|Репчатый лук|3 шт.','kluk|Красный лук|1 шт.|в салат с баклажанами','bakl|Баклажаны|2 крупных','pom|Помидоры|3 шт.','ogur|Свежие огурцы|3 шт.','perec|Болгарский перец|1 шт.','list|Листья салата|150 г','chesn|Чеснок|1 головка','ukrop|Укроп|1 пучок']],
+['Мясо и рыба',['bedro|Филе куриного бедра|400 г|в оливье','kryl|Куриные крылья|1,5 кг|в коле','skum|Скумбрия|2 шт. по 400 г|мороженая, если солить самим; или 500 г готовой солёной','krab|Крабовые палочки|250 г']],
+['Молочное и яйца',['yaica|Яйца|12 шт.','maslo|Сливочное масло|100 г|в кексы','feta|Фета|150 г','yog|Густой йогурт|1 баночка|в крабовый салат']],
+['Банки и соусы',['vesh|Вешенки маринованные|300 г|вес без рассола','goroh|Зелёный горошек|1 банка','kuku|Кукуруза|1 банка','sogur|Солёные огурцы|200 г|в оливье','sol|Соленья на стол|700 г','mayo|Майонез|250 г','soy|Соевый соус|150 мл','kola|Кола для крыльев|0,5 л|обычная, не Zero','pmaslo|Подсолнечное масло|1 л']],
+['Для кексов',['razr|Разрыхлитель|1 пакетик','van|Ванильный сахар|1 пакетик','form|Бумажные формочки|12 шт.']],
+['К пиву',['oreh|Орехи или фисташки|200 г','kos|Сыр-косичка|200 г','vyal|Вяленое мясо или рыба|200 г','chips|Чипсы или сухарики|2 пачки']],
+['Напитки',['pivo|Пиво|4–6 л|на четверых взрослых','shamp|Шампанское|1–2 бутылки','vino|Вино или покрепче|1 бутылка|по желанию','sok|Сок или лимонад|2 л','voda|Вода|3 л']],
+['Проверить дома, есть ли',['sahar|Сахар|150 г','salt|Соль и перец|','lavr|Лавровый лист|']]
+];
+const K='novy-god-2027',$=i=>document.getElementById(i);
+let S={d:{},own:[],hide:false};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const all=()=>L.flatMap(g=>g[1].map(s=>s.split('|'))).concat(S.own.map(o=>[o.id,o.n,'']));
+function item(a,own){
+  const r=el('div','it'),l=el('label'),c=el('input'),t=el('span','t');
+  c.type='checkbox';c.checked=!!S.d[a[0]];r.classList.toggle('done',c.checked);
+  c.onchange=()=>{if(c.checked)S.d[a[0]]=1;else delete S.d[a[0]];r.classList.toggle('done',c.checked);save();stat()};
+  t.append(el('span','n',a[1]));if(a[3])t.append(el('small','',a[3]));
+  l.append(c,t);if(a[2])l.append(el('span','q',a[2]));r.append(l);
+  if(own){const x=el('button','x','×');x.type='button';x.setAttribute('aria-label','Удалить: '+a[1]);x.onclick=()=>{S.own=S.own.filter(o=>o.id!==a[0]);delete S.d[a[0]];save();draw()};r.append(x)}
+  return r}
+function draw(){
+  $('main').replaceChildren(...L.map(g=>{const s=el('section');const b=el('div','list');b.append(...g[1].map(x=>item(x.split('|'))));s.append(el('h2','',g[0]),b);return s}));
+  $('own').replaceChildren(...S.own.map(o=>item([o.id,o.n,''],true)));$('own').hidden=!S.own.length;stat()}
+function stat(){
+  const a=all(),n=a.filter(x=>!S.d[x[0]]).length;
+  $('left').textContent=n?'Осталось '+n+' из '+a.length:'Всё куплено';
+  $('bar').style.width=(a.length-n)/a.length*100+'%';
+  document.body.classList.toggle('hide',S.hide);$('hide').textContent=S.hide?'Показать всё':'Скрыть купленное';$('hide').setAttribute('aria-pressed',S.hide);
+  document.querySelectorAll('main section').forEach(s=>s.hidden=S.hide&&!s.querySelector('.it:not(.done)'))}
+$('hide').onclick=()=>{S.hide=!S.hide;save();stat()};
+$('f').onsubmit=e=>{e.preventDefault();const v=$('new').value.trim();if(!v)return;S.own.push({id:'o'+Date.now(),n:v});$('new').value='';save();draw()};
+let armed;
+$('reset').onclick=()=>{if(!armed){$('reset').textContent='Точно снять? Нажмите ещё раз';armed=setTimeout(()=>{armed=0;$('reset').textContent='Снять все галочки'},4000);return}clearTimeout(armed);armed=0;$('reset').textContent='Снять все галочки';S.d={};save();draw()};
+$('wa').onclick=()=>{const r=all().filter(x=>!S.d[x[0]]);const m=r.length?'Осталось купить:\n'+r.map(x=>'• '+x[1]+(x[2]?' — '+x[2]:'')).join('\n'):'Всё куплено!';location.href='https://wa.me/?text='+encodeURIComponent(m)};
+draw();
+</script>
+</body>
+</html>
