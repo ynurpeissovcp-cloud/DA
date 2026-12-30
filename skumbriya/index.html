@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маринованная скумбрия · пошагово</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#14212b;--muted:#566773;--line:#d5dfe6;--sea:#125e86;--on:#fff;--warn:#fff2d9;--warnink:#5b3d00}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1419;--card:#172129;--ink:#e6eef3;--muted:#9aabb6;--line:#2a3741;--sea:#74c0e8;--on:#0d1419;--warn:#33280f;--warnink:#f4d9a0;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:20px 14px 220px}
+h1{font-size:27px;line-height:1.15;margin:0 0 6px}h2{font-size:19px;margin:26px 0 10px}p{margin:0}
+.sub,.note{color:var(--muted)}.note{font-size:15px;margin-top:14px}
+button{font:600 16px system-ui,-apple-system,Roboto,sans-serif;cursor:pointer;border-radius:12px;min-height:46px;padding:9px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.main{background:var(--sea);border-color:var(--sea);color:var(--on)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+#start{width:100%;margin-top:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+label{display:flex;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer}
+label:first-child{border-top:0}
+label input{appearance:none;flex:0 0 26px;height:26px;margin:0;border:2px solid var(--muted);border-radius:8px;display:grid;place-items:center}
+label input:checked{background:var(--sea);border-color:var(--sea)}
+label input:checked::after{content:"";width:7px;height:13px;border:solid var(--on);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+label span{flex:1}label b{font-weight:600;color:var(--muted);text-align:right}
+label:has(:checked) span{text-decoration:line-through;color:var(--muted)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;width:0;background:var(--sea);transition:width .25s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.step.cur{border:2px solid var(--sea)}.step.done{opacity:.6}.step.done p{display:none}
+.when{font-size:14px;font-weight:600;color:var(--sea);font-variant-numeric:tabular-nums}
+.step h3{font-size:18px;margin:2px 0 5px}
+.act{display:flex;gap:8px;margin-top:12px}.act button{flex:1}
+.warn{background:var(--warn);color:var(--warnink);border-radius:14px;padding:14px}.warn ul{margin:0;padding-left:20px}.warn li+li{margin-top:7px}
+#dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:4px 14px calc(6px + env(safe-area-inset-bottom));max-height:45vh;overflow:auto}
+.tim{max-width:532px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:5px 0}.tim span{flex:1;font-size:15px}.tim b{font-size:21px;font-variant-numeric:tabular-nums}
+.ring b,.ring span{color:var(--sea);font-weight:700}
+#reset{width:100%;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Маринованная скумбрия</h1>
+<p class="sub">950 г неразделанной рыбы. Работы около 1 часа 15 минут, потом сутки в холодильнике.</p>
+<button id="start" class="main" type="button"></button>
+<h2>Продукты</h2><div class="box" id="ing"></div>
+<h2>Шаги</h2><p id="pt" class="sub" aria-live="polite"></p><div class="bar"><i id="bar"></i></div>
+<div id="steps"></div>
+<h2>Важно</h2>
+<div class="warn"><ul>
+<li>Рыба остаётся сырой, а на упаковке указана термообработка. Детям, беременным, пожилым и людям со слабым иммунитетом не давать.</li>
+<li>Резкий запах, расползающаяся мякоть или личинки (тонкие ниточки, часто спиралью): сырой не есть.</li>
+<li>Держать только в холодильнике, съесть за 2–3 дня.</li>
+</ul></div>
+<p class="note">Таймер пищит, пока страница открыта и звук включён. Если её закрыть, отсчёт не собьётся, но сигнала не будет. На сутки поставьте ещё и будильник. Отметки хранятся только на этом телефоне.</p>
+<button id="reset" type="button">Начать заново</button>
+</div>
+<div id="dock" hidden></div>
+<script>
+const I=[['Скумбрия мороженая','950 г'],['Лук, средний','2 шт.'],['Чеснок','3 зубчика'],['Соль крупная, не йодированная','1 ст. л. без горки (20 г)'],['Сахар','1 ч. л. без горки'],['Уксус 9%','2 ст. л.'],['Растительное масло без запаха','2 ст. л.'],['Лавровый лист','2 шт.'],['Душистый перец горошком','1 ч. л.'],['Молотый перец','щепотка']];
+// заголовок, с минуты, по минуту, текст, таймер в минутах, подпись таймера
+const T=[
+['Положить рыбу в холодную воду',0,30,'Прямо в вакуумной упаковке, целиком под воду. Если упаковка порвана, сначала в плотный пакет. Вода холодная, не тёплая.',30,'Рыба в воде'],
+['Нарезать лук и чеснок',2,12,'Пока рыба в воде. Лук полукольцами, чеснок пластинками.',0],
+['Смешать маринад',12,17,'Уксус 2 ст. л., масло 2 ст. л., соль 1 ст. л., сахар 1 ч. л., поломанный лавровый лист, душистый и молотый перец. Размешать, чтобы соль почти разошлась. Воду не добавлять.',0],
+['Сменить воду и проверить ножом',30,40,'Если нож уже берёт рыбу, таймер не нужен, переходите дальше. Если нет, залейте свежую холодную воду и проверьте через 10 минут. Полностью размораживать не надо.',10,'Ещё в воде'],
+['Разделать',40,55,'Вскрыть упаковку. Отрезать голову, хвост и плавники, выпотрошить. Счистить чёрную плёнку в брюшке, она горчит. Осмотреть мясо.',0],
+['Промыть и обсушить',55,60,'Быстро промыть холодной водой, хорошо промокнуть бумажными полотенцами снаружи и внутри.',0],
+['Нарезать кусками по 2 см',60,65,'Поперёк, вместе с хребтом. Подмороженная рыба режется ровнее.',0],
+['Смешать с маринадом',65,70,'Рыбу, лук и чеснок в миску, залить маринадом, аккуратно перемешать руками.',0],
+['В банку и в холодильник',70,75,'Плотно уложить в чистую стеклянную банку, вылить туда весь маринад, закрыть и сразу в холодильник. Запустить таймер на сутки.',1440,'Маринуется'],
+['Переворачивать банку',0,0,'Несколько раз за сутки: перед сном, утром и днём. Рыба даст сок, и маринада станет больше.',0,'','В течение суток'],
+['Попробовать',0,0,'Солоно: слить маринад, добавить свежий лук и ложку масла. Кисло: добавить щепотку сахара. Подавать с горячей картошкой.',0,'','Через сутки']];
+const K='skumbriya1',$=i=>document.getElementById(i);
+let S={g:{},d:{},t:{},s:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const hm=t=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+const day=t=>{const a=new Date(),b=new Date(t);return a.toDateString()===b.toDateString()?'сегодня':b.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})};
+let ac,lock,armed=0;
+function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+async function wake(){try{if(navigator.wakeLock&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}catch(e){}}
+function beep(){try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.3;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}catch(e){}try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}}
+function draw(){
+ $('start').textContent=S.s?'Начали в '+hm(S.s)+'. Пересчитать от этой минуты':'Начать: показать время каждого шага';
+ $('ing').innerHTML=I.map((x,i)=>`<label><input type="checkbox" data-g="${i}" ${S.g[i]?'checked':''}><span>${x[0]}</span><b>${x[1]}</b></label>`).join('');
+ const cur=T.findIndex((_,i)=>!S.d[i]),n=T.filter((_,i)=>S.d[i]).length;
+ $('pt').textContent=n===T.length?'Всё готово, приятного аппетита!':`Сделано ${n} из ${T.length}`;$('bar').style.width=n/T.length*100+'%';
+ $('steps').innerHTML=T.map((x,i)=>{const w=x[6]||(S.s?hm(S.s+x[1]*6e4)+'–'+hm(S.s+x[2]*6e4):x[1]+'–'+x[2]+' мин');
+ return `<div class="step ${S.d[i]?'done':''} ${i===cur?'cur':''}"><div class="when">${w}</div><h3>${i+1}. ${x[0]}</h3><p>${x[3]}</p><div class="act">${x[4]&&!S.d[i]?`<button type="button" data-t="${i}" ${S.t[i]?'disabled':'class="main"'}>${S.t[i]?'Таймер идёт':'Таймер '+(x[4]>=60?'24 часа':x[4]+' мин')}</button>`:''}<button type="button" data-d="${i}">${S.d[i]?'Вернуть':'Сделано'}</button></div></div>`}).join('');
+ $('dock').innerHTML=Object.keys(S.t).map(i=>`<div class="tim" data-k="${i}"><span>${T[i][5]}<br><small>до ${hm(S.t[i])}, ${day(S.t[i])}</small></span><b></b><button type="button" data-x="${i}">Стоп</button></div>`).join('');
+ $('dock').hidden=!Object.keys(S.t).length;tick()}
+function tick(){let r=0;document.querySelectorAll('.tim').forEach(e=>{const l=Math.ceil((S.t[e.dataset.k]-Date.now())/1000),b=e.querySelector('b');
+ if(l<=0){r=1;b.textContent='Готово!';e.classList.add('ring')}else{const h=l/3600|0,p=v=>String(v).padStart(2,'0');b.textContent=(h?h+':':'')+p((l%3600)/60|0)+':'+p(l%60)}});if(r)beep()}
+setInterval(tick,1000);
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;unlock();const q=b.dataset;
+ if(q.t!==undefined){S.t[q.t]=Date.now()+T[q.t][4]*6e4;if(T[q.t][4]<60)wake()}
+ else if(q.d!==undefined){S.d[q.d]=!S.d[q.d];if(S.d[q.d]&&T[q.d][4]<60)delete S.t[q.d]}
+ else if(q.x!==undefined)delete S.t[q.x];
+ else if(b.id==='start')S.s=Date.now();
+ else if(b.id==='reset'){if(!armed){b.textContent='Точно? Нажмите ещё раз';armed=setTimeout(()=>{armed=0;b.textContent='Начать заново'},3000);return}clearTimeout(armed);armed=0;b.textContent='Начать заново';S={g:{},d:{},t:{},s:0}}
+ save();draw()};
+$('ing').onchange=e=>{S.g[e.target.dataset.g]=e.target.checked;save()};
+draw();
+</script>
+</body>
+</html>
